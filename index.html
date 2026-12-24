@@ -1,21 +1,33 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Esse Sovereign Platform — Prototype &amp; User Guide</title>
+<title>Esse Equinetics Platform — Prototype &amp; User Guide</title>
 <style>
   :root{ --base:#070603; --surface:#1A160F; --surface2:#231D12; --gold:#B8933F; --gold2:#D4AF6A; --cream:#ECE6DA; --muted:#A59A85; }
   *{ box-sizing:border-box; }
-  body{ margin:0; background:var(--base); color:var(--cream); font-family:Inter, system-ui, -apple-system, "Segoe UI", sans-serif; line-height:1.55; }
+  html,body{ min-height:100%; }
+  body{ margin:0; background:var(--base); color:var(--cream); font-family:Inter, system-ui, -apple-system, "Segoe UI", sans-serif; line-height:1.55; position:relative; }
+  body::before{ content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background: radial-gradient(60% 45% at 12% 6%, rgba(212,175,106,.14), transparent 62%),
+                radial-gradient(50% 42% at 88% 10%, rgba(106,155,212,.10), transparent 62%),
+                radial-gradient(55% 50% at 72% 94%, rgba(76,195,138,.06), transparent 62%), #0B0A08; }
   .wrap{ max-width:860px; margin:0 auto; padding:56px 24px 72px; }
   .kicker{ color:var(--gold2); letter-spacing:.22em; font-size:12px; text-transform:uppercase; margin:0 0 10px; }
   h1{ font-family:"Cormorant Garamond", Georgia, serif; font-weight:600; font-size:44px; line-height:1.1; margin:0 0 14px; }
   .lede{ color:var(--muted); font-size:17px; max-width:640px; margin:0 0 8px; }
-  .disclosure{ color:var(--gold2); font-size:13px; border:1px solid var(--gold); border-radius:8px; padding:10px 14px; margin:26px 0 38px; background:var(--surface); }
+  .disclosure{ color:var(--gold2); font-size:13px; border:1px solid rgba(212,175,106,.42); border-radius:14px; padding:12px 16px; margin:26px 0 38px;
+    background: linear-gradient(165deg, rgba(33,27,18,.78), rgba(15,13,9,.72));
+    -webkit-backdrop-filter: blur(16px) saturate(135%); backdrop-filter: blur(16px) saturate(135%);
+    box-shadow: 0 14px 34px -22px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.035); }
   h2{ font-family:"Cormorant Garamond", Georgia, serif; font-weight:600; font-size:28px; margin:40px 0 14px; color:var(--cream); }
-  .card{ display:block; background:var(--surface); border:1px solid var(--surface2); border-radius:12px; padding:18px 20px; margin:0 0 12px; text-decoration:none; color:var(--cream); }
-  .card:hover{ border-color:var(--gold); }
+  .card{ display:block; border-radius:14px; padding:18px 20px; margin:0 0 12px; text-decoration:none; color:var(--cream);
+    border:1px solid rgba(212,175,106,.22);
+    background: linear-gradient(165deg, rgba(33,27,18,.78), rgba(15,13,9,.72));
+    -webkit-backdrop-filter: blur(16px) saturate(135%); backdrop-filter: blur(16px) saturate(135%);
+    box-shadow: 0 14px 34px -22px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.035); }
+  .card:hover{ border-color:var(--gold2); }
   .card .t{ font-size:18px; font-weight:600; color:var(--gold2); }
   .card .d{ color:var(--muted); font-size:14px; margin-top:4px; }
   .card .meta{ color:var(--muted); font-size:12px; letter-spacing:.08em; text-transform:uppercase; margin-top:8px; }
@@ -24,63 +36,66 @@
 </head>
 <body>
 <div class="wrap">
-  <p class="kicker">Esse Sovereign · Asset Platform</p>
+  <p class="kicker">Esse Equinetics · Asset Platform</p>
   <h1>The platform, and the guide to it.</h1>
-  <p class="lede">The working prototype of the Esse platform — advice and money management, real estate, trading, digital assets, portfolio, compliance and the command line, on one record — together with its complete user guide, chapter by chapter.</p>
+  <p class="lede">The working prototype of the Esse Equinetics platform — advice and money management, real estate, trading, digital assets, portfolio, compliance and the command line, on one record — together with its complete user guide, chapter by chapter.</p>
   <p class="disclosure">Prototype — simulated data; the firm is not registered in any capacity. Everything here runs on simulated data, in your browser; nothing is transmitted.</p>
 
   <h2>The prototype</h2>
-  <a class="card" href="platform-v6-r67.html">
-    <div class="t">Esse Sovereign Platform — v6-r67</div>
+  <a class="card" href="ESSE-Equinetics-Platform-v6-r99.html">
+    <div class="t">Esse Equinetics Platform — v6-r99</div>
     <div class="d">The full clickable platform. Enter through the front door (&ldquo;Enter the platform &rarr;&rdquo;); the simulated feed starts paused. The current build of record — the redesigned Guided Ledger platform: every figure drills to its source, every workflow carries its visual journey guide.</div>
-    <div class="meta">Interactive prototype · Build of record, 22 December 2026</div>
-  </a>
-
-  <h2>The user guide — complete</h2>
-  <a class="card" href="guide-complete.html">
-    <div class="t">Esse Platform User Guide — Complete</div>
-    <div class="d">The whole guide in one document: 196 tasks, 828 steps, the &ldquo;I want to&hellip;&rdquo; index at the front, a data-point dictionary per chapter, and the findings register — the guide doubles as the platform&rsquo;s quality-control and acceptance record against build v6-r43. Every chapter now carries interactive tours — take the tour, watch it, or read it. Every chapter now also carries the Amendment A3 visual layer — step snapshots throughout, with capture-less steps stating so on their face.</div>
-    <div class="meta">Complete guide · 7 chapters + Chapter 1 supplement</div>
+    <div class="meta">Interactive prototype · Build of record, 24 December 2026</div>
   </a>
 
   <h2>The user guide — by chapter</h2>
   <a class="card" href="guide-chapter-1.html">
     <div class="t">Chapter 1 — Adviser &amp; Money Management</div>
     <div class="d">Households, planning, portfolio and tax work, billing, meetings and approvals — 29 tasks.</div>
-    <div class="meta">Guide chapter</div>
+    <div class="meta">Guide chapter · R65</div>
   </a>
   <a class="card" href="guide-chapter-2.html">
     <div class="t">Chapter 2 — Real Estate Management</div>
     <div class="d">The property book: six SPV properties, tenancies, distributions and the investor view — 24 tasks.</div>
-    <div class="meta">Guide chapter</div>
+    <div class="meta">Guide chapter · R65</div>
   </a>
   <a class="card" href="guide-chapter-3.html">
     <div class="t">Chapter 3 — BD Trader Pro</div>
     <div class="d">The paper trading workstation: ticket, orders, brackets, refusals, screener and workflow — 31 tasks.</div>
-    <div class="meta">Guide chapter</div>
+    <div class="meta">Guide chapter · R65</div>
   </a>
   <a class="card" href="guide-chapter-4.html">
     <div class="t">Chapter 4 — Digital Assets</div>
     <div class="d">Token classification, custody, distributions and secondary transfers under the Travel Rule — 16 tasks.</div>
-    <div class="meta">Guide chapter</div>
+    <div class="meta">Guide chapter · R65</div>
   </a>
   <a class="card" href="guide-chapter-5.html">
     <div class="t">Chapter 5 — Portfolio Management</div>
     <div class="d">The entire-wealth view: boards, the Genesis account, stress exhibit and figure integrity — 20 tasks.</div>
-    <div class="meta">Guide chapter</div>
+    <div class="meta">Guide chapter · R65</div>
   </a>
   <a class="card" href="guide-chapter-6.html">
     <div class="t">Chapter 6 — Compliance and Operation</div>
     <div class="d">The 52-rule Register, cases, evidence, communications review and the workflow engine — 41 tasks.</div>
-    <div class="meta">Guide chapter</div>
+    <div class="meta">Guide chapter · R65</div>
   </a>
   <a class="card" href="guide-chapter-7.html">
     <div class="t">Chapter 7 — CLI</div>
     <div class="d">The command line over the same paper book: orders, cancels, scripts, aliases and the gates — 21 tasks.</div>
-    <div class="meta">Guide chapter</div>
+    <div class="meta">Guide chapter · R65</div>
+  </a>
+  <a class="card" href="guide-chapter-8.html">
+    <div class="t">Chapter 8 — Client User Story</div>
+    <div class="d">The client user story — the Client seat and the UHNW scenario workspace walked through.</div>
+    <div class="meta">Guide chapter · R65</div>
+  </a>
+  <a class="card" href="guide-chapter-9.html">
+    <div class="t">Chapter 9 — Client</div>
+    <div class="d">The Client seat: overview, portfolio and plan, documents, tasks and contact — 13 tasks.</div>
+    <div class="meta">Guide chapter · R65</div>
   </a>
 
-  <footer>Esse Sovereign Platform · Prototype build v6-r67 and Platform User Guide v2 · December 2026 · Simulated data throughout.</footer>
+  <footer>Esse Equinetics Platform · Prototype build v6-r99 and Platform User Guide R65 · December 2026 · Simulated data throughout.</footer>
 </div>
 </body>
 </html>
