@@ -17,7 +17,11 @@
 2. **A2 BD Order Entry at Working Width (~1060 px) (`Guide-Ch03-BD-v3-A4-R65.html`):**
    - Documented that BD Trader Pro's Order Entry ticket (Market/Limit, Quantity, Confirm and Send) is fully in view at entry at ~1060 px with 0 scrolling, while the 1440 px three-column cockpit remains unchanged.
    - Embedded 2 filed-`r112` captures (`r112-BD-entry-1060.png`, `r112-BD-entry-1440.png`), each explicitly labelled `source platform r112`.
-3. **Paperwork Corrections:**
+3. **Property Pro Books Supplement (`Walkthrough-Checklist-Supplement-PropertyProBooks-r65.html`, Amendment 30 Dec 2026):**
+   - Updated `<title>`, visible `<header>` / intro build-of-record lines, and embedded `supp-payload` `meta` (`build`, `platform_file`, `platform_bytes`, `platform_sha256`, `capture_provenance`, `r112_delta_note`) to filed `v6-r112` (`14,990,954 B`, `sha256 37b508b615388c4bef83cebbc82c12cf14dbca2a012b42e53248c5c9514d80b2`), summarizing `r109–r112` changes including the `DA → BD @ ~1060 px` named limitation.
+   - Kept all embedded historical capture provenance labels (`r64` / `r105` / `r106`) truthful — no historical capture was relabelled to `r112`.
+   - **Divergence reconciled:** The `72 MB` unified-set copy is the current supplement (it carries the full re-shot captures, `sourceBuild`, and audit-trail updates; the `12,307,842 B` Desktop copy was the untouched 24 Dec `r64` `deepseek-docpass2` original). The exact same updated `r112` bytes (`72,422,644 B`, `sha256 4f90fb271b12…`) are now written to both `site-publish-r112/` and `~/Desktop/Esse Genesis Project/Guides & Documents/` and published to the live site.
+4. **Paperwork Corrections:**
    - Updated every chapter header's build-of-record line (Ch01–Ch09) to `ESSE-Equinetics-Platform-v6-r112.html` (`14,990,954 bytes`, `sha256 37b508b615388c4bef83cebbc82c12cf14dbca2a012b42e53248c5c9514d80b2`).
    - Preserved all historical capture provenance labels (`source platform r105`, `r106`, `r111`) untouched — only newly taken `r112` captures carry `source platform r112`.
    - Rewrote this file against the filed `r112` with exact on-disk sizes and hashes below.
@@ -49,4 +53,4 @@
 | `Guide-Ch07-CLI-v3-A4-R65.html` | 3,109,069 B | `025e5f9696d4…` |
 | `Guide-Ch08-CUS-v3-A4-R65.html` | 10,373,412 B | `5e950348adc2…` |
 | `Guide-Ch09-CLIENT-v3-A4-R65.html` | 9,030,157 B | `60d781752457…` |
-| `Walkthrough-Checklist-Supplement-PropertyProBooks-r65.html` | 72,425,943 B | `879d7b2d1b3b…` |
+| `Walkthrough-Checklist-Supplement-PropertyProBooks-r65.html` | 72,422,644 B | `4f90fb271b12…` |
