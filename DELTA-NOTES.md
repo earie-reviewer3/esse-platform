@@ -38,8 +38,8 @@
 | File (in `site-publish-r112/`) | Exact Size | SHA-256 (12) |
 | --- | ---: | --- |
 | `ESSE-Equinetics-Platform-v6-r112.html` | 14,990,954 B | `37b508b61538…` |
-| `index.html` | 0 B | `e3b0c44298fc…` |
-| `index-designed-r112.html` | 0 B | `e3b0c44298fc…` |
+| `index.html` | 9,403 B | `951b8e297183…` |
+| `index-designed-r112.html` | 9,403 B | `951b8e297183…` |
 | `Guide-Ch01-AMM-v3-A4-R65.html` | 28,677,371 B | `74ca95f66abd…` |
 | `Guide-Ch02-REM-v3-A4-R65.html` | 16,625,081 B | `b9ae365c5d4d…` |
 | `Guide-Ch03-BD-v3-A4-R65.html` | 15,789,584 B | `c8f86292204d…` |
