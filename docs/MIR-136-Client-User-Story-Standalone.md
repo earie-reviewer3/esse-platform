@@ -2,7 +2,7 @@
 
 - **Document ID:** `MIR-136` (Group D — Delivery Documents; closes at Earie's walkthrough)
 - **Chapter Title & Shelf Placement (`MIR-145`):** **Chapter 8 — Client User Story** (formatted in the exact A4 format, style, and components of every other user guide chapter, and issued as its own standalone single document).
-- **Status:** **READY FOR WALKTHROUGH** (updated to filed build `ESSE-Equinetics-Platform-v6-r111.html`, `14,981,906 B`, `sha256 60cc9920…` on 30 Dec 2026; working copy in `~/deepseek-unification/walkthrough/`; paired with `~/deepseek-unification/guide/Guide-Ch08-CUS-v3-A4-R65.html`; live files untouched)
+- **Status:** **READY FOR WALKTHROUGH** (updated to filed build `ESSE-Equinetics-Platform-v6-r112.html`, `14,990,954 B`, `sha256 37b508b6…` on 30 Dec 2026; working copy in `~/deepseek-unification/walkthrough/`; paired with `~/deepseek-unification/guide/Guide-Ch08-CUS-v3-A4-R65.html`; live files untouched)
 - **Records Retention Standard:** **Five years everywhere** (Earie's standing ruling, 7 Dec 2026 — all client story records, trade proposals, compliance checks, and audit trails carry five-year retention).
 - **Simulated Data Notice:** The UHNW household, five-year trajectory, property schedule, IPS breach/cure, `$15M` refusal, and `$10,000,000` virtual paper trading book below are **sample demo purposes only**. Nothing in this document represents live client accounts or real market execution.
 
@@ -14,7 +14,7 @@
 | --- | --- |
 | **Title** | ESSE Equinetics Platform User Guide — **Chapter 8: Client User Story** (Standalone Edition) |
 | **A4 Side-Panel Navigation** | Own cover, own integrated A4 navigation panel, own Pages page (`MIR-144` / `MIR-145`) |
-| **Source Platform Build** | `ESSE-Equinetics-Platform-v6-r111.html` (`14,981,906 B`, `sha256 60cc9920e8646ec4aac71b6b4c544b1b9dd384bba34ecc8cd5717b3c8b96ace1`) |
+| **Source Platform Build** | `ESSE-Equinetics-Platform-v6-r112.html` (`14,990,954 B`, `sha256 37b508b615388c4bef83cebbc82c12cf14dbca2a012b42e53248c5c9514d80b2`) |
 | **HTML Standalone Output File** | `~/deepseek-unification/guide/Guide-Ch08-CUS-v3-A4-R65.html` (and staged for public review in `~/deepseek-unification/site-publish/Guide-Ch08-CUS-v3-A4-R65.html`; SHA-256 recorded in `GUIDE-FINAL-RESULTS.md`) |
 
 ---
@@ -61,5 +61,5 @@ Per Earie's 13 Dec 2026 ruling, this standalone guide states plainly what the pr
 
 ## 4. Build-Dependent Finalisation & Walkthrough Sign-Off
 
-- **Approved-Build Capture Lock:** All 20 `Ch08CUS` captures (covering Tasks 1–13) verified against filed build `ESSE-Equinetics-Platform-v6-r111.html` (`sha256 60cc9920…`) per `MIR-144` (unchanged UHNW scenario screens retained cleanly with `r111` provenance lock).
+- **Approved-Build Capture Lock:** All 20 `Ch08CUS` captures (covering Tasks 1–13) verified against filed build `ESSE-Equinetics-Platform-v6-r112.html` (`sha256 37b508b6…`) per `MIR-144` (unchanged UHNW scenario screens retained cleanly with `r112` provenance lock).
 - **Owner Sign-Off (Earie):** Pending Earie's approval of Final Deliverable 3 at walkthrough · Date: At walkthrough
