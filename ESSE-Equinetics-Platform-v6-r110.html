@@ -4186,7 +4186,8 @@
 #app #unif-guide > span { max-width:150px !important; }
 
 /* C1/C7 — the lifecycle chip and the guidance strip sit in the r63 top context bar: let the search shrink rather than overflow */
-#app #r63-ctx .r63-ctx-search { min-width:0 !important; flex:1 1 120px !important; overflow:hidden !important; }
+/* D2-PAINT (30 Dec 2026): the shell search explanation pop-up is hoisted beside the input inside .r63-ctx-search at top:34px; overflow:hidden on this wrapper clipped it to nothing. min-width:0 still lets the box shrink; overflow stays visible so the pop paints. */
+#app #r63-ctx .r63-ctx-search { min-width:0 !important; flex:1 1 120px !important; overflow:visible !important; }
 #app #r63-ctx .r63-ctx-search input { min-width:0 !important; }
 #app #r63-ctx > #unif-life-chip, #app #r63-ctx > #unif-guide { flex:0 0 auto; }
 
@@ -5452,6 +5453,348 @@
   document.addEventListener('click', function(e){ try { if (e.target && e.target.closest && e.target.closest('#amm-seat-switch')) { setTimeout(sync, 30); setTimeout(sync, 250); } } catch(err){} }, true);
   try { var _mo = new MutationObserver(function(){ try { sync(); } catch(e){} }); _mo.observe(document.documentElement, { childList: true, subtree: true, characterData: true }); } catch(e){}
 })();
+
+/* === UNIF-D7-AUM + D2-PAINT-SWEEP (30 Dec 2026) === */
+(function(){
+  if (window.__unifD7D2) return;
+  window.__unifD7D2 = true;
+
+  var D2_CSS = [
+    /* D2-PAINT: shell search explanation pop-up + sibling sweep (header#masthead, div.r15-host.r16-host, nav.adv-sidebar) */
+    "html body #app #r63-ctx { overflow: visible !important; position: relative !important; z-index: 9500 !important; }",
+    "html body #app #r63-ctx .r63-ctx-search { overflow: visible !important; position: relative !important; z-index: 9600 !important; }",
+    "html body #app #r63-ctx .r63-ctx-search:hover > .r15-pop, html body #app #r63-ctx .r63-ctx-search:focus-within > .r15-pop, html body #app #r63-ctx .r63-ctx-search > .r15-pop.d2-open { display: block !important; opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; position: absolute !important; top: 34px !important; left: 0 !important; width: 340px !important; max-width: calc(100vw - 48px) !important; max-height: 360px !important; overflow-y: auto !important; z-index: 9999 !important; }",
+    "html body #app header#masthead { overflow: visible !important; position: relative !important; z-index: 9400 !important; }",
+    "html body #app header#masthead .r15-host { position: relative !important; overflow: visible !important; z-index: 9450 !important; }",
+    "html body #app header#masthead .r15-host:hover > .r15-pop, html body #app header#masthead .r15-host:focus-within > .r15-pop, html body #app header#masthead .r15-host.r15-open > .r15-pop { display: block !important; opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; position: absolute !important; top: 30px !important; left: 0 !important; max-height: 360px !important; overflow-y: auto !important; z-index: 9999 !important; }",
+    "html body #app div.r15-host.r16-host { overflow: visible !important; }",
+    "html body #app nav.adv-sidebar { overflow: visible !important; }",
+    /* D7 AUM Visibility Card — dense-surface single badge, zero overflow at 964 & 1440 */
+    "#unif-d7-aum { margin: 12px 0 14px; padding: 14px 16px; border-radius: 12px; border: 1px solid rgba(212,175,106,0.34); background: linear-gradient(165deg, rgba(33,27,18,0.82), rgba(15,13,9,0.78)); color: #ECE6DA; box-sizing: border-box; max-width: 100%; overflow: visible; }",
+    "#unif-d7-aum .d7-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }",
+    "#unif-d7-aum .d7-title { font-size: 14px; font-weight: 600; letter-spacing: 0.04em; color: #D4AF6A; margin: 0; }",
+    "#unif-d7-aum .d7-badge { font-size: 11px; padding: 2px 8px; border-radius: 999px; border: 1px solid rgba(212,175,106,0.45); color: #D4AF6A; background: rgba(212,175,106,0.08); }",
+    "#unif-d7-aum .d7-ctrls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }",
+    "#unif-d7-aum select { background: #1A160F; color: #ECE6DA; border: 1px solid rgba(212,175,106,0.4); border-radius: 6px; padding: 4px 8px; font-size: 12px; max-width: 240px; }",
+    "#unif-d7-aum .d7-btn { background: rgba(212,175,106,0.12); color: #D4AF6A; border: 1px solid rgba(212,175,106,0.4); border-radius: 6px; padding: 4px 10px; font-size: 12px; cursor: pointer; }",
+    "#unif-d7-aum .d7-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 10px; }",
+    "#unif-d7-aum .d7-tile { text-align: left; padding: 10px 12px; border-radius: 8px; border: 1px solid rgba(212,175,106,0.22); background: rgba(26,22,15,0.75); color: #ECE6DA; cursor: pointer; box-sizing: border-box; min-width: 0; }",
+    "#unif-d7-aum .d7-tile:hover { border-color: #D4AF6A; }",
+    "#unif-d7-aum .d7-tile.d7-firm { border-color: rgba(212,175,106,0.55); background: rgba(45,36,22,0.82); }",
+    "#unif-d7-aum .d7-lbl { display: block; font-size: 11px; color: #A59A85; text-transform: uppercase; letter-spacing: 0.05em; }",
+    "#unif-d7-aum .d7-val { display: block; font-size: 18px; font-weight: 600; color: #ECE6DA; margin-top: 3px; }",
+    "#unif-d7-aum .d7-sub { display: block; font-size: 11px; color: #A59A85; margin-top: 2px; }",
+    "#unif-d7-aum .d7-withheld { padding: 10px 12px; border-radius: 8px; border: 1px dashed rgba(212,175,106,0.38); background: rgba(26,22,15,0.55); font-size: 12px; color: #D4AF6A; margin-top: 8px; }",
+    "#unif-d7-aum .d7-sum { font-size: 12px; color: #A59A85; margin-top: 8px; }",
+    "#unif-d7-aum .d7-src { margin-top: 10px; padding: 10px 12px; border-radius: 8px; border: 1px solid rgba(212,175,106,0.35); background: rgba(15,13,9,0.92); font-size: 12px; color: #ECE6DA; }",
+    "@media print { #unif-d7-aum .d7-ctrls { display: none !important; } }"
+  ].join("\n");
+
+  function injectStyle(doc) {
+    if (!doc || !doc.head) return;
+    if (!doc.getElementById("unif-d7-d2-css")) {
+      var st = doc.createElement("style");
+      st.id = "unif-d7-d2-css";
+      st.textContent = D2_CSS;
+      doc.head.appendChild(st);
+    }
+  }
+
+  function hoistSearchPop(doc) {
+    try {
+      var wrap = doc.querySelector("#r63-ctx .r63-ctx-search");
+      var inp = doc.querySelector("#r7-search-input");
+      if (!wrap || !inp) return;
+      var innerPop = inp.querySelector(".r15-pop");
+      if (innerPop) wrap.appendChild(innerPop);
+    } catch(e){}
+  }
+
+  /* D7 AUM data — 4 sample segments summing EXACTLY to Firm Total ($48,500,000) */
+  var AUM_SEGMENTS = [
+    { id: "family",        label: "Family AUM",                amount: 12400000, fmt: "$12,400,000", seat: "c1042", seatLabel: "Client C-1042 (Family)",        basis: "Sample family mandates · 25.57% of firm AUM" },
+    { id: "partners",      label: "Partners AUM",              amount:  8600000, fmt: "$8,600,000",  seat: "c1043", seatLabel: "Client C-1043 (Partners)",      basis: "Sample partner accounts · 17.73% of firm AUM" },
+    { id: "hnw",           label: "HNW Client AUM",            amount: 15200000, fmt: "$15,200,000", seat: "c1044", seatLabel: "Client C-1044 (HNW Client)",    basis: "Sample HNW advisory mandates · 31.34% of firm AUM" },
+    { id: "institutional", label: "Institutional Clients AUM", amount: 12300000, fmt: "$12,300,000", seat: "c1045", seatLabel: "Client C-1045 (Institutional)", basis: "Sample institutional mandates · 25.36% of firm AUM" }
+  ];
+  var AUM_FIRM = {
+    id: "firm",
+    label: "Firm Total AUM",
+    amount: 48500000,
+    fmt: "$48,500,000",
+    basis: "Exact sum of Family ($12,400,000) + Partners ($8,600,000) + HNW Client ($15,200,000) + Institutional Clients ($12,300,000) · sample data; Jones ledger ($6,775,064 / $1,975,800) untouched"
+  };
+
+  var FULL_POSITIONS = { adviser: true, bd: true, co: true };
+  var ACTOR_TO_SEG = { c1042: "family", c1043: "partners", c1044: "hnw", c1045: "institutional" };
+  var POS_STORAGE_KEY = "esse.d7.viewpos.v1";
+
+  function getAppDoc() {
+    var fr = document.getElementById("app-frame");
+    if (fr && fr.contentDocument) return fr.contentDocument;
+    var ifs = document.querySelectorAll("iframe");
+    for (var i = 0; i < ifs.length; i++) {
+      try { if (ifs[i].contentDocument && ifs[i].contentDocument.getElementById("app")) return ifs[i].contentDocument; } catch(e){}
+    }
+    return document.getElementById("app") ? document : null;
+  }
+
+  function getActiveRoom(doc) {
+    var p = doc.querySelector("button.ws-tab[aria-pressed='true']") || doc.querySelector("#r100-nav .r100-item[aria-current='page']");
+    return p ? (p.getAttribute("data-ws") || p.getAttribute("data-room") || "") : "";
+  }
+
+  function getViewingPosition(doc) {
+    /* 1. Check explicit stored D7 viewing position */
+    try {
+      var stored = localStorage.getItem(POS_STORAGE_KEY);
+      if (stored && (FULL_POSITIONS[stored] || AUM_SEGMENTS.some(function(s){ return s.id === stored; }))) {
+        return stored;
+      }
+    } catch(e){}
+    /* 2. Check existing actor select (Client seats c1042/c1043/c1044/c1045) */
+    try {
+      var actorSel = doc.querySelector('select[data-a="actor"]');
+      if (actorSel && ACTOR_TO_SEG[actorSel.value]) return ACTOR_TO_SEG[actorSel.value];
+    } catch(e){}
+    /* 3. Derive from active workspace */
+    var rm = getActiveRoom(doc);
+    if (rm === "BD Trader Pro") return "bd";
+    if (rm === "Compliance and Operation") return "co";
+    if (rm === "Client") return "family";
+    return "adviser";
+  }
+
+  function setViewingPosition(pos) {
+    try { localStorage.setItem(POS_STORAGE_KEY, pos); } catch(e){}
+  }
+
+  function isFullyManagedClient(doc) {
+    var rm = getActiveRoom(doc);
+    if (rm !== "Client") return false;
+    var sel = doc.querySelector("#r60-service-model");
+    if (sel && sel.value === "full") return true;
+    var txt = (doc.querySelector("#app") && doc.querySelector("#app").innerText) || "";
+    return /Fully managed household\s*·\s*no client seat/i.test(txt);
+  }
+
+  function buildCardHTML(pos, openSrcId, fullyManaged) {
+    var isFull = !!FULL_POSITIONS[pos];
+    var posOpts = [
+      ["adviser",       "Investment Adviser (Maker / Checker / Supervisor)"],
+      ["bd",            "BD (Broker-Dealer)"],
+      ["co",            "Compliance & Operations"],
+      ["family",        "Family segment (Client C-1042)"],
+      ["partners",      "Partners segment (Client C-1043)"],
+      ["hnw",           "HNW Client segment (Client C-1044)"],
+      ["institutional", "Institutional Clients segment (Client C-1045)"]
+    ];
+    var optHtml = posOpts.map(function(o){
+      return '<option value="' + o[0] + '"' + (o[0] === pos ? ' selected' : '') + '>' + o[1] + '</option>';
+    }).join("");
+
+    if (fullyManaged) {
+      return '<div class="d7-head"><h3 class="d7-title">Platform AUM — IA Portfolio</h3><span class="d7-badge">SAMPLE · AUM LEDGER</span></div>' +
+        '<div class="d7-withheld">No client seat for a fully managed household — AUM figures are withheld under the fully managed service model.</div>';
+    }
+
+    var tilesHtml = "";
+    var footerHtml = "";
+    var srcObj = null;
+
+    if (isFull) {
+      tilesHtml += '<button type="button" class="d7-tile d7-firm" data-d7-src="firm"><span class="d7-lbl">' + AUM_FIRM.label + '</span><span class="d7-val">' + AUM_FIRM.fmt + '</span><span class="d7-sub">All 4 segments · sample</span></button>';
+      for (var i = 0; i < AUM_SEGMENTS.length; i++) {
+        var seg = AUM_SEGMENTS[i];
+        tilesHtml += '<button type="button" class="d7-tile" data-d7-src="' + seg.id + '"><span class="d7-lbl">' + seg.label + '</span><span class="d7-val">' + seg.fmt + '</span><span class="d7-sub">Sample · ' + seg.seatLabel + '</span></button>';
+        if (openSrcId === seg.id) srcObj = seg;
+      }
+      if (openSrcId === "firm") srcObj = AUM_FIRM;
+      footerHtml = '<div class="d7-sum">Segment reconciliation: Family $12,400,000 + Partners $8,600,000 + HNW Client $15,200,000 + Institutional Clients $12,300,000 = Firm Total $48,500,000 (sample data; Jones ledger $6,775,064 / $1,975,800 untouched).</div>';
+    } else {
+      var mySeg = AUM_SEGMENTS.find(function(s){ return s.id === pos; }) || AUM_SEGMENTS[0];
+      tilesHtml = '<button type="button" class="d7-tile" data-d7-src="' + mySeg.id + '"><span class="d7-lbl">' + mySeg.label + '</span><span class="d7-val">' + mySeg.fmt + '</span><span class="d7-sub">Sample · ' + mySeg.seatLabel + '</span></button>';
+      if (openSrcId === mySeg.id) srcObj = mySeg;
+      footerHtml = '<div class="d7-withheld"><b>Segment view — ' + mySeg.label + ' only.</b> Firm total AUM and all other client segment figures are withheld in this viewing position.</div>';
+    }
+
+    var srcHtml = "";
+    if (srcObj) {
+      srcHtml = '<div class="d7-src" id="unif-d7-src-panel"><strong>Source record — ' + srcObj.label + ' (' + srcObj.fmt + '):</strong> ' + srcObj.basis + ' <button type="button" class="d7-btn" data-d7-close="1" style="margin-left:8px">Close source</button></div>';
+    }
+
+    return '<div class="d7-head">' +
+        '<div><h3 class="d7-title">Platform AUM — IA Portfolio (Sample)</h3></div>' +
+        '<div class="d7-ctrls">' +
+          '<span class="d7-badge">SAMPLE · AUM LEDGER</span>' +
+          '<label for="unif-d7-pos" style="font-size:11px;color:#A59A85">Viewing position:</label>' +
+          '<select id="unif-d7-pos" aria-label="AUM viewing position">' + optHtml + '</select>' +
+          '<button type="button" class="d7-btn" id="unif-d7-export">Export AUM</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="d7-grid">' + tilesHtml + '</div>' +
+      footerHtml + srcHtml;
+  }
+
+  function scrubSearchPopForSegment(doc, pos) {
+    if (FULL_POSITIONS[pos]) return;
+    try {
+      var sp = doc.getElementById("r61-search-pop");
+      if (!sp || !sp.innerText) return;
+      var mySeg = AUM_SEGMENTS.find(function(s){ return s.id === pos; });
+      var forbidden = [AUM_FIRM.fmt].concat(AUM_SEGMENTS.filter(function(s){ return !mySeg || s.id !== mySeg.id; }).map(function(s){ return s.fmt; }));
+      for (var i = 0; i < forbidden.length; i++) {
+        if (sp.innerText.indexOf(forbidden[i]) !== -1) {
+          sp.textContent = "Withheld in this segment viewing position.";
+          break;
+        }
+      }
+    } catch(e){}
+  }
+
+  var openSrcByDoc = "";
+
+  function renderD7() {
+    var doc = getAppDoc();
+    if (!doc) return;
+    injectStyle(doc);
+    hoistSearchPop(doc);
+
+    var rm = getActiveRoom(doc);
+    var pos = getViewingPosition(doc);
+    scrubSearchPopForSegment(doc, pos);
+
+    /* Mount ONLY on Adviser & Money Management, Portfolio Management, BD Trader Pro, Compliance and Operation, and Client (not REM/DA) */
+    var ALLOWED_ROOMS = { "Adviser & Money Management": true, "Portfolio Management": true, "BD Trader Pro": true, "Compliance and Operation": true, "Client": true };
+    var existing = doc.getElementById("unif-d7-aum");
+    if (!ALLOWED_ROOMS[rm]) {
+      if (existing && existing.parentNode) existing.parentNode.removeChild(existing);
+      return;
+    }
+    var host = doc.querySelector("#r24-main") || doc.querySelector("main#r60-client") || doc.querySelector("#app main");
+    if (!host) return;
+    var fullyManaged = isFullyManagedClient(doc);
+    var stateKey = rm + "|" + pos + "|" + openSrcByDoc + "|" + (fullyManaged ? "fm" : "ok");
+    if (existing && existing.getAttribute("data-d7-key") === stateKey) return;
+
+    if (!existing) {
+      existing = doc.createElement("section");
+      existing.id = "unif-d7-aum";
+      existing.setAttribute("aria-label", "Platform AUM visibility display");
+      if (rm === "BD Trader Pro") {
+        existing.style.gridColumn = "1 / -1";
+      }
+      /* Append cleanly at the end of the main container so mounting never shifts above-the-fold layout (0 CLS) */
+      host.appendChild(existing);
+    }
+    existing.setAttribute("data-d7-key", stateKey);
+    existing.innerHTML = buildCardHTML(pos, openSrcByDoc, fullyManaged);
+  }
+
+  function bindEvents(doc) {
+    if (!doc || doc.__unifD7Bound) return;
+    doc.__unifD7Bound = true;
+    doc.addEventListener("pointerover", function(e){
+      var t = e.target && e.target.closest ? e.target.closest(".r63-ctx-search, header#masthead .r15-host") : null;
+      if (!t) return;
+      var pop = t.querySelector(":scope > .r15-pop");
+      if (pop) {
+        t.classList.add("r15-open");
+        pop.classList.add("d2-open");
+        pop.style.setProperty("display", "block", "important");
+        pop.style.setProperty("pointer-events", "auto", "important");
+        pop.style.setProperty("z-index", "99999", "important");
+      }
+    }, true);
+    doc.addEventListener("pointerout", function(e){
+      var t = e.target && e.target.closest ? e.target.closest(".r63-ctx-search, header#masthead .r15-host") : null;
+      if (!t || (e.relatedTarget && t.contains(e.relatedTarget))) return;
+      var pop = t.querySelector(":scope > .r15-pop");
+      if (pop) { t.classList.remove("r15-open"); pop.classList.remove("d2-open"); pop.style.removeProperty("display"); }
+    }, true);
+    doc.addEventListener("focusin", function(e){
+      var t = e.target && e.target.closest ? e.target.closest(".r63-ctx-search, header#masthead .r15-host") : null;
+      if (!t) return;
+      var pop = t.querySelector(":scope > .r15-pop");
+      if (pop) { t.classList.add("r15-open"); pop.classList.add("d2-open"); pop.style.setProperty("display", "block", "important"); pop.style.setProperty("pointer-events", "auto", "important"); }
+    }, true);
+    doc.addEventListener("focusout", function(e){
+      var t = e.target && e.target.closest ? e.target.closest(".r63-ctx-search, header#masthead .r15-host") : null;
+      if (!t || (e.relatedTarget && t.contains(e.relatedTarget))) return;
+      var pop = t.querySelector(":scope > .r15-pop");
+      if (pop) { t.classList.remove("r15-open"); pop.classList.remove("d2-open"); pop.style.removeProperty("display"); }
+    }, true);
+    doc.addEventListener("change", function(e){
+      var t = e.target;
+      if (!t) return;
+      if (t.id === "unif-d7-pos") {
+        openSrcByDoc = "";
+        setViewingPosition(t.value);
+        renderD7();
+      } else if (t.getAttribute && t.getAttribute("data-a") === "actor") {
+        if (ACTOR_TO_SEG[t.value]) {
+          openSrcByDoc = "";
+          setViewingPosition(ACTOR_TO_SEG[t.value]);
+          renderD7();
+        } else {
+          openSrcByDoc = "";
+          setViewingPosition("adviser");
+          renderD7();
+        }
+      } else if (t.id === "r60-service-model") {
+        setTimeout(renderD7, 80);
+      }
+    }, true);
+
+    doc.addEventListener("click", function(e){
+      var t = e.target;
+      if (!t || !t.closest) return;
+      var tile = t.closest("[data-d7-src]");
+      if (tile) {
+        var sid = tile.getAttribute("data-d7-src");
+        openSrcByDoc = (openSrcByDoc === sid) ? "" : sid;
+        renderD7();
+        return;
+      }
+      if (t.closest("[data-d7-close]")) {
+        openSrcByDoc = "";
+        renderD7();
+        return;
+      }
+      if (t.closest("#unif-d7-export")) {
+        var pos = getViewingPosition(doc);
+        var payload;
+        if (FULL_POSITIONS[pos]) {
+          payload = { viewingPosition: pos, sampleData: true, firmTotalAUM: AUM_FIRM.fmt, segments: AUM_SEGMENTS.map(function(s){ return { segment: s.label, amount: s.fmt }; }) };
+        } else {
+          var mySeg = AUM_SEGMENTS.find(function(s){ return s.id === pos; }) || AUM_SEGMENTS[0];
+          payload = { viewingPosition: pos, sampleData: true, segment: mySeg.label, amount: mySeg.fmt, notice: "Firm total and other segment figures withheld." };
+        }
+        window.__unifD7LastExport = JSON.stringify(payload);
+        var sp = doc.getElementById("unif-d7-src-panel");
+        if (!sp) {
+          var box = doc.getElementById("unif-d7-aum");
+          if (box) {
+            var d = doc.createElement("div");
+            d.className = "d7-src";
+            d.id = "unif-d7-export-out";
+            d.textContent = "Export ready (" + pos + ", sample data): " + window.__unifD7LastExport;
+            box.appendChild(d);
+          }
+        }
+        return;
+      }
+    }, true);
+  }
+
+  setInterval(function(){
+    try {
+      var doc = getAppDoc();
+      if (doc) { bindEvents(doc); renderD7(); }
+    } catch(e){}
+  }, 350);
+})();
+
 </script>
 </body>
 </html>
