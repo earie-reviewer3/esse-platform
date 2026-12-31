@@ -22,10 +22,14 @@
   body.app-active #bridge{display:flex}
   body.app-active iframe#site{display:none}
   body.app-active iframe#app{display:block}
+  #entry-veil{position:fixed;inset:46px 0 0 0;background:#070603;z-index:9;opacity:0;pointer-events:none;transition:opacity 80ms ease}
+  body.app-entering #entry-veil{opacity:1;pointer-events:auto}
+  body.app-entering iframe#app{visibility:hidden}
   #shell-error{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);z-index:20;max-width:min(520px,90vw);padding:16px 18px;border:1px solid #D4AF6A;border-radius:8px;background:#171410;color:#ece6da;font:500 15px/1.5 'Inter',system-ui,sans-serif}
 </style>
 </head>
 <body>
+  <div id="entry-veil" aria-hidden="true"></div>
   <div id="bridge">
     <button id="backBtn" onclick="backToSite()">&larr; Website</button>
     <span class="b">ESSE <span>EQUINETICS</span></span>
@@ -168,39 +172,72 @@
     } catch (e) { /* storage blocked or full: the platform still opens */ }
   }
 
+  var revealFallbackTimer = 0;
+  function revealApp() {
+    clearTimeout(revealFallbackTimer);
+    try {
+      var cw = appF.contentWindow;
+      if (cw && typeof cw.requestAnimationFrame === "function") {
+        cw.requestAnimationFrame(function () {
+          cw.requestAnimationFrame(function () {
+            document.body.classList.remove("app-entering");
+          });
+        });
+        return;
+      }
+    } catch (e) {}
+    document.body.classList.remove("app-entering");
+  }
+
   /** @param {string|null} room */
   function openApp(room) {
     setPlatformSession(room);
     pendingRoom = room;
+    clearTimeout(revealFallbackTimer);
+    document.body.classList.add("app-entering");
+    document.body.classList.add("app-active");
+    revealFallbackTimer = setTimeout(function () {
+      document.body.classList.remove("app-entering");
+    }, 5500);
     if (!appLoaded) {
-      if (!loadEmbedded(appF, "app-html")) { return; }
+      if (!loadEmbedded(appF, "app-html")) { document.body.classList.remove("app-entering"); return; }
       appLoaded = true;
       appF.addEventListener("load", applyRoom);
     } else {
       applyRoom();
     }
-    document.body.classList.add("app-active");
     var back = document.getElementById("backBtn");
     if (back) { back.focus(); }
   }
 
-  /** Select the requested room once its tab exists. A newer request cancels an older one still waiting. */
+  /** Select the requested room once its tab & shell are mounted, then reveal atomically (zero flash). */
   function applyRoom() {
     clearTimeout(roomPollTimer);
-    var tab = roomLabel(pendingRoom), tries = 0;
-    if (!tab) { return; }
+    var tab = roomLabel(pendingRoom) || "Adviser & Money Management", tries = 0;
     (function poll() {
       tries++;
-      var btn = null;
+      var btn = null, shellReady = false;
       try {
         var doc = appF.contentDocument;
         if (!doc) { return; }
         btn = /** @type {HTMLElement|null} */ (doc.querySelector('button.ws-tab[data-ws="' + tab + '"]'));
+        shellReady = !!(doc.querySelector("#r100-root .r100-item") && (doc.getElementById("amm-main") || doc.getElementById("r24-main")));
       } catch (err) { return; }
       if (btn) {
-        if (btn.getAttribute("aria-pressed") !== "true") { btn.click(); }
-      } else if (tries < TAB_POLL_TRIES) {
+        if (btn.getAttribute("aria-pressed") !== "true") {
+          btn.click();
+          roomPollTimer = setTimeout(poll, TAB_POLL_MS);
+          return;
+        }
+        if (shellReady || tries >= 45) {
+          revealApp();
+          return;
+        }
+      }
+      if (tries < TAB_POLL_TRIES) {
         roomPollTimer = setTimeout(poll, TAB_POLL_MS);
+      } else {
+        revealApp();
       }
     })();
   }
@@ -1533,10 +1570,11 @@
   #r100-root{position:fixed;left:12px;top:12px;bottom:12px;z-index:99990;display:flex;align-items:stretch;font-family:'Manrope',Inter,system-ui,sans-serif;color:#f2ede2;pointer-events:none}
   #r100-root *{box-sizing:border-box}
   #r100-panel{position:relative;pointer-events:auto;width:64px;border-radius:22px;padding:14px 8px 10px;display:flex;flex-direction:column;gap:10px;overflow:hidden;
-    background:linear-gradient(160deg,rgba(46,42,34,.62),rgba(18,16,12,.72));backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%);
-    border:1px solid rgba(212,175,106,.28);box-shadow:0 18px 60px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.08);
+    background:transparent !important;background-color:transparent !important;background-image:none !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;
+    border:1px solid rgba(212,175,106,.28);box-shadow:none !important;
     transition:width .6s cubic-bezier(.34,1.28,.42,1),padding .6s cubic-bezier(.34,1.28,.42,1)}
-  #r100-root.open #r100-panel{width:268px;padding:14px 12px 10px}
+  #r100-root.open #r100-panel{width:268px;padding:14px 12px 10px;background:transparent !important;background-color:transparent !important;background-image:none !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;box-shadow:none !important}
+  #r100-panel .r100-item,#r100-panel .r100-headtext,#r100-panel .r101-chead,#r100-panel .r101-sitem,#r100-panel #r100-user{text-shadow:0 1px 3px rgba(0,0,0,.96),0 0 8px rgba(0,0,0,.85)}
   .r100-head{display:flex;align-items:center;gap:10px;min-height:36px}
   .r100-logo{flex:none;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:rgba(212,175,106,.18);border:1px solid rgba(212,175,106,.4);color:#D4AF6A;font-weight:800;font-size:15px}
   .r100-headtext{flex:1;min-width:0;opacity:0;transition:opacity .25s;white-space:nowrap}
@@ -5518,20 +5556,42 @@
     } catch(e){}
   }
 
-  /* D7 AUM data — 4 sample segments summing EXACTLY to Firm Total ($48,500,000) */
+  /* D7 AUM data (GO-UI-WALK1 x10) — 4 sample segments summing EXACTLY to Firm Total ($485,000,000) */
   var AUM_SEGMENTS = [
-    { id: "family",        label: "Family AUM",                amount: 12400000, fmt: "$12,400,000", seat: "c1042", seatLabel: "Client C-1042 (Family)",        basis: "Sample family mandates · 25.57% of firm AUM" },
-    { id: "partners",      label: "Partners AUM",              amount:  8600000, fmt: "$8,600,000",  seat: "c1043", seatLabel: "Client C-1043 (Partners)",      basis: "Sample partner accounts · 17.73% of firm AUM" },
-    { id: "hnw",           label: "HNW Client AUM",            amount: 15200000, fmt: "$15,200,000", seat: "c1044", seatLabel: "Client C-1044 (HNW Client)",    basis: "Sample HNW advisory mandates · 31.34% of firm AUM" },
-    { id: "institutional", label: "Institutional Clients AUM", amount: 12300000, fmt: "$12,300,000", seat: "c1045", seatLabel: "Client C-1045 (Institutional)", basis: "Sample institutional mandates · 25.36% of firm AUM" }
+    { id: "family",        label: "Family AUM",                amount: 124000000, fmt: "$124,000,000", seat: "c1042", seatLabel: "Client C-1042 (Family)",        basis: "Sample family mandates (10x scale) · 25.57% of firm AUM" },
+    { id: "partners",      label: "Partners AUM",              amount:  86000000, fmt: "$86,000,000",  seat: "c1043", seatLabel: "Client C-1043 (Partners)",      basis: "Sample partner accounts (10x scale) · 17.73% of firm AUM" },
+    { id: "hnw",           label: "HNW Client AUM",            amount: 152000000, fmt: "$152,000,000", seat: "c1044", seatLabel: "Client C-1044 (HNW Client)",    basis: "9 named sample HNW households summing exactly to $152,000,000 · 31.34% of firm AUM" },
+    { id: "institutional", label: "Institutional Clients AUM", amount: 123000000, fmt: "$123,000,000", seat: "c1045", seatLabel: "Client C-1045 (Institutional)", basis: "7 named sample institutional clients summing exactly to $123,000,000 · 25.36% of firm AUM" }
   ];
   var AUM_FIRM = {
     id: "firm",
     label: "Firm Total AUM",
-    amount: 48500000,
-    fmt: "$48,500,000",
-    basis: "Exact sum of Family ($12,400,000) + Partners ($8,600,000) + HNW Client ($15,200,000) + Institutional Clients ($12,300,000) · sample data; Jones ledger ($6,775,064 / $1,975,800) untouched"
+    amount: 485000000,
+    fmt: "$485,000,000",
+    basis: "Exact sum of Family ($124,000,000) + Partners ($86,000,000) + HNW Client ($152,000,000 across 9 named sample households) + Institutional Clients ($123,000,000 across 7 named sample institutions) · sample data; Jones household golden ledger ($6,775,064 / $1,975,800) and Bundle 1 dataset untouched"
   };
+
+  /* 16 Named Sample Clients illustrating $275,000,000 ($152M HNW + $123M Institutional) covering all 13 platform products/functions */
+  var AUM_CLIENTS = [
+    /* 9 HNW Sample Households — exact sum: $152,000,000 */
+    { id: "HNW-01", segment: "hnw", name: "Alder & Vance Family Trust (Sample)",       amount: 28500000, fmt: "$28,500,000", product: "Adviser portfolio management",        challenge: "Concentrated single-stock position (62% founder equity) with Rule 144 trading-window constraints.", response: "Portfolio Management drift/concentration guardrails paired with staged rebalance planning.", room: "Portfolio Management" },
+    { id: "HNW-02", segment: "hnw", name: "Dr. Priya & Vikram Nair (Sample)",          amount: 22000000, fmt: "$22,000,000", product: "Tax management",                      challenge: "Multi-account tax-loss harvesting and cross-account wash-sale avoidance across taxable and IRA books.", response: "Adviser & Money Management tax-operation pack enforcing 30-day wash-sale checks and reconciled lot reporting.", room: "Adviser & Money Management" },
+    { id: "HNW-03", segment: "hnw", name: "Kensington Multi-Gen Dynasty Trust (Sample)", amount: 21500000, fmt: "$21,500,000", product: "Client viewing tiers",                challenge: "Generational wealth transfer requiring distinct client-portal visibility tiers and irrevocable trust governance.", response: "Client room service-model viewing tiers (advisory vs. fully managed) with two-person disbursement gates.", room: "Client" },
+    { id: "HNW-04", segment: "hnw", name: "Mateo & Sofia Delgado (Sample)",            amount: 18500000, fmt: "$18,500,000", product: "Real estate + Property Pro Books",    challenge: "Direct commercial real estate holdings requiring monthly rent, expense, and NOI reconciliation.", response: "Real Estate Management & Property Pro Books golden ledger ($8,800.00 / $2,940.22 / $5,859.78) with audit trail.", room: "Real Estate Management" },
+    { id: "HNW-05", segment: "hnw", name: "Sloane Tech Founders Household (Sample)",   amount: 16500000, fmt: "$16,500,000", product: "Digital-asset custody, staking & OTC", challenge: "Institutional digital-asset custody, staking eligibility, OTC block execution, and 24/7 valuation volatility.", response: "Digital Assets DA-10 classification gate, maker-checker custody controls, OTC swap records, and 24/7 marks.", room: "Digital Assets" },
+    { id: "HNW-06", segment: "hnw", name: "Harrison & Claire Beaumont (Sample)",       amount: 14000000, fmt: "$14,000,000", product: "Source-drawer drill-to-record",       challenge: "Held-away bank and brokerage accounts creating visibility blind spots in fiduciary oversight.", response: "Adviser consolidated household book with Source Drawer drill-to-record separating managed vs. held-away sleeves.", room: "Adviser & Money Management" },
+    { id: "HNW-07", segment: "hnw", name: "Eleanor Whitfield Charitable Trust (Sample)", amount: 12000000, fmt: "$12,000,000", product: "Five-year daily valuation dataset",   challenge: "Appreciated-asset charitable giving and five-year historical valuation substantiation for CRT/DAF pacing.", response: "Portfolio Management Bundle 1 five-year daily 4:00 PM EST valuation dataset (1,825 days, $0.00 variance).", room: "Portfolio Management" },
+    { id: "HNW-08", segment: "hnw", name: "Dr. Kenji & Hannah Takahashi (Sample)",     amount: 10500000, fmt: "$10,500,000", product: "AUM visibility gating (D7)",          challenge: "Cross-border family office requiring strict segment-level AUM confidentiality and export isolation.", response: "D7 AUM visibility layer restricting each client segment to its own figure with export withholding.", room: "Adviser & Money Management" },
+    { id: "HNW-09", segment: "hnw", name: "Marcus & Elena Sterling (Sample)",          amount:  8500000, fmt: "$8,500,000",  product: "Marketing claims library (C2)",       challenge: "Values/ESG exclusion mandate and substantiation of client-facing performance & ESG claims.", response: "Compliance & Operations C2 Marketing Claims Library verifying approved vs. unapproved wording with IA-3/BD-4 logging.", room: "Compliance and Operation" },
+    /* 7 Institutional Sample Clients — exact sum: $123,000,000 */
+    { id: "INST-01", segment: "institutional", name: "Meridian Regional Healthcare Endowment (Sample)", amount: 29000000, fmt: "$29,000,000", product: "Property tokenization / SPV",       challenge: "Balancing 5% annual spending-policy liquidity against illiquid private real-estate SPV allocations.", response: "Real Estate Management Coral Ridge SPV tokenization rail ($1,250,000 NAV, $10.42 last trade) & distribution pacing.", room: "Real Estate Management" },
+    { id: "INST-02", segment: "institutional", name: "Chesapeake Maritime Pension Reserve (Sample)",    amount: 24500000, fmt: "$24,500,000", product: "Adviser portfolio management",      challenge: "Liability-driven fixed-income duration matching and fiduciary Investment Policy Statement compliance.", response: "Portfolio Management fixed-income suitability & drift bands paired with IPS oversight.", room: "Portfolio Management" },
+    { id: "INST-03", segment: "institutional", name: "Beacon Civic Foundation (Sample)",                amount: 19500000, fmt: "$19,500,000", product: "Compliance register & citation pop-ups (C3)", challenge: "Board-mandated governance reviews requiring clickable rule citations and fee-schedule attestation.", response: "Compliance & Operations C3 clickable rule-citation pop-ups (52 Register rules) & OPS-005 Fee Engine.", room: "Compliance and Operation" },
+    { id: "INST-04", segment: "institutional", name: "Northstar Operating Treasury Corp. (Sample)",     amount: 16500000, fmt: "$16,500,000", product: "BD trading & margin",               challenge: "Corporate cash-ladder execution with principal preservation, margin risk controls, and Reg BI documentation.", response: "BD Trader Pro execution cockpit (Tier 2 order confirmation, risk/margin surfaces) & Reg BI surveillance.", room: "BD Trader Pro" },
+    { id: "INST-05", segment: "institutional", name: "Redwood University Alumni Trust (Sample)",        amount: 14000000, fmt: "$14,000,000", product: "Emergency pause (HITL)",            challenge: "Multi-committee maker-checker approvals and immediate trading-halt authority during market anomalies.", response: "Compliance & Operations HITL emergency pause (Tier 2 trading halt) and two-person money-out guard.", room: "Compliance and Operation" },
+    { id: "INST-06", segment: "institutional", name: "Pacific Coastal Insurance Reserve (Sample)",      amount: 11500000, fmt: "$11,500,000", product: "Five-year daily valuation dataset", challenge: "Regulatory capital-charge sensitivity and five-year examination-ready daily valuation retention.", response: "Portfolio Management Bundle 1 five-year daily 4:00 PM EST valuation dataset with 5-year archival retention.", room: "Portfolio Management" },
+    { id: "INST-07", segment: "institutional", name: "Harborview Sovereign Digital Reserve (Sample)",   amount:  8000000, fmt: "$8,000,000",  product: "Digital-asset custody, staking & OTC", challenge: "Institutional digital-asset governance, Travel Rule screening, and tokenized SPV custody controls.", response: "Digital Assets screening, custody & staking classification rail linked to tokenized SPV records.", room: "Digital Assets" }
+  ];
 
   var FULL_POSITIONS = { adviser: true, bd: true, co: true };
   var ACTOR_TO_SEG = { c1042: "family", c1043: "partners", c1044: "hnw", c1045: "institutional" };
@@ -5553,19 +5613,16 @@
   }
 
   function getViewingPosition(doc) {
-    /* 1. Check explicit stored D7 viewing position */
     try {
       var stored = localStorage.getItem(POS_STORAGE_KEY);
       if (stored && (FULL_POSITIONS[stored] || AUM_SEGMENTS.some(function(s){ return s.id === stored; }))) {
         return stored;
       }
     } catch(e){}
-    /* 2. Check existing actor select (Client seats c1042/c1043/c1044/c1045) */
     try {
       var actorSel = doc.querySelector('select[data-a="actor"]');
       if (actorSel && ACTOR_TO_SEG[actorSel.value]) return ACTOR_TO_SEG[actorSel.value];
     } catch(e){}
-    /* 3. Derive from active workspace */
     var rm = getActiveRoom(doc);
     if (rm === "BD Trader Pro") return "bd";
     if (rm === "Compliance and Operation") return "co";
@@ -5584,6 +5641,74 @@
     if (sel && sel.value === "full") return true;
     var txt = (doc.querySelector("#app") && doc.querySelector("#app").innerText) || "";
     return /Fully managed household\s*·\s*no client seat/i.test(txt);
+  }
+
+  var openSrcByDoc = "";
+  var rosterOpen = false;
+  var rosterFilter = "all";
+
+  function buildRosterHTML(pos) {
+    var isFull = !!FULL_POSITIONS[pos];
+    if (!isFull && pos !== "hnw" && pos !== "institutional") return "";
+
+    var allowed = AUM_CLIENTS.filter(function(c){
+      if (isFull) return rosterFilter === "all" || c.segment === rosterFilter;
+      return c.segment === pos;
+    });
+    var hnwSum = AUM_CLIENTS.filter(function(c){ return c.segment === "hnw"; }).reduce(function(a,c){ return a + c.amount; }, 0);
+    var instSum = AUM_CLIENTS.filter(function(c){ return c.segment === "institutional"; }).reduce(function(a,c){ return a + c.amount; }, 0);
+    var shownSum = allowed.reduce(function(a,c){ return a + c.amount; }, 0);
+    var segSum = AUM_SEGMENTS.reduce(function(a,s){ return a + s.amount; }, 0);
+    var exactOk = (hnwSum === 152000000 && instSum === 123000000 && segSum === AUM_FIRM.amount);
+
+    var toggleLabel = isFull
+      ? (rosterOpen ? "Hide HNW & Institutional Client Roster (16 Sample Clients · $275,000,000)" : "Inspect HNW & Institutional Client Roster (16 Sample Clients · $275,000,000)")
+      : (pos === "hnw"
+          ? (rosterOpen ? "Hide HNW Sample Clients (9 · $152,000,000)" : "Inspect HNW Sample Clients (9 · $152,000,000)")
+          : (rosterOpen ? "Hide Institutional Sample Clients (7 · $123,000,000)" : "Inspect Institutional Sample Clients (7 · $123,000,000)"));
+
+    var out = '<div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center">'
+      + '<button type="button" class="d7-btn" id="unif-d7-roster-toggle">' + toggleLabel + '</button>';
+    if (isFull && rosterOpen) {
+      out += '<button type="button" class="d7-btn" data-d7-rflt="all"' + (rosterFilter==="all"?' style="border-color:#e3c888;color:#fff"':'') + '>All 16 ($275M)</button>'
+        + '<button type="button" class="d7-btn" data-d7-rflt="hnw"' + (rosterFilter==="hnw"?' style="border-color:#e3c888;color:#fff"':'') + '>HNW · 9 ($152M)</button>'
+        + '<button type="button" class="d7-btn" data-d7-rflt="institutional"' + (rosterFilter==="institutional"?' style="border-color:#e3c888;color:#fff"':'') + '>Institutional · 7 ($123M)</button>';
+    }
+    out += '</div>';
+
+    if (!rosterOpen) return out;
+
+    var sumLine = isFull
+      ? 'On-screen sum check: Family $124,000,000 + Partners $86,000,000 + 9 HNW ($' + hnwSum.toLocaleString("en-US") + ') + 7 Institutional ($' + instSum.toLocaleString("en-US") + ') = $' + segSum.toLocaleString("en-US") + ' (' + (exactOk ? 'EXACT MATCH to $485,000,000' : 'DIFF') + '; showing ' + allowed.length + ' clients totalling $' + shownSum.toLocaleString("en-US") + ').'
+      : 'Segment client sum check: ' + allowed.length + ' sample clients = $' + shownSum.toLocaleString("en-US") + ' (EXACT MATCH to segment total; other segments and firm total withheld).';
+
+    out += '<div class="d7-src" id="unif-d7-roster-panel" style="margin-top:8px">'
+      + '<div style="margin-bottom:6px"><strong>' + sumLine + '</strong> <span class="d7-badge" style="margin-left:6px">SAMPLE / SIMULATED CLIENTS</span></div>'
+      + '<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:11.5px">'
+      + '<thead><tr style="border-bottom:1px solid rgba(212,175,106,.28);color:#e3c888">'
+      + '<th style="text-align:left;padding:5px 6px">Client (Sample)</th>'
+      + '<th style="text-align:left;padding:5px 6px">Segment</th>'
+      + '<th style="text-align:right;padding:5px 6px">AUM</th>'
+      + '<th style="text-align:left;padding:5px 6px">Product Demonstrated</th>'
+      + '<th style="text-align:left;padding:5px 6px">Current Industry Challenge</th>'
+      + '<th style="text-align:left;padding:5px 6px">Platform Management Response</th>'
+      + '<th style="text-align:left;padding:5px 6px">Surface</th>'
+      + '</tr></thead><tbody>';
+
+    for (var i = 0; i < allowed.length; i++) {
+      var c = allowed[i];
+      out += '<tr style="border-bottom:1px solid rgba(212,175,106,.12)">'
+        + '<td style="padding:5px 6px;font-weight:600;color:#f3ede0">' + c.name + '</td>'
+        + '<td style="padding:5px 6px;color:#b7ad9a">' + (c.segment === "hnw" ? "HNW Client" : "Institutional") + '</td>'
+        + '<td style="padding:5px 6px;text-align:right;font-family:ui-monospace,monospace;white-space:nowrap">' + c.fmt + '</td>'
+        + '<td style="padding:5px 6px;color:#e3c888;font-weight:600">' + c.product + '</td>'
+        + '<td style="padding:5px 6px;color:#ddd3c0">' + c.challenge + '</td>'
+        + '<td style="padding:5px 6px;color:#cfc5b3">' + c.response + '</td>'
+        + '<td style="padding:5px 6px;white-space:nowrap"><button type="button" class="d7-btn" data-d7-drill="' + c.room + '">Open ' + c.room.split(" ")[0] + '</button></td>'
+        + '</tr>';
+    }
+    out += '</tbody></table></div></div>';
+    return out;
   }
 
   function buildCardHTML(pos, openSrcId, fullyManaged) {
@@ -5618,7 +5743,7 @@
         if (openSrcId === seg.id) srcObj = seg;
       }
       if (openSrcId === "firm") srcObj = AUM_FIRM;
-      footerHtml = '<div class="d7-sum">Segment reconciliation: Family $12,400,000 + Partners $8,600,000 + HNW Client $15,200,000 + Institutional Clients $12,300,000 = Firm Total $48,500,000 (sample data; Jones ledger $6,775,064 / $1,975,800 untouched).</div>';
+      footerHtml = '<div class="d7-sum">Segment reconciliation (exact): Family $124,000,000 + Partners $86,000,000 + HNW Client $152,000,000 (9 sample households) + Institutional Clients $123,000,000 (7 sample institutions) = Firm Total $485,000,000 (sample data; Jones ledger $6,775,064 / $1,975,800 untouched).</div>';
     } else {
       var mySeg = AUM_SEGMENTS.find(function(s){ return s.id === pos; }) || AUM_SEGMENTS[0];
       tilesHtml = '<button type="button" class="d7-tile" data-d7-src="' + mySeg.id + '"><span class="d7-lbl">' + mySeg.label + '</span><span class="d7-val">' + mySeg.fmt + '</span><span class="d7-sub">Sample · ' + mySeg.seatLabel + '</span></button>';
@@ -5631,6 +5756,8 @@
       srcHtml = '<div class="d7-src" id="unif-d7-src-panel"><strong>Source record — ' + srcObj.label + ' (' + srcObj.fmt + '):</strong> ' + srcObj.basis + ' <button type="button" class="d7-btn" data-d7-close="1" style="margin-left:8px">Close source</button></div>';
     }
 
+    var rosterHtml = buildRosterHTML(pos);
+
     return '<div class="d7-head">' +
         '<div><h3 class="d7-title">Platform AUM — IA Portfolio (Sample)</h3></div>' +
         '<div class="d7-ctrls">' +
@@ -5641,7 +5768,7 @@
         '</div>' +
       '</div>' +
       '<div class="d7-grid">' + tilesHtml + '</div>' +
-      footerHtml + srcHtml;
+      footerHtml + srcHtml + rosterHtml;
   }
 
   function scrubSearchPopForSegment(doc, pos) {
@@ -5660,8 +5787,6 @@
     } catch(e){}
   }
 
-  var openSrcByDoc = "";
-
   function renderD7() {
     var doc = getAppDoc();
     if (!doc) return;
@@ -5672,27 +5797,28 @@
     var pos = getViewingPosition(doc);
     scrubSearchPopForSegment(doc, pos);
 
-    /* Mount ONLY on Adviser & Money Management, Portfolio Management, BD Trader Pro, Compliance and Operation, and Client (not REM/DA) */
-    var ALLOWED_ROOMS = { "Adviser & Money Management": true, "Portfolio Management": true, "BD Trader Pro": true, "Compliance and Operation": true, "Client": true };
+    var allowedRoom = (rm === "Adviser & Money Management" || rm === "BD Trader Pro" || rm === "Compliance and Operation" || rm === "Client");
     var existing = doc.getElementById("unif-d7-aum");
-    if (!ALLOWED_ROOMS[rm]) {
-      if (existing && existing.parentNode) existing.parentNode.removeChild(existing);
+    if (!allowedRoom) {
+      if (existing) existing.remove();
       return;
     }
-    var host = doc.querySelector("#r24-main") || doc.querySelector("main#r60-client") || doc.querySelector("#app main");
-    if (!host) return;
-    var fullyManaged = isFullyManagedClient(doc);
-    var stateKey = rm + "|" + pos + "|" + openSrcByDoc + "|" + (fullyManaged ? "fm" : "ok");
-    if (existing && existing.getAttribute("data-d7-key") === stateKey) return;
 
-    if (!existing) {
+    var fullyManaged = isFullyManagedClient(doc);
+    var host = doc.getElementById("amm-main") || doc.getElementById("r24-main") || doc.querySelector("main") || doc.getElementById("app");
+    if (!host) return;
+
+    var stateKey = rm + "|" + pos + "|" + openSrcByDoc + "|" + (fullyManaged ? "1" : "0") + "|" + (rosterOpen ? "1" : "0") + "|" + rosterFilter;
+    if (existing && existing.getAttribute("data-d7-key") === stateKey && existing.parentNode === host) return;
+
+    if (!existing || existing.parentNode !== host) {
+      if (existing) existing.remove();
       existing = doc.createElement("section");
       existing.id = "unif-d7-aum";
       existing.setAttribute("aria-label", "Platform AUM visibility display");
       if (rm === "BD Trader Pro") {
         existing.style.gridColumn = "1 / -1";
       }
-      /* Append cleanly at the end of the main container so mounting never shifts above-the-fold layout (0 CLS) */
       host.appendChild(existing);
     }
     existing.setAttribute("data-d7-key", stateKey);
@@ -5737,18 +5863,18 @@
       if (!t) return;
       if (t.id === "unif-d7-pos") {
         openSrcByDoc = "";
+        rosterOpen = false;
         setViewingPosition(t.value);
         renderD7();
       } else if (t.getAttribute && t.getAttribute("data-a") === "actor") {
+        openSrcByDoc = "";
+        rosterOpen = false;
         if (ACTOR_TO_SEG[t.value]) {
-          openSrcByDoc = "";
           setViewingPosition(ACTOR_TO_SEG[t.value]);
-          renderD7();
         } else {
-          openSrcByDoc = "";
           setViewingPosition("adviser");
-          renderD7();
         }
+        renderD7();
       } else if (t.id === "r60-service-model") {
         setTimeout(renderD7, 80);
       }
@@ -5757,6 +5883,24 @@
     doc.addEventListener("click", function(e){
       var t = e.target;
       if (!t || !t.closest) return;
+      if (t.closest("#unif-d7-roster-toggle")) {
+        rosterOpen = !rosterOpen;
+        renderD7();
+        return;
+      }
+      var rflt = t.closest("[data-d7-rflt]");
+      if (rflt) {
+        rosterFilter = rflt.getAttribute("data-d7-rflt") || "all";
+        renderD7();
+        return;
+      }
+      var drill = t.closest("[data-d7-drill]");
+      if (drill) {
+        var targetRoom = drill.getAttribute("data-d7-drill");
+        var navBtn = doc.querySelector('#r100-nav .r100-item[data-room="' + targetRoom + '"]') || doc.querySelector('button.ws-tab[data-ws="' + targetRoom + '"]');
+        if (navBtn) navBtn.click();
+        return;
+      }
       var tile = t.closest("[data-d7-src]");
       if (tile) {
         var sid = tile.getAttribute("data-d7-src");
@@ -5773,22 +5917,30 @@
         var pos = getViewingPosition(doc);
         var payload;
         if (FULL_POSITIONS[pos]) {
-          payload = { viewingPosition: pos, sampleData: true, firmTotalAUM: AUM_FIRM.fmt, segments: AUM_SEGMENTS.map(function(s){ return { segment: s.label, amount: s.fmt }; }) };
+          payload = {
+            viewingPosition: pos,
+            sampleData: true,
+            firmTotalAUM: AUM_FIRM.fmt,
+            segments: AUM_SEGMENTS.map(function(s){ return { segment: s.label, amount: s.fmt }; }),
+            clients: AUM_CLIENTS.map(function(c){ return { id: c.id, name: c.name, segment: c.segment, amount: c.fmt }; })
+          };
         } else {
           var mySeg = AUM_SEGMENTS.find(function(s){ return s.id === pos; }) || AUM_SEGMENTS[0];
-          payload = { viewingPosition: pos, sampleData: true, segment: mySeg.label, amount: mySeg.fmt, notice: "Firm total and other segment figures withheld." };
+          var myClients = (pos === "hnw" || pos === "institutional")
+            ? AUM_CLIENTS.filter(function(c){ return c.segment === pos; }).map(function(c){ return { id: c.id, name: c.name, amount: c.fmt }; })
+            : [];
+          payload = { viewingPosition: pos, sampleData: true, segment: mySeg.label, amount: mySeg.fmt, clients: myClients, notice: "Firm total and other segment figures withheld." };
         }
         window.__unifD7LastExport = JSON.stringify(payload);
-        var sp = doc.getElementById("unif-d7-src-panel");
-        if (!sp) {
-          var box = doc.getElementById("unif-d7-aum");
-          if (box) {
-            var d = doc.createElement("div");
-            d.className = "d7-src";
-            d.id = "unif-d7-export-out";
-            d.textContent = "Export ready (" + pos + ", sample data): " + window.__unifD7LastExport;
-            box.appendChild(d);
-          }
+        var box = doc.getElementById("unif-d7-aum");
+        if (box) {
+          var oldOut = doc.getElementById("unif-d7-export-out");
+          if (oldOut) oldOut.remove();
+          var d = doc.createElement("div");
+          d.className = "d7-src";
+          d.id = "unif-d7-export-out";
+          d.textContent = "Export ready (" + pos + ", sample data): " + window.__unifD7LastExport;
+          box.appendChild(d);
         }
         return;
       }

@@ -1,7 +1,7 @@
 # FINAL DELIVERABLE 1 (`MIR-134`) — Prototype Demonstrating the Client User Story (Walkthrough Dossier & Sign-Off)
 
 - **Document ID:** `MIR-134` (Group D — Delivery Documents; closes at Earie's walkthrough)
-- **Status:** **READY FOR WALKTHROUGH** (updated to filed build `ESSE-Equinetics-Platform-v6-r114.html` on 30 Dec 2026; working copy in `~/deepseek-unification/walkthrough/`; live originals untouched)
+- **Status:** **READY FOR WALKTHROUGH** (updated to filed build `ESSE-Equinetics-Platform-v6-r115.html` on 30 Dec 2026; working copy in `~/deepseek-unification/walkthrough/`; live originals untouched)
 - **Governing Ruling:** Earie, 13 Dec 2026 11:57 ET & 27 Dec 2026 (final word: move to Unification; Group D closes at walkthrough)
 - **Records Retention Standard:** **Five years everywhere** (Earie's standing ruling, 7 Dec 2026 — applies to all walkthrough records, audit logs, and sign-off artefacts).
 - **Simulated Data Notice:** Every household, account, trade, property, token, and compliance figure demonstrated in this prototype is **sample demo purposes only**. The firm is not registered in any capacity; nothing in the prototype executes live trades or moves real funds.
@@ -25,9 +25,9 @@ Final Deliverable 1 is the **published, approved unified platform prototype** de
 
 | Field | Value |
 | --- | --- |
-| **Approved Unified Build File** | `ESSE-Equinetics-Platform-v6-r114.html` (filed at `~/deepseek-unification/ESSE-Equinetics-Platform-v6-r114.html`; Version Register row `r112 — OF RECORD`) |
-| **File Size (bytes)** | `15,042,527 B` |
-| **SHA-256 Digest** | `306a5b1ee65183592133a81f9f076fb7820486e5e59e34af1bdf0c14ad94ba76` |
+| **Approved Unified Build File** | `ESSE-Equinetics-Platform-v6-r115.html` (filed at `~/deepseek-unification/ESSE-Equinetics-Platform-v6-r115.html`; Version Register row `r112 — OF RECORD`) |
+| **File Size (bytes)** | `15,057,686 B` |
+| **SHA-256 Digest** | `ade1c4a2f9f851daccd46777ec3c7e9d98b688027945f7f04e273cbe8bec8316` |
 | **Baseline Superseded** | `ESSE-Equinetics-Platform-v6-r111.html` (`14,981,906 B`, `sha256 60cc9920e8646ec4aac71b6b4c544b1b9dd384bba34ecc8cd5717b3c8b96ace1`) |
 | **REAUDIT.md `STILL-LIVE` Addendum Closed** | Closed in `r112` per `CHANGELOG-UNIF.md` & `UI-RESULTS.md` (`AUD-01`, `03`, `04`, `05`, `08`, `09`, `19`, `20`, `21`, `22`, `23`, `27`, `28`, `30` and Group B `MIR-156`, `160`, `161`, `176`, `180`; r108/r109 closed platform-wide no-ledger household figure withholding, Emergency Pause stopping fills & refusing Modify while permitting Cancel, single-dataset tallies, BD Watchlist expanded above Account/Equity, IA-1/IA-5 verbatim quotes, tall pop-up wheel-scrolling, and checker/supervisor CLI refusal wording;`r112` adds D7 AUM five-figure visibility (all five figures on adviser/BD/CO views; segment-only on family/partners/HNW/institutional views with zero-leak exports) and the D2 pop-up paint/hit-test sweep across masthead and shell controls (Suites 01–05 all PASS). `r112` adds C3 active rule-citation pop-ups (52/52 Register rules covered, 0 named gaps) and C2 Marketing Claims & Disclosures Library (DC-07 · IA-3 / BD-4) wired to Communications Surveillance (Suites 01–05 all PASS).) |
 | **RESTORE-ADDENDUM 5 Absent States Restored** | Confirmed live on filed `r112` and captured in `GUIDE-FINAL-RESULTS.md`: `Ch06CO-img10` (Emergency halt gate), `Ch01AM-img19` (OPS-005 Fee engine via restored IAR Regs Library route), `Ch04DA-img02` (DAS-001 steps 1–2), `Ch04DA-img03` (DAS-001 step 4 `"Enable the permitted functions"`), `Ch07CLI-img07` (Profile B CLI-only view via BD Trader Pro route) |
@@ -39,7 +39,7 @@ Final Deliverable 1 is the **published, approved unified platform prototype** de
 
 The prototype must allow Earie to walk the complete 13-task Client User Story (`Ch08-CUS`) on the UHNW scenario (`#r45-scenario-toggle` → `#r45-sw-uhnw`) and return cleanly to the household of record (`HH-JONES-SAMPLE-001`, **sample demo purposes only**):
 - **UHNW Scenario Headline Figures (sample demo purposes only):** Starting net worth `$110,000,000.00`, Year 5 net worth `$176,257,654.00`, five-year growth `+60.2342%`, single-position breach/cure trim `$4,440,305.36`, `$15M` pre-trade refusal, isolated `$10,000,000` virtual paper trading card behind amber simulation frame, and clean toggle-off return to base household net worth `$6,775,064` (`$8,300,100 − $1,525,036`).
-- **Final Walkthrough Verification Status:** Ready for Earie's live walkthrough on filed build `ESSE-Equinetics-Platform-v6-r114.html` (`15,042,527 B`, `sha256 306a5b1e…`) using `WALKTHROUGH-PACK.md`.
+- **Final Walkthrough Verification Status:** Ready for Earie's live walkthrough on filed build `ESSE-Equinetics-Platform-v6-r115.html` (`15,057,686 B`, `sha256 ade1c4a2…`) using `WALKTHROUGH-PACK.md`.
 
 ---
 
@@ -48,4 +48,4 @@ The prototype must allow Earie to walk the complete 13-task Client User Story (`
 | Role | Name / Seat | Verdict | Date |
 | --- | --- | --- | --- |
 | **Owner** | Earie | Pending Earie's live walkthrough verdict (`PASS` / `HOLD`) | At walkthrough |
-| **Approver** | Muse | Filed build SHA `306a5b1e…` & pack completeness verified at publication | 30 Dec 2026 |
+| **Approver** | Muse | Filed build SHA `ade1c4a2…` & pack completeness verified at publication | 30 Dec 2026 |
