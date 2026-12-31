@@ -4302,70 +4302,725 @@
 #r61-search-pop { pointer-events: none !important; }
 #r61-search-pop * { pointer-events: none !important; }
 </style>
-<script id="walk2-d11-js">
-(function(){
-  var applying = false;
-  function getAppDoc(){
+<script id="walk3-d13-header-js">
+(function () {
+  "use strict";
+
+  var D13_CSS = [
+    /* Unified Gold 50% New Header (D13) — identical form across all 7 rooms */
+    ".d13-hdr { display:flex !important; flex-direction:row !important; flex-wrap:wrap !important; align-items:center !important; gap:6px !important; position:relative !important; width:100% !important; max-width:100% !important; min-width:0 !important; padding:7px 10px !important; margin:4px 0 8px 0 !important; border-radius:10px !important; background:rgba(184,134,11,0.50) !important; background-color:rgba(184,134,11,0.50) !important; background-image:none !important; border:1px solid rgba(212,175,106,0.80) !important; box-shadow:none !important; box-sizing:border-box !important; z-index:40 !important; }",
+    ".d13-pill { display:inline-flex !important; align-items:center !important; gap:5px !important; width:auto !important; flex:0 0 auto !important; min-height:30px !important; padding:5px 11px !important; font:500 12px/1.2 Inter,system-ui,-apple-system,sans-serif !important; border-radius:999px !important; background:rgba(20,16,10,0.52) !important; color:#f6e7c6 !important; border:1px solid rgba(212,175,106,0.62) !important; cursor:pointer !important; white-space:nowrap !important; box-shadow:none !important; }",
+    ".d13-pill:hover { background:rgba(36,28,16,0.82) !important; border-color:#f6e7c6 !important; color:#fff8e7 !important; }",
+    ".d13-pill.d13-act, .d13-pill[aria-expanded='true'] { background:rgba(212,175,106,0.92) !important; color:#141008 !important; border-color:#f6e7c6 !important; font-weight:700 !important; }",
+    ".d13-caret { font-size:10px !important; opacity:0.85 !important; line-height:1 !important; }",
+    /* D14: Household-in-force dropdown pill in every room's New Header */
+    ".d13-hh-pill { margin-left:auto !important; background:rgba(14,12,8,0.78) !important; border:1px solid rgba(246,231,198,0.72) !important; color:#f6e7c6 !important; font-weight:600 !important; }",
+    ".d13-hh-pill .d13-hh-k { opacity:0.75 !important; font-weight:500 !important; margin-right:3px !important; }",
+    /* D15: BD Trader Pro single-line aligned topbar with dropdowns (both 1440 and 1060!) */
+    "#app #topbar.d15-aligned, body #topbar.d15-aligned, #topbar.d15-aligned { display:flex !important; flex-direction:row !important; flex-wrap:nowrap !important; align-items:center !important; gap:6px !important; height:36px !important; min-height:36px !important; max-height:36px !important; padding:3px 10px !important; overflow:hidden !important; box-sizing:border-box !important; position:relative !important; z-index:65 !important; grid-template-columns:none !important; }",
+    "#app #topbar.d15-aligned > nav, #app #topbar.d15-aligned > .d15-orig-row2, #topbar.d15-aligned > nav, #topbar.d15-aligned > .d15-orig-row2 { display:none !important; }",
+    ".r15-pop, .r16-pop { pointer-events:none !important; }",
+    "#topbar.d15-aligned #global-search { display:inline-flex !important; align-items:center !important; gap:4px !important; margin:0 !important; flex:0 0 auto !important; }",
+    "#topbar.d15-aligned #global-search input { width:72px !important; min-width:60px !important; height:24px !important; padding:2px 6px !important; font-size:11.5px !important; }",
+    "#topbar.d15-aligned #global-search button { height:24px !important; padding:2px 8px !important; font-size:11px !important; }",
+    ".d15-btn { display:inline-flex !important; align-items:center !important; gap:4px !important; height:26px !important; padding:2px 9px !important; border-radius:999px !important; background:rgba(24,20,13,0.88) !important; color:#f6e7c6 !important; border:1px solid rgba(212,175,106,0.58) !important; font:500 11.5px/1 Inter,system-ui,sans-serif !important; cursor:pointer !important; white-space:nowrap !important; flex:0 0 auto !important; }",
+    ".d15-btn:hover, .d15-btn[aria-expanded='true'] { background:rgba(212,175,106,0.90) !important; color:#141008 !important; border-color:#f6e7c6 !important; }",
+    ".d15-sim-badge { display:inline-flex !important; align-items:center !important; gap:5px !important; height:24px !important; padding:2px 9px !important; border-radius:999px !important; background:rgba(184,134,11,0.28) !important; border:1px solid rgba(212,175,106,0.72) !important; color:#f6e7c6 !important; font:600 10.5px/1 Inter,system-ui,sans-serif !important; letter-spacing:.04em !important; white-space:nowrap !important; flex:0 0 auto !important; }",
+    ".d15-replay-state { font:500 11px/1 Inter,system-ui,sans-serif !important; color:#c8bda6 !important; white-space:nowrap !important; flex:0 1 auto !important; overflow:hidden !important; text-overflow:ellipsis !important; }",
+    /* Floating dropdown menu — fixed positioned so it never clips or causes CLS */
+    "#d13-dd-menu { position:fixed !important; z-index:2147483000 !important; min-width:220px !important; max-width:320px !important; max-height:70vh !important; overflow-y:auto !important; padding:6px !important; border-radius:10px !important; background:rgba(18,15,10,0.97) !important; border:1px solid rgba(212,175,106,0.75) !important; box-shadow:0 16px 38px rgba(0,0,0,0.82) !important; display:none; flex-direction:column !important; gap:3px !important; box-sizing:border-box !important; }",
+    "#d13-dd-menu.d13-open { display:flex !important; }",
+    "#d13-dd-menu .d13-dd-item { display:flex !important; align-items:center !important; justify-content:space-between !important; gap:8px !important; width:100% !important; text-align:left !important; padding:7px 10px !important; border-radius:7px !important; border:1px solid transparent !important; background:transparent !important; color:#f6e7c6 !important; font:500 12.5px/1.3 Inter,system-ui,-apple-system,sans-serif !important; cursor:pointer !important; }",
+    "#d13-dd-menu .d13-dd-item:hover { background:rgba(212,175,106,0.22) !important; border-color:rgba(212,175,106,0.45) !important; color:#fff8e7 !important; }",
+    "#d13-dd-menu .d13-dd-item.d13-dd-cur { background:rgba(212,175,106,0.32) !important; border-color:rgba(212,175,106,0.70) !important; color:#fff8e7 !important; font-weight:700 !important; }",
+    /* Hide replaced room titles & room-level second sidebars / section bars (global #r100-root is UNTOUCHED!) */
+    ".orion-amm .amm-ws > h1 { display:none !important; }",
+    ".orion-amm .amm-ws .r78-slot, .orion-amm .amm-ws nav.amm-rail { display:none !important; }",
+    /* REM: remove second sidebar (.adv-sidebar), old Dashboard title bar (.adv-top / .adv-topbar), #rem-view-title, and .rem-subnav */
+    ".adv-sidebar, .adv-topbar, .adv-top { display:none !important; width:0 !important; min-width:0 !important; }",
+    ".adv-shell, .adv-wrap, .rem-shell { grid-template-columns:minmax(0,1fr) !important; padding-left:0 !important; margin-left:0 !important; }",
+    ".adv-main, .rem-main { margin-left:0 !important; padding-left:12px !important; width:100% !important; max-width:100% !important; }",
+    "#rem-view-title, .rem-subnav { display:none !important; }",
+    /* Portfolio Management: replace 'Esse Stage 5' title + .seg (1/2/3) + .r12-row with New Header */
+    "h1.brand { display:none !important; }",
+    ".pm-head-replaced, .r12-row { display:none !important; }",
+    /* Compliance: replace .wk3bar, .flownav, and right .edgestrip with New Header */
+    ".wk3bar, .flownav, .edgestrip { display:none !important; }",
+    /* BD Trader Pro: replace #bdnav with compact New Header above the 3-column cockpit grid (grid & A2 ticket untouched!) */
+    "#bdnav { display:none !important; }",
+    "#d13-hdr-bd { margin:2px 0 4px 0 !important; padding:5px 8px !important; }",
+    /* Client: replace .r60-title / H1 'Client' with New Header */
+    "#r60-client .r60-title, .r60-title { display:none !important; }",
+    /* Ensure zero horizontal overflow at narrow ~960px */
+    "@media (max-width:1100px) { .d13-hdr { padding:5px 8px !important; gap:5px !important; } .d13-pill { padding:4px 9px !important; font-size:11.5px !important; min-height:28px !important; } }"
+  ].join("\n");
+
+  function getAppDoc() {
     var f = document.getElementById("app");
     try { if (f && f.contentDocument) return f.contentDocument; } catch (e) {}
     return document;
   }
-  function styleAmmTopMenu(){
-    if (applying) return;
-    var d = getAppDoc();
-    if (!d) return;
-    var rail = d.querySelector(".orion-amm .amm-ws nav.amm-rail");
-    if (!rail) return;
-    if (rail.getAttribute("data-walk2-styled") === "1" && rail.style.backgroundColor === "rgba(184, 134, 11, 0.5)" && rail.style.backgroundImage === "none" && rail.style.width === "100%") return;
-    applying = true;
+
+  function ensureCss(doc) {
+    if (!doc || !doc.head) return;
+    if (!doc.getElementById("walk3-d13-css")) {
+      var st = doc.createElement("style");
+      st.id = "walk3-d13-css";
+      st.textContent = D13_CSS;
+      doc.head.appendChild(st);
+    }
+  }
+
+  function normTxt(s) {
+    return String(s || "").replace(/\s+/g, " ").trim();
+  }
+
+  function clickByText(doc, selector, pattern) {
+    var nodes = doc.querySelectorAll(selector);
+    for (var i = 0; i < nodes.length; i++) {
+      var n = nodes[i];
+      var t = normTxt(n.innerText || n.textContent || "");
+      if (pattern.test(t)) {
+        try { n.click(); return true; } catch (e) {}
+      }
+    }
+    return false;
+  }
+
+  function scrollToEl(doc, selector, textPattern) {
+    var nodes = doc.querySelectorAll(selector);
+    var target = null;
+    for (var i = 0; i < nodes.length; i++) {
+      var n = nodes[i];
+      if (!textPattern || textPattern.test(normTxt(n.innerText || n.textContent || ""))) {
+        target = n;
+        break;
+      }
+    }
+    if (!target) return false;
     try {
-      rail.setAttribute("data-walk2-styled", "1");
-      var slot = rail.parentElement;
-      if (slot && slot.classList && slot.classList.contains("r78-slot")) {
-        slot.style.setProperty("width", "100%", "important");
-        slot.style.setProperty("max-width", "100%", "important");
-        slot.style.setProperty("min-width", "0", "important");
-        slot.style.setProperty("display", "block", "important");
-        slot.style.setProperty("position", "static", "important");
-        slot.style.setProperty("height", "auto", "important");
-        slot.style.setProperty("overflow", "visible", "important");
-      }
-      rail.style.setProperty("display", "flex", "important");
-      rail.style.setProperty("flex-direction", "row", "important");
-      rail.style.setProperty("flex-wrap", "wrap", "important");
-      rail.style.setProperty("align-items", "center", "important");
-      rail.style.setProperty("gap", "6px", "important");
-      rail.style.setProperty("position", "static", "important");
-      rail.style.setProperty("width", "100%", "important");
-      rail.style.setProperty("max-width", "100%", "important");
-      rail.style.setProperty("min-width", "0", "important");
-      rail.style.setProperty("height", "auto", "important");
-      rail.style.setProperty("padding", "7px 10px", "important");
-      rail.style.setProperty("margin", "2px 0 6px", "important");
-      rail.style.setProperty("border-radius", "10px", "important");
-      rail.style.setProperty("background", "rgba(184, 134, 11, 0.50)", "important");
-      rail.style.setProperty("background-color", "rgba(184, 134, 11, 0.50)", "important");
-      rail.style.setProperty("background-image", "none", "important");
-      rail.style.setProperty("border", "1px solid rgba(212, 175, 106, 0.80)", "important");
-      rail.style.setProperty("box-shadow", "none", "important");
-      if (!rail._walk2Obs && d.defaultView && d.defaultView.MutationObserver) {
-        rail._walk2Obs = new d.defaultView.MutationObserver(function(){ styleAmmTopMenu(); });
-        rail._walk2Obs.observe(rail, { attributes: true, attributeFilter: ["style", "class"] });
-      }
-    } finally { applying = false; }
+      target.scrollIntoView({ behavior: "instant", block: "start" });
+      return true;
+    } catch (e) {
+      try { target.scrollIntoView(); return true; } catch (e2) { return false; }
+    }
   }
-  function wireAppFrame(){
-    styleAmmTopMenu();
-    setTimeout(styleAmmTopMenu, 120);
-    setTimeout(styleAmmTopMenu, 500);
-    setTimeout(styleAmmTopMenu, 1500);
+
+  var openOwner = null;
+  function closeDropdown(doc) {
+    if (!doc) return;
+    var menu = doc.getElementById("d13-dd-menu");
+    if (menu) {
+      menu.classList.remove("d13-open");
+      menu.innerHTML = "";
+    }
+    if (openOwner) {
+      try { openOwner.setAttribute("aria-expanded", "false"); } catch (e) {}
+      openOwner = null;
+    }
   }
+
+  function openDropdown(doc, btn, items, hdrEl) {
+    if (openOwner === btn) {
+      closeDropdown(doc);
+      return;
+    }
+    closeDropdown(doc);
+    var menu = doc.getElementById("d13-dd-menu");
+    if (!menu) {
+      menu = doc.createElement("div");
+      menu.id = "d13-dd-menu";
+      menu.setAttribute("role", "menu");
+      doc.body.appendChild(menu);
+    }
+    menu.innerHTML = "";
+    items.forEach(function (it) {
+      var b = doc.createElement("button");
+      b.type = "button";
+      b.className = "d13-dd-item";
+      b.setAttribute("role", "menuitem");
+      b.setAttribute("data-d13-item", it.label);
+      b.textContent = it.label;
+      b.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        closeDropdown(doc);
+        if (hdrEl) {
+          var pills = hdrEl.querySelectorAll(".d13-pill");
+          for (var k = 0; k < pills.length; k++) pills[k].classList.remove("d13-act");
+          btn.classList.add("d13-act");
+        }
+        try { it.action(doc); } catch (err) {}
+      });
+      menu.appendChild(b);
+    });
+
+    var r = btn.getBoundingClientRect();
+    var vw = doc.defaultView ? doc.defaultView.innerWidth : 1200;
+    var vh = doc.defaultView ? doc.defaultView.innerHeight : 800;
+    var left = Math.min(Math.max(8, Math.round(r.left)), Math.max(8, vw - 260));
+    var top = Math.min(Math.round(r.bottom + 5), Math.max(40, vh - 220));
+    menu.style.left = left + "px";
+    menu.style.top = top + "px";
+    menu.classList.add("d13-open");
+    btn.setAttribute("aria-expanded", "true");
+    openOwner = btn;
+  }
+
+  function wireGlobalDismiss(doc) {
+    if (!doc || doc._d13DismissWired) return;
+    doc._d13DismissWired = true;
+    doc.addEventListener("click", function (ev) {
+      var t = ev.target;
+      if (t && t.closest && (t.closest("#d13-dd-menu") || t.closest(".d13-hdr") || t.closest(".d15-btn"))) return;
+      closeDropdown(doc);
+    }, true);
+    doc.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape") closeDropdown(doc);
+    }, true);
+  }
+
+  /* D14: Canonical Household-in-force state & dropdown across ALL 7 rooms */
+  var DEFAULT_HOUSEHOLDS = [
+    { v: "hh", t: "Thomas & Tina Jones" },
+    { v: "thomas", t: "Thomas Jones" },
+    { v: "tina", t: "Tina Jones" },
+    { v: "joint", t: "Jones Joint" }
+  ];
+
+  function getHouseholdState(doc) {
+    var sel = doc.getElementById("amm-hh");
+    var opts = DEFAULT_HOUSEHOLDS;
+    if (sel && sel.options && sel.options.length > 0) {
+      opts = [];
+      for (var i = 0; i < sel.options.length; i++) {
+        opts.push({ v: sel.options[i].value, t: normTxt(sel.options[i].text) });
+      }
+    }
+    var curVal = (sel && sel.value) || (doc.defaultView && doc.defaultView.__d14HouseholdVal) || opts[0].v;
+    var curLbl = opts[0].t;
+    for (var j = 0; j < opts.length; j++) {
+      if (opts[j].v === curVal) { curLbl = opts[j].t; break; }
+    }
+    return { val: curVal, label: curLbl, opts: opts };
+  }
+
+  function syncHouseholdPills(doc) {
+    var st = getHouseholdState(doc);
+    var pills = doc.querySelectorAll(".d13-hh-pill");
+    for (var i = 0; i < pills.length; i++) {
+      if (pills[i].getAttribute("data-d14-hh-val") === st.val) continue;
+      pills[i].innerHTML = '<span class="d13-hh-k">Household:</span><span class="d13-hh-v">' + st.label + '</span><span class="d13-caret">▾</span>';
+      pills[i].setAttribute("data-d14-hh-val", st.val);
+    }
+  }
+
+  function setHousehold(doc, val) {
+    try { if (doc.defaultView) doc.defaultView.__d14HouseholdVal = val; } catch (e) {}
+    var sel = doc.getElementById("amm-hh");
+    if (sel && sel.value !== val) {
+      sel.value = val;
+      try { sel.dispatchEvent(new Event("change", { bubbles: true })); } catch (e2) {}
+    }
+    syncHouseholdPills(doc);
+  }
+
+  function buildHouseholdPill(doc, nav) {
+    var btn = doc.createElement("button");
+    btn.type = "button";
+    btn.className = "d13-pill d13-hh-pill";
+    btn.setAttribute("data-d13-group", "Household");
+    btn.setAttribute("aria-haspopup", "menu");
+    btn.setAttribute("aria-expanded", "false");
+    var st = getHouseholdState(doc);
+    btn.innerHTML = '<span class="d13-hh-k">Household:</span><span class="d13-hh-v">' + st.label + '</span><span class="d13-caret">▾</span>';
+    btn.setAttribute("data-d14-hh-val", st.val);
+    btn.addEventListener("click", function (ev) {
+      ev.stopPropagation();
+      var cur = getHouseholdState(doc);
+      var items = cur.opts.map(function (o) {
+        return {
+          label: o.t + (o.v === cur.val ? " ✓" : ""),
+          action: function (d) { setHousehold(d, o.v); }
+        };
+      });
+      openDropdown(doc, btn, items, null);
+    });
+    var sel = doc.getElementById("amm-hh");
+    if (sel && !sel._d14Wired) {
+      sel._d14Wired = true;
+      sel.addEventListener("change", function () { syncHouseholdPills(doc); });
+    }
+    return btn;
+  }
+
+  function buildHeaderBar(doc, id, roomName, groups) {
+    var existing = doc.getElementById(id);
+    if (existing) return existing;
+    var nav = doc.createElement("nav");
+    nav.id = id;
+    nav.className = "d13-hdr";
+    nav.setAttribute("role", "navigation");
+    nav.setAttribute("aria-label", roomName + " header");
+    nav.setAttribute("data-d13-room", roomName);
+
+    groups.forEach(function (g, idx) {
+      var btn = doc.createElement("button");
+      btn.type = "button";
+      btn.className = "d13-pill" + (idx === 0 ? " d13-act" : "");
+      btn.setAttribute("data-d13-group", g.label);
+      if (g.items && g.items.length > 0) {
+        btn.setAttribute("aria-haspopup", "menu");
+        btn.setAttribute("aria-expanded", "false");
+        btn.innerHTML = '<span>' + g.label + '</span><span class="d13-caret">▾</span>';
+        btn.addEventListener("click", function (ev) {
+          ev.stopPropagation();
+          openDropdown(doc, btn, g.items, nav);
+        });
+      } else {
+        btn.textContent = g.label;
+        btn.addEventListener("click", function (ev) {
+          ev.stopPropagation();
+          closeDropdown(doc);
+          var pills = nav.querySelectorAll(".d13-pill:not(.d13-hh-pill)");
+          for (var k = 0; k < pills.length; k++) pills[k].classList.remove("d13-act");
+          btn.classList.add("d13-act");
+          if (g.action) { try { g.action(doc); } catch (err) {} }
+        });
+      }
+      nav.appendChild(btn);
+    });
+    /* D14: Household-in-force dropdown on every room's New Header */
+    nav.appendChild(buildHouseholdPill(doc, nav));
+    return nav;
+  }
+
+  /* 1. ADVISER & MONEY MANAGEMENT — exact 8 pills per Earie's verbatim list */
+  function mountAmm(doc) {
+    var ws = doc.querySelector(".orion-amm .amm-ws");
+    if (!ws) return;
+    // Ensure old r119 amm-rail & r78-slot stay hidden (override any inline display:flex !important)
+    var oldRail = ws.querySelector("nav.amm-rail");
+    if (oldRail) oldRail.style.setProperty("display", "none", "important");
+    var oldSlot = ws.querySelector(".r78-slot");
+    if (oldSlot) oldSlot.style.setProperty("display", "none", "important");
+    if (doc.getElementById("d13-hdr-amm")) return;
+    function clickAmmMod(modId) {
+      return function (d) {
+        var b = d.querySelector('.orion-amm .amm-ws nav.amm-rail button[data-id="' + modId + '"]');
+        if (b) b.click();
+      };
+    }
+    var groups = [
+      { label: "Today", items: [
+        { label: "Today overview", action: clickAmmMod("today") },
+        { label: "Dual-Core · Gauge & Activity", action: function (d) { clickAmmMod("today")(d); setTimeout(function(){ scrollToEl(d, "#unif-dualcore"); }, 60); } },
+        { label: "Adviser & Money Manager Dashboard", action: function (d) { clickAmmMod("today")(d); setTimeout(function(){ scrollToEl(d, "h2, h3", /Adviser & Money Manager Dashboard/i); }, 60); } }
+      ]},
+      { label: "Households", items: [
+        { label: "Households roster", action: clickAmmMod("households") },
+        { label: "Firm AUM ($485M) & 16 Sample Clients", action: function (d) { clickAmmMod("today")(d); setTimeout(function(){ scrollToEl(d, "#unif-d7-aum"); }, 80); } }
+      ]},
+      { label: "Planning", items: [
+        { label: "Planning workspace", action: clickAmmMod("planning") },
+        { label: "DCA · Estate · Donating Securities", action: function (d) { clickAmmMod("today")(d); setTimeout(function(){ scrollToEl(d, ".r85-tabs"); }, 80); } },
+        { label: "ACATS · QDRO · Inherited IRA", action: function (d) { clickAmmMod("today")(d); setTimeout(function(){ scrollToEl(d, ".r86-tabs"); }, 80); } }
+      ]},
+      { label: "Shelf", items: [
+        { label: "Product Shelf", action: clickAmmMod("shelf") },
+        { label: "IAR Regs Library (former Library)", action: clickAmmMod("library") },
+        { label: "Fund Pricing · Gates · Annuity Sequencing", action: function (d) { clickAmmMod("today")(d); setTimeout(function(){ scrollToEl(d, ".r95-tabs"); }, 80); } }
+      ]},
+      { label: "Portfolio", items: [
+        { label: "Portfolio review", action: clickAmmMod("portfolio") },
+        { label: "Profile Intelligence & Account Scenarios", action: function (d) { clickAmmMod("today")(d); setTimeout(function(){ scrollToEl(d, ".r96-tabs"); }, 80); } }
+      ]},
+      { label: "Tax", items: [
+        { label: "Tax management", action: clickAmmMod("tax") },
+        { label: "Tax Reporting & Suitability", action: function (d) { clickAmmMod("today")(d); setTimeout(function(){ scrollToEl(d, ".r94-tabs"); }, 80); } }
+      ]},
+      { label: "Reporting", items: [
+        { label: "Client Reporting", action: clickAmmMod("reporting") },
+        { label: "IAR Regs Library (former Library)", action: clickAmmMod("library") },
+        { label: "Governmental Disclosure & Trusted Contact", action: function (d) { clickAmmMod("today")(d); setTimeout(function(){ scrollToEl(d, ".r93-tabs"); }, 80); } },
+        { label: "Compensation, Data, Conduct & Residuals", action: function (d) { clickAmmMod("today")(d); setTimeout(function(){ scrollToEl(d, ".r98-tabs"); }, 80); } }
+      ]},
+      { label: "Approvals", items: [
+        { label: "Approvals queue", action: clickAmmMod("approvals") },
+        { label: "Governance & Residual Checks", action: function (d) { clickAmmMod("today")(d); setTimeout(function(){ scrollToEl(d, ".r97-tabs"); }, 80); } },
+        { label: "Labels & Filing Index", action: function (d) { clickAmmMod("today")(d); setTimeout(function(){ scrollToEl(d, ".r99-tabs"); }, 80); } }
+      ]}
+    ];
+    var bar = buildHeaderBar(doc, "d13-hdr-amm", "Adviser & Money Management", groups);
+    ws.insertBefore(bar, ws.firstChild);
+  }
+
+  /* 2. REAL ESTATE MANAGEMENT — replaces Dashboard title & removes .adv-sidebar (all 16 sidebar + 5 subnav items grouped) */
+  function mountRem(doc) {
+    var active = doc.querySelector('button.ws-tab[aria-pressed="true"]');
+    if (!active || active.getAttribute("data-ws") !== "Real Estate Management") return;
+    if (doc.getElementById("d13-hdr-rem")) return;
+    var remMain = doc.querySelector(".adv-main, .rem-main");
+    var remSubnav = doc.querySelector(".rem-subnav");
+    var remTitle = doc.getElementById("rem-view-title");
+    var container = remMain || (remSubnav && remSubnav.parentElement) || (remTitle && remTitle.parentElement);
+    if (!container) return;
+    function clickAdvSide(pat) {
+      return function (d) { clickByText(d, ".adv-sidebar .adv-nav-item, .adv-sidebar button, .adv-sidebar a", pat); };
+    }
+    function clickRemSub(pat) {
+      return function (d) { clickByText(d, ".rem-subnav button", pat); };
+    }
+    var groups = [
+      { label: "Overview", items: [
+        { label: "Dashboard", action: clickAdvSide(/Dashboard/i) },
+        { label: "Investor Overview", action: clickRemSub(/Investor Overview/i) },
+        { label: "Executive Portfolio Dashboard", action: function (d) { clickRemSub(/Investor Overview/i)(d); setTimeout(function(){ scrollToEl(d, ".r71-title"); }, 80); } },
+        { label: "Net Worth", action: clickAdvSide(/Net Worth/i) }
+      ]},
+      { label: "Properties & SPVs", items: [
+        { label: "Properties", action: clickRemSub(/Properties/i) },
+        { label: "SPVs", action: clickAdvSide(/SPVs/i) },
+        { label: "Property Pro", action: clickAdvSide(/Property Pro/i) },
+        { label: "Books (Property Pro Books)", action: clickAdvSide(/Books/i) }
+      ]},
+      { label: "Cashflow & Tax", items: [
+        { label: "Distributions", action: clickRemSub(/Distributions/i) },
+        { label: "Transactions", action: clickAdvSide(/Transactions/i) },
+        { label: "Bills & Income", action: clickAdvSide(/Bills & Income/i) },
+        { label: "Taxes", action: clickAdvSide(/Taxes/i) }
+      ]},
+      { label: "Planning & Goals", items: [
+        { label: "Spending Plan", action: clickAdvSide(/Spending Plan/i) },
+        { label: "Savings Goals", action: clickAdvSide(/Savings Goals/i) },
+        { label: "Planning Tools", action: clickAdvSide(/Planning Tools/i) }
+      ]},
+      { label: "Investments & Digital", items: [
+        { label: "Investments", action: clickAdvSide(/Investments/i) },
+        { label: "Watchlist", action: clickAdvSide(/Watchlist/i) },
+        { label: "Digital Asset", action: clickRemSub(/Digital Asset/i) },
+        { label: "Tokenization", action: clickAdvSide(/Tokenization/i) }
+      ]},
+      { label: "Operations & Compliance", items: [
+        { label: "Operations", action: clickRemSub(/Operations/i) },
+        { label: "Reports", action: clickAdvSide(/Reports/i) },
+        { label: "Compliance", action: clickAdvSide(/Compliance/i) }
+      ]}
+    ];
+    var bar = buildHeaderBar(doc, "d13-hdr-rem", "Real Estate Management", groups);
+    container.insertBefore(bar, container.firstChild);
+  }
+
+  /* 3. PORTFOLIO MANAGEMENT — replaces 'Esse Stage 5' title & incorporates 1/2/3 + Presentation + sections */
+  function mountPm(doc) {
+    var brand = doc.querySelector("h1.brand");
+    if (!brand || doc.getElementById("d13-hdr-pm")) return;
+    // Hide the sibling .seg container holding 1/2/3 since they are now directly in the New Header
+    var seg = brand.parentElement && brand.parentElement.querySelector(".seg");
+    if (seg) seg.classList.add("pm-head-replaced");
+    var groups = [
+      { label: "1 · Adviser workstation", action: function (d) { clickByText(d, ".seg button", /1 · Adviser workstation/i); } },
+      { label: "2 · Client guided", action: function (d) { clickByText(d, ".seg button", /2 · Client guided/i); } },
+      { label: "3 · States", action: function (d) { clickByText(d, ".seg button", /3 · States/i); } },
+      { label: "Views", items: [
+        { label: "A · Command Deck — dark fintech", action: function (d) { clickByText(d, ".r12-row button", /Command Deck/i); } },
+        { label: "B · Guided Story — light & plain-English", action: function (d) { clickByText(d, ".r12-row button", /Guided Story/i); } },
+        { label: "C · Adviser Workstation", action: function (d) { clickByText(d, ".r12-row button", /Adviser Workstation/i); } }
+      ]},
+      { label: "Overview & Path", items: [
+        { label: "What Needs You Now", action: function (d) { scrollToEl(d, "h2", /WHAT NEEDS YOU NOW/i); } },
+        { label: "The Path", action: function (d) { scrollToEl(d, "h2", /THE PATH/i); } },
+        { label: "Rebalance / Execution Tally", action: function (d) { scrollToEl(d, "h3", /REBALANCE/i); } },
+        { label: "Decision Board", action: function (d) { scrollToEl(d, "h2", /DECISION BOARD/i); } }
+      ]},
+      { label: "Analytics & Tools", items: [
+        { label: "5-Year Time-Scrubber", action: function (d) { scrollToEl(d, "#c5-b2-scrubber, h2, h3", /Time-Scrubber|5-Year/i); } },
+        { label: "Asset Sunburst / Treemap", action: function (d) { scrollToEl(d, "#c5-b4-treemap, h2, h3", /Sunburst|Treemap/i); } },
+        { label: "Allocation Pivot", action: function (d) { scrollToEl(d, "h3", /ALLOCATION PIVOT/i); } },
+        { label: "Early-Warning Risk Cards", action: function (d) { scrollToEl(d, "h3", /EARLY-WARNING/i); } },
+        { label: "Performance & Asset Mix", action: function (d) { scrollToEl(d, "h2", /PERFORMANCE/i); } },
+        { label: "Actual vs Target — Rule of 100", action: function (d) { scrollToEl(d, "h2", /ACTUAL VS TARGET/i); } }
+      ]}
+    ];
+    var bar = buildHeaderBar(doc, "d13-hdr-pm", "Portfolio Management", groups);
+    brand.parentElement.insertBefore(bar, brand);
+  }
+
+  /* 4. DIGITAL ASSETS — gold New Header at top of DA workspace */
+  function mountDa(doc) {
+    var active = doc.querySelector('button.ws-tab[aria-pressed="true"]');
+    if (!active || active.getAttribute("data-ws") !== "Digital Assets") return;
+    if (doc.getElementById("d13-hdr-da")) return;
+    var firstH2 = null;
+    var h2s = doc.querySelectorAll("main h2, #app h2");
+    for (var i = 0; i < h2s.length; i++) {
+      if (h2s[i].getBoundingClientRect().width > 0 && /WHAT NEEDS YOU NOW/i.test(h2s[i].innerText || "")) {
+        firstH2 = h2s[i];
+        break;
+      }
+    }
+    if (!firstH2) return;
+    var host = firstH2.closest("section") || firstH2.parentElement;
+    var groups = [
+      { label: "Overview", items: [
+        { label: "What Needs You Now", action: function (d) { scrollToEl(d, "h2", /WHAT NEEDS YOU NOW/i); } },
+        { label: "The Path", action: function (d) { scrollToEl(d, "h2", /THE PATH/i); } },
+        { label: "Decision Board", action: function (d) { scrollToEl(d, "h2", /DECISION BOARD/i); } }
+      ]},
+      { label: "Sales & Distributions", items: [
+        { label: "Sales Dashboard", action: function (d) { scrollToEl(d, ".r72-title, h2", /Sales Dashboard/i); } },
+        { label: "Sales Performance vs Target", action: function (d) { scrollToEl(d, "h3", /Sales performance/i); } },
+        { label: "Distribution per Token Series", action: function (d) { scrollToEl(d, "h3", /distribution per token/i); } }
+      ]},
+      { label: "Custody & Wallets", items: [
+        { label: "DAS-002 Custody & Wallets", action: function (d) { scrollToEl(d, "h2", /DAS-002/i); } },
+        { label: "Cold-Storage Whitelist", action: function (d) { scrollToEl(d, "#c5-b3-whitelist, h3, h4", /Cold-Storage|Whitelist/i); } },
+        { label: "Wallet Health & Gas Monitor", action: function (d) { scrollToEl(d, "#c5-b3-gas, h3, h4", /Wallet Health|Gas/i); } }
+      ]},
+      { label: "Staking & OTC", items: [
+        { label: "Staking Allocation", action: function (d) { scrollToEl(d, "#c5-b3-staking, h3, h4", /Staking Allocation/i); } },
+        { label: "Staking Rewards Tax Ledger", action: function (d) { scrollToEl(d, "#c5-b2-staking, h3, h4", /Staking Rewards/i); } },
+        { label: "OTC Block Buys", action: function (d) { scrollToEl(d, "#c5-b3-otc, h3, h4", /OTC Block/i); } },
+        { label: "Tokenized Treasury Funds", action: function (d) { scrollToEl(d, "#c5-b3-treasury, h3, h4", /Tokenized Treasury/i); } }
+      ]}
+    ];
+    var bar = buildHeaderBar(doc, "d13-hdr-da", "Digital Assets", groups);
+    host.parentElement.insertBefore(bar, host);
+  }
+
+  /* D15: BD Trader Pro single-line aligned control bar (header#topbar) with dropdowns */
+  function alignBdTopbar(doc) {
+    var tb = doc.getElementById("topbar");
+    if (!tb) return;
+    if (tb.getAttribute("data-d15-aligned") === "1" && tb.style.height === "36px" && tb.style.flexWrap === "nowrap") return;
+    // Enforce single-line flex inline !important so narrow-width BD media queries cannot wrap #topbar
+    tb.style.setProperty("display", "flex", "important");
+    tb.style.setProperty("flex-direction", "row", "important");
+    tb.style.setProperty("flex-wrap", "nowrap", "important");
+    tb.style.setProperty("align-items", "center", "important");
+    tb.style.setProperty("height", "36px", "important");
+    tb.style.setProperty("min-height", "36px", "important");
+    tb.style.setProperty("max-height", "36px", "important");
+    tb.style.setProperty("overflow", "hidden", "important");
+    var kids = tb.children;
+    for (var i = 0; i < kids.length; i++) {
+      var c = kids[i];
+      if (c.id === "global-search" || c.classList.contains("d15-btn") || c.classList.contains("d15-sim-badge") || c.classList.contains("d15-replay-state")) continue;
+      if (c.tagName === "DIV" && normTxt(c.innerText) === "E") continue;
+      c.classList.add("d15-orig-row2");
+      c.style.setProperty("display", "none", "important");
+    }
+    if (tb.getAttribute("data-d15-aligned") === "1") return;
+    tb.setAttribute("data-d15-aligned", "1");
+    tb.classList.add("d15-aligned");
+    // 1. Mode selector dropdown (Account / Market / Options)
+    var modeBtn = doc.createElement("button");
+    modeBtn.type = "button";
+    modeBtn.id = "d15-mode-dd";
+    modeBtn.className = "d15-btn";
+    modeBtn.setAttribute("aria-haspopup", "menu");
+    modeBtn.setAttribute("aria-expanded", "false");
+    modeBtn.innerHTML = '<span>View: Account</span><span class="d13-caret">▾</span>';
+    modeBtn.addEventListener("click", function (ev) {
+      ev.stopPropagation();
+      openDropdown(doc, modeBtn, [
+        { label: "Account", action: function (d) { clickByText(d, "#topbar > nav button", /^Account$/i); modeBtn.innerHTML = '<span>View: Account</span><span class="d13-caret">▾</span>'; } },
+        { label: "Market", action: function (d) { clickByText(d, "#topbar > nav button", /^Market$/i); modeBtn.innerHTML = '<span>View: Market</span><span class="d13-caret">▾</span>'; } },
+        { label: "Options", action: function (d) { clickByText(d, "#topbar > nav button", /^Options$/i); modeBtn.innerHTML = '<span>View: Options</span><span class="d13-caret">▾</span>'; } }
+      ], null);
+    });
+    tb.appendChild(modeBtn);
+
+    // 2. Preview & Replay dropdown (Reset preview, REPLAY DATA, Demo, Tour)
+    var replayBtn = doc.createElement("button");
+    replayBtn.type = "button";
+    replayBtn.id = "d15-replay-dd";
+    replayBtn.className = "d15-btn";
+    replayBtn.setAttribute("aria-haspopup", "menu");
+    replayBtn.setAttribute("aria-expanded", "false");
+    replayBtn.innerHTML = '<span>Demo · Replay · Tour</span><span class="d13-caret">▾</span>';
+    replayBtn.addEventListener("click", function (ev) {
+      ev.stopPropagation();
+      openDropdown(doc, replayBtn, [
+        { label: "Reset preview", action: function (d) { var b = d.getElementById("preview-reset-btn"); if (b) b.click(); } },
+        { label: "Demo mode", action: function (d) { clickByText(d, "#topbar .d15-orig-row2 button", /^DEMO$/i); } },
+        { label: "Replay data (no file loaded)", action: function (d) { clickByText(d, "#topbar .d15-orig-row2 button", /^REPLAY$/i); } },
+        { label: "Guided Tour", action: function (d) { var b = d.getElementById("tour-btn"); if (b) b.click(); } }
+      ], null);
+    });
+    tb.appendChild(replayBtn);
+
+    // 3. Visible Simulated Data badge (required to remain visible on the single line)
+    var sim = doc.createElement("span");
+    sim.id = "d15-sim-badge";
+    sim.className = "d15-sim-badge";
+    sim.textContent = "SIMULATED DATA · DEMO";
+    tb.appendChild(sim);
+
+    // 4. Compact replay status text
+    var rstat = doc.createElement("span");
+    rstat.id = "d15-replay-state";
+    rstat.className = "d15-replay-state";
+    rstat.textContent = "Replay · no file loaded";
+    tb.appendChild(rstat);
+
+    // 5. Cockpit Tools dropdown (Lock, Zoom, Fullscreen, Settings)
+    var toolsBtn = doc.createElement("button");
+    toolsBtn.type = "button";
+    toolsBtn.id = "d15-tools-dd";
+    toolsBtn.className = "d15-btn";
+    toolsBtn.setAttribute("aria-haspopup", "menu");
+    toolsBtn.setAttribute("aria-expanded", "false");
+    toolsBtn.innerHTML = '<span>Tools</span><span class="d13-caret">▾</span>';
+    toolsBtn.addEventListener("click", function (ev) {
+      ev.stopPropagation();
+      openDropdown(doc, toolsBtn, [
+        { label: "Lock / unlock layout", action: function (d) { var b = d.getElementById("lock-btn"); if (b) b.click(); } },
+        { label: "Zoom out", action: function (d) { var b = d.getElementById("zoom-out"); if (b) b.click(); } },
+        { label: "Zoom in", action: function (d) { var b = d.getElementById("zoom-in"); if (b) b.click(); } },
+        { label: "Fullscreen", action: function (d) { var b = d.getElementById("fs-btn"); if (b) b.click(); } },
+        { label: "Settings", action: function (d) { var b = d.getElementById("settings-btn"); if (b) b.click(); } }
+      ], null);
+    });
+    tb.appendChild(toolsBtn);
+  }
+
+  /* 5. BD TRADER PRO — replaces #bdnav above the 3-column cockpit grid (grid & A2 untouched) */
+  function mountBd(doc) {
+    alignBdTopbar(doc);
+    var bdnav = doc.getElementById("bdnav");
+    if (!bdnav || doc.getElementById("d13-hdr-bd")) return;
+    function clickBdTab(pat) {
+      return function (d) { clickByText(d, "#bdnav button", pat); };
+    }
+    var groups = [
+      { label: "Trading & Charts", items: [
+        { label: "Trading Research", action: clickBdTab(/TRADING RESEARCH/i) },
+        { label: "Market Data", action: clickBdTab(/MARKET DATA/i) },
+        { label: "Workflow Chart Trading", action: clickBdTab(/WORKFLOW CHART TRADING/i) }
+      ]},
+      { label: "Orders & Risk", items: [
+        { label: "Orders", action: clickBdTab(/^ORDERS$/i) },
+        { label: "Risk Profile", action: clickBdTab(/RISK PROFILE/i) },
+        { label: "Order Priority & Reg BI", action: function (d) { scrollToEl(d, ".r91-tabs"); } }
+      ]},
+      { label: "Margin & Lending", items: [
+        { label: "Margin", action: clickBdTab(/^MARGIN$/i) },
+        { label: "Portfolio Margin & Securities Lending", action: function (d) { scrollToEl(d, "#c5-b4-bd-margin, h2, h3", /Portfolio Margin|Securities Lending/i); } },
+        { label: "Account · Market · Options", action: function (d) { clickByText(d, "nav button", /^Account$/i); } }
+      ]},
+      { label: "CLI — Operator Tool", action: function (d) { var b = d.getElementById("r60-bd-cli-btn"); if (b) b.click(); } }
+    ];
+    var bar = buildHeaderBar(doc, "d13-hdr-bd", "BD Trader Pro", groups);
+    bdnav.parentElement.insertBefore(bar, bdnav);
+  }
+
+  /* 6. COMPLIANCE AND OPERATION — replaces .wk3bar, .flownav, and .edgestrip */
+  function mountCo(doc) {
+    var wk = doc.querySelector(".wk3bar");
+    if (!wk || doc.getElementById("d13-hdr-co")) return;
+    function clickWk(pat) {
+      return function (d) { clickByText(d, ".wk3bar button", pat); };
+    }
+    function clickFlow(pat) {
+      return function (d) { clickByText(d, ".flownav button", pat); };
+    }
+    var groups = [
+      { label: "My Day & Flow", items: [
+        { label: "My Day", action: clickWk(/^My Day$/i) },
+        { label: "1 · My Day", action: clickFlow(/1 · My Day/i) },
+        { label: "2 · Alert → Decision", action: clickFlow(/2 · Alert/i) },
+        { label: "3 · Fix → Filed", action: clickFlow(/3 · Fix/i) },
+        { label: "4 · Ask → Approved", action: clickFlow(/4 · Ask/i) },
+        { label: "5 · The River", action: clickFlow(/5 · The River/i) },
+        { label: "Compliance Edge Drawer", action: function (d) { var b = d.getElementById("cmp-drawerOpen"); if (b) b.click(); } }
+      ]},
+      { label: "Compliance Suite", items: [
+        { label: "Full Suite", action: clickWk(/Full Suite/i) },
+        { label: "7 · The Register", action: clickFlow(/7 · The Register/i) },
+        { label: "Marketing Claims Library", action: function (d) { scrollToEl(d, "#c2-claims-lib"); } }
+      ]},
+      { label: "OS & Workflows", items: [
+        { label: "OS Integration", action: clickWk(/^OS Integration$/i) },
+        { label: "OS Integration Screens", action: clickWk(/OS Integration Screens/i) },
+        { label: "Workflow Engine", action: clickWk(/Workflow Engine/i) },
+        { label: "Workflow Register (W-1 to W-29)", action: function (d) { scrollToEl(d, "h3", /Workflow Register/i); } }
+      ]},
+      { label: "Operations & Setup", items: [
+        { label: "Operations & Accounting", action: clickWk(/Operations & Accounting/i) },
+        { label: "Firm Setup & Registration", action: clickWk(/Firm setup/i) }
+      ]},
+      /* Direct top-level pills for Health & Gates (Emergency Pause / HITL-08) and Cybersecurity & Privacy */
+      { label: "Health & Gates", action: clickFlow(/6 · Health/i) },
+      { label: "Cybersecurity & Privacy", action: clickWk(/Cybersecurity & Privacy/i) },
+      { label: "IAR Regs & Scenarios", items: [
+        { label: "Bonus Shares & Bank BD", action: function (d) { scrollToEl(d, ".r87-tabs"); } },
+        { label: "Clerical & Pay-to-Play", action: function (d) { scrollToEl(d, ".r88-tabs"); } },
+        { label: "IAR CE · Disclosures · BCP", action: function (d) { scrollToEl(d, ".r89-tabs"); } },
+        { label: "Promoters & Access Persons", action: function (d) { scrollToEl(d, ".r90-tabs"); } },
+        { label: "Conflicts & Compliance Obligation", action: function (d) { scrollToEl(d, ".r92-tabs"); } }
+      ]}
+    ];
+    var bar = buildHeaderBar(doc, "d13-hdr-co", "Compliance and Operation", groups);
+    wk.parentElement.insertBefore(bar, wk);
+  }
+
+  /* 7. CLIENT — replaces .r60-title / H1 'Client' with gold New Header */
+  function mountClient(doc) {
+    var title = doc.querySelector("#r60-client .r60-title, .r60-title");
+    if (!title || doc.getElementById("d13-hdr-client")) return;
+    var groups = [
+      { label: "Overview", items: [
+        { label: "Performance — Last 12 Months", action: function (d) { scrollToEl(d, "h2", /Performance — the last 12 months/i); } },
+        { label: "Where Your Money Sits", action: function (d) { scrollToEl(d, "h2", /Where your money sits/i); } },
+        { label: "Your Holdings, Line by Line", action: function (d) { scrollToEl(d, "h2", /Your holdings/i); } }
+      ]},
+      { label: "Cash & Accounts", items: [
+        { label: "Income, Spending & Savings", action: function (d) { scrollToEl(d, ".r70-title, h2", /Income, spending/i); } },
+        { label: "Your Accounts & Cards", action: function (d) { scrollToEl(d, "h3", /Your accounts and cards/i); } },
+        { label: "Recent Activity", action: function (d) { scrollToEl(d, "h3", /Recent activity/i); } }
+      ]},
+      { label: "Plan & Next Steps", items: [
+        { label: "What Needs You Next", action: function (d) { scrollToEl(d, "h2", /What needs you next/i); } },
+        { label: "The Path", action: function (d) { scrollToEl(d, "h2", /THE PATH/i); } },
+        { label: "Household Net Worth & On Track", action: function (d) { scrollToEl(d, "h2", /Your household net worth/i); } }
+      ]},
+      { label: "Approvals & Sign-Off", items: [
+        { label: "Biometric Client Sign-Off", action: function (d) { scrollToEl(d, "#c5-b4-biometric, h2, h3", /Biometric/i); } },
+        { label: "Family AUM View", action: function (d) { scrollToEl(d, "#unif-d7-aum"); } }
+      ]}
+    ];
+    var bar = buildHeaderBar(doc, "d13-hdr-client", "Client", groups);
+    title.parentElement.insertBefore(bar, title);
+  }
+
+  function applyAll() {
+    var doc = getAppDoc();
+    if (!doc || !doc.body) return;
+    ensureCss(doc);
+    wireGlobalDismiss(doc);
+    try { mountAmm(doc); } catch (e) {}
+    try { mountRem(doc); } catch (e) {}
+    try { mountPm(doc); } catch (e) {}
+    try { mountDa(doc); } catch (e) {}
+    try { mountBd(doc); } catch (e) {}
+    try { mountCo(doc); } catch (e) {}
+    try { mountClient(doc); } catch (e) {}
+    try { syncHouseholdPills(doc); } catch (e) {}
+  }
+
   var appF = document.getElementById("app");
-  if (appF) appF.addEventListener("load", wireAppFrame);
-  setInterval(styleAmmTopMenu, 450);
-  wireAppFrame();
+  if (appF) {
+    appF.addEventListener("load", function () {
+      applyAll();
+      setTimeout(applyAll, 150);
+      setTimeout(applyAll, 600);
+    });
+  }
+  setInterval(applyAll, 350);
+  applyAll();
 })();
 </script>
+
 <script id="unif-aud28-js">
   try { localStorage.setItem("esse.fixpass.core.v1","on"); } catch(e) {}
 
