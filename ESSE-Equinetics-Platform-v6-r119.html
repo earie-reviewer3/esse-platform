@@ -18,11 +18,12 @@
   #bridge .b span{color:#D4AF6A}
   #bridge .tag{margin-left:auto;color:#a59a85;font-weight:600;font-size:13px;letter-spacing:.16em;text-transform:uppercase;border:1px solid rgba(184,147,63,.28);border-radius:3px;padding:3px 8px}
   iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#070603}
-  iframe#app{top:46px;height:calc(100% - 46px);display:none}
+  iframe#site{z-index:3}
+  iframe#app{top:46px;height:calc(100% - 46px);display:block;visibility:hidden;pointer-events:none;z-index:1}
   body.app-active #bridge{display:flex}
   body.app-active iframe#site{display:none}
-  body.app-active iframe#app{display:block}
-  #entry-veil{position:fixed;inset:46px 0 0 0;background:#070603;z-index:9;opacity:0;pointer-events:none;transition:opacity 80ms ease}
+  body.app-active iframe#app{visibility:visible;pointer-events:auto;z-index:2}
+  #entry-veil{position:fixed;inset:46px 0 0 0;background:#070603;z-index:9;opacity:0;pointer-events:none;transition:opacity 50ms ease}
   body.app-entering #entry-veil{opacity:1;pointer-events:auto}
   body.app-entering iframe#app{visibility:hidden}
   #shell-error{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);z-index:20;max-width:min(520px,90vw);padding:16px 18px;border:1px solid #D4AF6A;border-radius:8px;background:#171410;color:#ece6da;font:500 15px/1.5 'Inter',system-ui,sans-serif}
@@ -173,15 +174,49 @@
   }
 
   var revealFallbackTimer = 0;
-  function revealApp() {
+  var appPreloadReady = false;
+  function checkAppShellReady(tab) {
+    try {
+      var doc = appF.contentDocument;
+      if (!doc) return { btn: null, ready: false };
+      var btn = /** @type {HTMLElement|null} */ (doc.querySelector('button.ws-tab[data-ws="' + tab + '"]'));
+      var amm = doc.getElementById("amm-main");
+      var bd = doc.getElementById("r24-main");
+      var ammPainted = !!(amm && amm.getBoundingClientRect().height > 80);
+      var roomPainted = (tab === "Adviser & Money Management") ? ammPainted : !!(ammPainted || bd);
+      return { btn: btn, ready: !!(btn && btn.getAttribute("aria-pressed") === "true" && roomPainted) };
+    } catch (e) { return { btn: null, ready: false }; }
+  }
+  function preloadAppBehindLanding() {
+    if (appLoaded) return;
+    setPlatformSession(null);
+    if (!loadEmbedded(appF, "app-html")) return;
+    appLoaded = true;
+    appF.addEventListener("load", function () {
+      var wTries = 0;
+      (function waitBoot() {
+        wTries++;
+        var st = checkAppShellReady("Adviser & Money Management");
+        if (st.ready || wTries >= 80) {
+          appPreloadReady = true;
+          if (document.body.classList.contains("app-active")) applyRoom();
+          return;
+        }
+        setTimeout(waitBoot, 60);
+      })();
+    });
+  }
+  function revealApp(immediate) {
     clearTimeout(revealFallbackTimer);
+    if (immediate) {
+      document.body.classList.remove("app-entering");
+      return;
+    }
     try {
       var cw = appF.contentWindow;
       if (cw && typeof cw.requestAnimationFrame === "function") {
         cw.requestAnimationFrame(function () {
-          cw.requestAnimationFrame(function () {
-            document.body.classList.remove("app-entering");
-          });
+          document.body.classList.remove("app-entering");
         });
         return;
       }
@@ -194,6 +229,15 @@
     setPlatformSession(room);
     pendingRoom = room;
     clearTimeout(revealFallbackTimer);
+    var targetTab = roomLabel(room) || "Adviser & Money Management";
+    // Fast path: already pre-rendered behind the landing page on the exact requested room -> instant, zero-flash reveal!
+    if (appLoaded && checkAppShellReady(targetTab).ready) {
+      document.body.classList.remove("app-entering");
+      document.body.classList.add("app-active");
+      var backFast = document.getElementById("backBtn");
+      if (backFast) { backFast.focus(); }
+      return;
+    }
     document.body.classList.add("app-entering");
     document.body.classList.add("app-active");
     revealFallbackTimer = setTimeout(function () {
@@ -203,6 +247,7 @@
       if (!loadEmbedded(appF, "app-html")) { document.body.classList.remove("app-entering"); return; }
       appLoaded = true;
       appF.addEventListener("load", applyRoom);
+      setTimeout(applyRoom, 80);
     } else {
       applyRoom();
     }
@@ -216,28 +261,22 @@
     var tab = roomLabel(pendingRoom) || "Adviser & Money Management", tries = 0;
     (function poll() {
       tries++;
-      var btn = null, shellReady = false;
-      try {
-        var doc = appF.contentDocument;
-        if (!doc) { return; }
-        btn = /** @type {HTMLElement|null} */ (doc.querySelector('button.ws-tab[data-ws="' + tab + '"]'));
-        shellReady = !!(doc.querySelector("#r100-root .r100-item") && (doc.getElementById("amm-main") || doc.getElementById("r24-main")));
-      } catch (err) { return; }
-      if (btn) {
-        if (btn.getAttribute("aria-pressed") !== "true") {
-          btn.click();
-          roomPollTimer = setTimeout(poll, TAB_POLL_MS);
+      var st = checkAppShellReady(tab);
+      if (st.btn) {
+        if (st.btn.getAttribute("aria-pressed") !== "true") {
+          st.btn.click();
+          roomPollTimer = setTimeout(poll, 20);
           return;
         }
-        if (shellReady || tries >= 45) {
-          revealApp();
+        if (st.ready || tries >= 180) {
+          revealApp(false);
           return;
         }
       }
-      if (tries < TAB_POLL_TRIES) {
-        roomPollTimer = setTimeout(poll, TAB_POLL_MS);
+      if (tries < 400) {
+        roomPollTimer = setTimeout(poll, 20);
       } else {
-        revealApp();
+        revealApp(false);
       }
     })();
   }
@@ -248,7 +287,7 @@
     (lastEnter || siteF).focus();
   }
 
-  siteF.addEventListener("load", wireSite);
+  siteF.addEventListener("load", function(){ wireSite(); setTimeout(preloadAppBehindLanding, 1200); });
   loadEmbedded(siteF, "site-html");
 
   /* D2 — Escape pressed while focus is on the host shell (the Back control) reaches the platform frame, so an open
@@ -1570,10 +1609,13 @@
   #r100-root{position:fixed;left:12px;top:12px;bottom:12px;z-index:99990;display:flex;align-items:stretch;font-family:'Manrope',Inter,system-ui,sans-serif;color:#f2ede2;pointer-events:none}
   #r100-root *{box-sizing:border-box}
   #r100-panel{position:relative;pointer-events:auto;width:64px;border-radius:22px;padding:14px 8px 10px;display:flex;flex-direction:column;gap:10px;overflow:hidden;
-    background:rgba(14,12,9,0.25) !important;background-color:rgba(14,12,9,0.25) !important;background-image:none !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;
-    border:1px solid rgba(212,175,106,.28);box-shadow:none !important;
+    background:rgba(14,12,9,0.50) !important;background-color:rgba(14,12,9,0.50) !important;background-image:none !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;
+    border:1px solid rgba(212,175,106,.35);box-shadow:none !important;
     transition:width .6s cubic-bezier(.34,1.28,.42,1),padding .6s cubic-bezier(.34,1.28,.42,1)}
-  #r100-root.open #r100-panel{width:268px;padding:14px 12px 10px;background:rgba(14,12,9,0.25) !important;background-color:rgba(14,12,9,0.25) !important;background-image:none !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;box-shadow:none !important}
+  #r100-root.open #r100-panel{width:268px;padding:14px 12px 10px;background:rgba(14,12,9,0.50) !important;background-color:rgba(14,12,9,0.50) !important;background-image:none !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;box-shadow:none !important}
+  /* D10: Menu icons in a deeper, richer burnished gold (#B8860B / rgb(184,134,11)) than bottom-of-menu icons (#D4AF6A / #F6E7C6) */
+  #r100-nav .r100-item .r100-ico, #r100-sections .r100-ico, #r101-status .r100-ico, #r100-panel .r100-search svg, #r100-toggle { color: #B8860B !important; opacity: 1 !important; }
+  #r100-nav .r100-item.act .r100-ico { color: #9A6F00 !important; opacity: 1 !important; }
   #r100-panel .r100-item,#r100-panel .r100-headtext,#r100-panel .r101-chead,#r100-panel .r101-sitem,#r100-panel #r100-user{text-shadow:0 1px 3px rgba(0,0,0,.96),0 0 8px rgba(0,0,0,.85)}
   .r100-head{display:flex;align-items:center;gap:10px;min-height:36px}
   .r100-logo{flex:none;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:rgba(212,175,106,.18);border:1px solid rgba(212,175,106,.4);color:#D4AF6A;font-weight:800;font-size:15px}
@@ -1651,7 +1693,7 @@
     ),
     "Digital Assets": SVG.replace(
       "%s",
-      '<path d="M12 2 21 7v10l-9 5-9-5V7z"/><circle cx="12" cy="12" r="3"/>',
+      '<path d="M12 2l10 5-10 5L2 7z"/><path d="M2 12l10 5 10-5M2 17l10 5 10-5"/>',
     ),
     "Compliance and Operation": SVG.replace(
       "%s",
@@ -2921,8 +2963,11 @@
     }
     var mo = null;
     var __a1HeavyT = 0;
+    var __r4BootAt = Date.now();
     function runHeavyNow() {
       __a1HeavyT = 0;
+      try { if (window.top && window.top.document && window.top.document.body && !window.top.document.body.classList.contains("app-active")) return; } catch (eTop) {}
+      if (r105Rm() === "Adviser & Money Management") { var __bootRem = 1100 - (Date.now() - __r4BootAt); if (__bootRem > 0) { __a1HeavyT = setTimeout(runHeavyNow, __bootRem); return; } }
       try { __visC = (typeof WeakMap === "function") ? new WeakMap() : null; } catch (e0v) {}
       r105Dirty = false;
       try { tickHeavy(); } catch (eH) {}
@@ -2971,9 +3016,8 @@
     } catch (eMO) {}
     try { W.addEventListener("click", onClick, true); W.addEventListener("keydown", onKey, true); } catch (e) {}
     try { ensureStyle(); } catch (e) {}
-    setInterval(function () { try { tick(); } catch (e) {} }, 320);
-    setTimeout(function () { try { tick(true); } catch (e) {} }, 80);
-    tick(true);
+    setInterval(function () { try { if (window.top && window.top.document && window.top.document.body && !window.top.document.body.classList.contains("app-active")) return; tick(); } catch (e) {} }, 320);
+    setTimeout(function () { try { if (window.top && window.top.document && window.top.document.body && !window.top.document.body.classList.contains("app-active")) return; tick(true); } catch (e) {} }, 350);
   };
 
   var R5CSS = `
@@ -4245,16 +4289,83 @@
 /* BD Orders: the appended S65 sections (r91-bd/r92-bd/r97-bd/r99-bd) add rows to #r24-main.grid; auto rows collapsed the blotter row to 2px so the scenario paragraphs covered Cancel/Modify. Keep content rows and scroll the main. */
 #app:has(#bdnav) #r24-main.grid:has(> section.panel) { grid-auto-rows: max-content !important; align-content: start !important; overflow-y: auto !important; }
 
-/* unif: AMM module rail reachable by pointer from the AMM landing — the rail was rendered in a collapsed/0-height slot with visibility:hidden and covered by the Dual-Core band. */
-.orion-amm .amm-ws .amm-frame { display:grid !important; grid-template-columns:220px minmax(0,1fr) !important; gap:16px !important; align-items:start !important; }
-.orion-amm .amm-ws .amm-rail { display:flex !important; flex-direction:column !important; gap:6px !important; position:sticky !important; top:8px !important; visibility:visible !important; opacity:1 !important; height:auto !important; min-height:0 !important; max-height:none !important; overflow:visible !important; pointer-events:auto !important; z-index:6 !important; width:auto !important; min-width:0 !important; }
-.orion-amm .amm-ws .amm-rail button { display:flex !important; align-items:center !important; visibility:visible !important; opacity:1 !important; pointer-events:auto !important; height:auto !important; min-height:36px !important; }
+/* D11 (GO-UI-WALK2 Item 5): Adviser & Money Management top module menu 50% transparent gold horizontal bar; Dual-Core & content directly under title */
+#app .orion-amm .amm-ws .amm-frame, .orion-amm .amm-ws .amm-frame { display:grid !important; grid-template-columns:minmax(0,1fr) !important; gap:6px !important; align-items:start !important; }
+#app .orion-amm .amm-ws .r78-slot, .orion-amm .amm-ws .r78-slot { display:block !important; width:100% !important; max-width:100% !important; min-width:0 !important; height:auto !important; position:static !important; overflow:visible !important; flex:none !important; }
+#app .orion-amm .amm-ws nav.amm-rail, #app .orion-amm .amm-ws .r78-slot > nav.amm-rail, .orion-amm .amm-ws .amm-rail { display:flex !important; flex-direction:row !important; flex-wrap:wrap !important; align-items:center !important; gap:6px !important; position:static !important; visibility:visible !important; opacity:1 !important; height:auto !important; min-height:0 !important; max-height:none !important; overflow:visible !important; pointer-events:auto !important; z-index:6 !important; width:100% !important; max-width:100% !important; min-width:0 !important; padding:7px 10px !important; margin:2px 0 6px !important; border-radius:10px !important; background:rgba(184,134,11,0.50) !important; background-color:rgba(184,134,11,0.50) !important; background-image:none !important; border:1px solid rgba(212,175,106,0.80) !important; box-shadow:none !important; box-sizing:border-box !important; }
+#app .orion-amm .amm-ws nav.amm-rail button, .orion-amm .amm-ws .amm-rail button { display:inline-flex !important; align-items:center !important; width:auto !important; flex:0 0 auto !important; visibility:visible !important; opacity:1 !important; pointer-events:auto !important; height:auto !important; min-height:30px !important; padding:5px 11px !important; font-size:12px !important; line-height:1.2 !important; border-radius:999px !important; background:rgba(20,16,10,0.48) !important; color:#f6e7c6 !important; border:1px solid rgba(212,175,106,0.62) !important; box-shadow:none !important; }
+#app .orion-amm .amm-ws nav.amm-rail button[aria-current="page"], #app .orion-amm .amm-ws nav.amm-rail button.active, .orion-amm .amm-ws .amm-rail button[aria-current="page"] { background:rgba(212,175,106,0.92) !important; color:#141008 !important; border-color:#f6e7c6 !important; font-weight:700 !important; box-shadow:none !important; }
+#app .orion-amm .amm-ws #unif-dualcore, .orion-amm .amm-ws #unif-dualcore { margin-top:0 !important; }
 @media (max-width:768px) { .orion-amm .amm-ws .amm-rail { display:flex !important; } }
 
 /* unif B5: the global search pop-over carries no controls — let pointer events pass through it (Lane 2: the one pointer-blocking pop-over). */
 #r61-search-pop { pointer-events: none !important; }
 #r61-search-pop * { pointer-events: none !important; }
 </style>
+<script id="walk2-d11-js">
+(function(){
+  var applying = false;
+  function getAppDoc(){
+    var f = document.getElementById("app");
+    try { if (f && f.contentDocument) return f.contentDocument; } catch (e) {}
+    return document;
+  }
+  function styleAmmTopMenu(){
+    if (applying) return;
+    var d = getAppDoc();
+    if (!d) return;
+    var rail = d.querySelector(".orion-amm .amm-ws nav.amm-rail");
+    if (!rail) return;
+    if (rail.getAttribute("data-walk2-styled") === "1" && rail.style.backgroundColor === "rgba(184, 134, 11, 0.5)" && rail.style.backgroundImage === "none" && rail.style.width === "100%") return;
+    applying = true;
+    try {
+      rail.setAttribute("data-walk2-styled", "1");
+      var slot = rail.parentElement;
+      if (slot && slot.classList && slot.classList.contains("r78-slot")) {
+        slot.style.setProperty("width", "100%", "important");
+        slot.style.setProperty("max-width", "100%", "important");
+        slot.style.setProperty("min-width", "0", "important");
+        slot.style.setProperty("display", "block", "important");
+        slot.style.setProperty("position", "static", "important");
+        slot.style.setProperty("height", "auto", "important");
+        slot.style.setProperty("overflow", "visible", "important");
+      }
+      rail.style.setProperty("display", "flex", "important");
+      rail.style.setProperty("flex-direction", "row", "important");
+      rail.style.setProperty("flex-wrap", "wrap", "important");
+      rail.style.setProperty("align-items", "center", "important");
+      rail.style.setProperty("gap", "6px", "important");
+      rail.style.setProperty("position", "static", "important");
+      rail.style.setProperty("width", "100%", "important");
+      rail.style.setProperty("max-width", "100%", "important");
+      rail.style.setProperty("min-width", "0", "important");
+      rail.style.setProperty("height", "auto", "important");
+      rail.style.setProperty("padding", "7px 10px", "important");
+      rail.style.setProperty("margin", "2px 0 6px", "important");
+      rail.style.setProperty("border-radius", "10px", "important");
+      rail.style.setProperty("background", "rgba(184, 134, 11, 0.50)", "important");
+      rail.style.setProperty("background-color", "rgba(184, 134, 11, 0.50)", "important");
+      rail.style.setProperty("background-image", "none", "important");
+      rail.style.setProperty("border", "1px solid rgba(212, 175, 106, 0.80)", "important");
+      rail.style.setProperty("box-shadow", "none", "important");
+      if (!rail._walk2Obs && d.defaultView && d.defaultView.MutationObserver) {
+        rail._walk2Obs = new d.defaultView.MutationObserver(function(){ styleAmmTopMenu(); });
+        rail._walk2Obs.observe(rail, { attributes: true, attributeFilter: ["style", "class"] });
+      }
+    } finally { applying = false; }
+  }
+  function wireAppFrame(){
+    styleAmmTopMenu();
+    setTimeout(styleAmmTopMenu, 120);
+    setTimeout(styleAmmTopMenu, 500);
+    setTimeout(styleAmmTopMenu, 1500);
+  }
+  var appF = document.getElementById("app");
+  if (appF) appF.addEventListener("load", wireAppFrame);
+  setInterval(styleAmmTopMenu, 450);
+  wireAppFrame();
+})();
+</script>
 <script id="unif-aud28-js">
   try { localStorage.setItem("esse.fixpass.core.v1","on"); } catch(e) {}
 
