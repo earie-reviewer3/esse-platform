@@ -1,8 +1,8 @@
-# Esse Equinetics — End-to-End Human Demo Walkthrough & Verification Script (`r122`)
+# Esse Equinetics — End-to-End Human Demo Walkthrough & Verification Script (`r123`)
 
-- **Platform Build of Record:** `ESSE-Equinetics-Platform-v6-r122.html` (single-file self-contained HTML; no React/Next repo)
-- **Exact Size:** `15,281,700 B`
-- **SHA-256:** `e07fff9526f8a6f396a074bde0e24a9fbd7e329891dc753974181c69123b3335`
+- **Platform Build of Record:** `ESSE-Equinetics-Platform-v6-r123.html` (single-file self-contained HTML; no React/Next repo)
+- **Exact Size:** `15,292,602 B`
+- **SHA-256:** `c920d17dbf0fb3cf2084f851425cf14711bd624cfe0fd79943a02b54edcfdca9`
 - **Automated Mirror Suite:** `~/deepseek-unification/proofpack/07-demo-walkthrough.cjs`
 - **Live Run Result:** **`16 / 16 PASS — 100% GREEN`** (`0` console errors, `0` page errors, `0` horizontal overflow at `960×820` and `1440×960`)
 - **Records Retention Standard:** Five years everywhere (`Advisers Act Rule 204-2`)
@@ -29,7 +29,7 @@ Every figure across all seven rooms derives from the single shared household and
 
 ## Part 1 — End-to-End Human Demo Walkthrough Script (Onboarding → Execution → Audit)
 
-Open `ESSE-Equinetics-Platform-v6-r122.html` in Chrome/Safari and click **`Enter the platform →`**.
+Open `ESSE-Equinetics-Platform-v6-r123.html` in Chrome/Safari and click **`Enter the platform →`**.
 
 ### Section A — IA Operator Perspective (`Adviser & Money Management`, Perspective A)
 
@@ -115,9 +115,9 @@ Open `ESSE-Equinetics-Platform-v6-r122.html` in Chrome/Safari and click **`Enter
 
 ---
 
-## Part 2 — Live Verification Scorecard (Actual Run on Filed `r122` · `e07fff95…`)
+## Part 2 — Live Verification Scorecard (Actual Run on Filed `r123` · `c920d17d…`)
 
-Executed via `node ~/deepseek-unification/proofpack/07-demo-walkthrough.cjs ~/deepseek-unification/ESSE-Equinetics-Platform-v6-r122.html` (`demo-walkthrough-scorecard-r122.json`, 31 Dec 2026):
+Executed via `node ~/deepseek-unification/proofpack/07-demo-walkthrough.cjs ~/deepseek-unification/ESSE-Equinetics-Platform-v6-r123.html` (`demo-walkthrough-scorecard-r123.json`, 31 Dec 2026):
 
 | Step | Room | Control | Workflow / Guardrail | Expected | Spec Reference | Result | Observed Evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- |

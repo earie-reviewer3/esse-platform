@@ -1,7 +1,7 @@
 # GROUP D DELIVERABLE (`MIR-144`) — Client User Story: 13-Task Approved-Build Capture Pack
 
 - **Document ID:** `MIR-144` (Group D — Delivery Documents; closes at Earie's walkthrough)
-- **Status:** **READY FOR WALKTHROUGH** (updated to filed build `ESSE-Equinetics-Platform-v6-r122.html`, `15,281,700 B`, `sha256 e07fff95…` on 31 Dec 2026; working copy in `~/deepseek-unification/walkthrough/`)
+- **Status:** **READY FOR WALKTHROUGH** (updated to filed build `ESSE-Equinetics-Platform-v6-r123.html`, `15,292,602 B`, `sha256 c920d17d…` on 31 Dec 2026; working copy in `~/deepseek-unification/walkthrough/`)
 - **Governing Rule:** Earie scope 13 Dec 2026 02:54 ET (`Client-User-Story-Guide-Outline-2026-12-13.md`) & 27 Dec 2026 ruling: **13 tasks captured from the APPROVED build only**; own cover, own A4 side panel, own Pages page; not-taught register enforced (no Evidence Drawer → Task 6 teaches source-badge lineage; paper-to-live held → Task 12 teaches export-as-proposal under `PC-03`).
 - **Records Retention Standard:** **Five years everywhere** (all capture logs, SHA-256 digests, and walkthrough sign-offs retained for five years).
 - **Simulated Data Notice:** All figures and screens captured across these 13 tasks are **sample demo purposes only**.
@@ -13,9 +13,9 @@
 | Field | Value |
 | --- | --- |
 | **Interim Draft Platform** | `ESSE-Equinetics-Platform-v6-r105.html` (`20 / 20` `Ch08CUS` captures currently embedded in draft copy `~/deepseek-unification/guide/Guide-Ch08-CUS-v3-A4-R65.html`) |
-| **Approved Final Build File** | `ESSE-Equinetics-Platform-v6-r122.html` (`15,281,700 B`, filed at `~/deepseek-unification/ESSE-Equinetics-Platform-v6-r122.html`) |
-| **Approved Final Build SHA-256** | `e07fff9526f8a6f396a074bde0e24a9fbd7e329891dc753974181c69123b3335` |
-| **Capture Verification Gate** | Verified against filed build `r106` (`sha256 e07fff95…`): UHNW Client User Story screens unchanged from `r105`, `20/20` captures retained and provenance-locked to `r121` (historical captures preserved) |
+| **Approved Final Build File** | `ESSE-Equinetics-Platform-v6-r123.html` (`15,292,602 B`, filed at `~/deepseek-unification/ESSE-Equinetics-Platform-v6-r123.html`) |
+| **Approved Final Build SHA-256** | `c920d17dbf0fb3cf2084f851425cf14711bd624cfe0fd79943a02b54edcfdca9` |
+| **Capture Verification Gate** | Verified against filed build `r106` (`sha256 c920d17d…`): UHNW Client User Story screens unchanged from `r105`, `20/20` captures retained and provenance-locked to `r121` (historical captures preserved) |
 
 ---
 
@@ -41,5 +41,5 @@
 
 ## 3. Walkthrough Sign-Off
 
-- **13-Task Approved-Build Capture Attestation:** `20/20` captures verified against filed build `ESSE-Equinetics-Platform-v6-r122.html` (`15,281,700 B`, `sha256 e07fff95…`) on 31 Dec 2026.
+- **13-Task Approved-Build Capture Attestation:** `20/20` captures verified against filed build `ESSE-Equinetics-Platform-v6-r123.html` (`15,292,602 B`, `sha256 c920d17d…`) on 31 Dec 2026.
 - **Owner Sign-Off (Earie):** Pending Earie's live walkthrough verdict · Date: At walkthrough

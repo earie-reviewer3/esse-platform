@@ -4313,6 +4313,120 @@
 #r61-search-pop { pointer-events: none !important; }
 #r61-search-pop * { pointer-events: none !important; }
 </style>
+<script id="walk6-glass-align-js">
+(function () {
+  "use strict";
+
+  var CSS = [
+    /* ================================================================
+       1. BD TRADER PRO — GLOSSY GLASSMORPHISM (grid/layout/controls untouched)
+       ================================================================ */
+    "html.r103-bd-room, html.r103-bd-room body { background: radial-gradient(1200px 640px at 18% 8%, rgba(212,175,106,0.18) 0%, rgba(24,19,11,0.92) 48%, #070603 100%) !important; }",
+    "html.r103-bd-room #app main.r55-bd-trading, html.r103-bd-room #app #r24-main.grid { background: transparent !important; }",
+    "html.r103-bd-room #app .panel, html.r103-bd-room #app section.panel, html.r103-bd-room #app #r91-bd { " +
+      "background: linear-gradient(155deg, rgba(38,31,20,0.60) 0%, rgba(16,13,8,0.50) 54%, rgba(10,8,5,0.62) 100%) !important; " +
+      "backdrop-filter: blur(20px) saturate(155%) !important; -webkit-backdrop-filter: blur(20px) saturate(155%) !important; " +
+      "border: 1px solid rgba(212,175,106,0.36) !important; " +
+      "box-shadow: inset 0 1px 0 rgba(255,250,235,0.20), inset 0 -1px 0 rgba(212,175,106,0.10), 0 10px 28px rgba(0,0,0,0.44) !important; " +
+      "border-radius: 10px !important; }",
+    "html.r103-bd-room #app .panel-title { " +
+      "background: linear-gradient(180deg, rgba(212,175,106,0.24) 0%, rgba(28,22,13,0.54) 100%) !important; " +
+      "border-bottom: 1px solid rgba(212,175,106,0.30) !important; " +
+      "box-shadow: inset 0 1px 0 rgba(255,250,235,0.18) !important; }",
+    "html.r103-bd-room #app .panel-body { background: transparent !important; }",
+    "html.r103-bd-room #app .topbar, html.r103-bd-room #app #os-subnav, html.r103-bd-room #app .d13-hdr { " +
+      "background: linear-gradient(160deg, rgba(36,29,18,0.66), rgba(14,11,7,0.58)) !important; " +
+      "backdrop-filter: blur(20px) saturate(150%) !important; -webkit-backdrop-filter: blur(20px) saturate(150%) !important; " +
+      "border: 1px solid rgba(212,175,106,0.36) !important; " +
+      "box-shadow: inset 0 1px 0 rgba(255,250,235,0.18), 0 6px 18px rgba(0,0,0,0.38) !important; }",
+    "html.r103-bd-room #app .panel-tabs { background: rgba(20,16,10,0.44) !important; border-bottom: 1px solid rgba(212,175,106,0.24) !important; }",
+
+    /* ================================================================
+       2 & 3. REAL ESTATE MANAGEMENT — CLOSE LEFT GAP & TIGHTEN TAPE GAP (PURE CSS, ZERO CLS)
+       ================================================================ */
+    "#app .esse-advisor .adv-sidebar-slot, #app .esse-advisor .adv-sidebar-wrap, #app .esse-advisor .adv-sidebar, #app .esse-advisor aside.adv-sidebar { display:none !important; width:0 !important; min-width:0 !important; max-width:0 !important; flex:0 0 0 !important; margin:0 !important; padding:0 !important; }",
+    "#app .esse-advisor .adv-main { margin-left:0 !important; padding-left:0 !important; padding-right:0 !important; width:100% !important; max-width:100% !important; box-sizing:border-box !important; }",
+    "#app .esse-advisor .adv-top { display:none !important; height:0 !important; min-height:0 !important; margin:0 !important; padding:0 !important; border:0 !important; }",
+    "#app .esse-advisor .adv-ticker { margin:4px 0 4px 0 !important; padding:6px 12px !important; border-radius:8px !important; width:100% !important; box-sizing:border-box !important; }",
+    "#app .esse-advisor .adv-main > div:not(.adv-ticker):not(.adv-top) { padding-left:0 !important; padding-right:0 !important; padding-top:0 !important; margin-top:0 !important; }",
+    "#app .esse-advisor .adv-main > div:has(#r71-rem-adopted) > div:has(#r71-rem-adopted) { padding-left:0 !important; padding-right:0 !important; padding-top:0 !important; margin-top:0 !important; }",
+    "#app .esse-advisor .adv-main > div:has(#r71-rem-adopted) > :not(.adv-ticker):not(#r71-rem-adopted) { margin-top:0 !important; margin-bottom:4px !important; padding-top:2px !important; padding-bottom:2px !important; }",
+    "#app .esse-advisor .rem-fine, #app .esse-advisor .rem-subnav, #app .esse-advisor .rem-banner { margin-top:0 !important; margin-bottom:0 !important; padding-top:0 !important; padding-bottom:0 !important; }",
+    "#app #r71-rem-adopted, #app .r71-rem { margin-top:4px !important; margin-left:0 !important; margin-right:0 !important; padding-top:12px !important; width:100% !important; max-width:100% !important; box-sizing:border-box !important; }",
+
+    /* ================================================================
+       4. PORTFOLIO WORKSPACE — FIX SCROLL SHADING / STICKY OVERLAY FAULT
+       ================================================================ */
+    "#app .s5-ws .switcher { position:static !important; top:auto !important; z-index:auto !important; padding:6px 0 !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important; background:#14110b !important; background-image:none !important; box-shadow:none !important; }",
+    "#app .s5-ws .panel, #app .s5-ws section.panel, #app [data-osmod='pmvis'] .panel { " +
+      "position:relative !important; background:#16120c !important; background-image:none !important; " +
+      "backdrop-filter:none !important; -webkit-backdrop-filter:none !important; " +
+      "box-shadow:none !important; border:1px solid rgba(212,175,106,0.28) !important; }",
+    "#app .s5-ws .panel-title, #app [data-osmod='pmvis'] .panel-title { position:static !important; top:auto !important; background:#1e180f !important; background-image:none !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important; box-shadow:none !important; }",
+    "#app .s5-ws .panel-body, #app [data-osmod='pmvis'] .panel-body { background:transparent !important; background-image:none !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important; box-shadow:none !important; }",
+    "#app .s5-ws thead.sticky th, #app .s5-ws th { position:static !important; top:auto !important; }",
+
+    /* ================================================================
+       5 & 6. PLATFORM-WIDE + DIGITAL ASSETS + CLIENT LEFT-EDGE ALIGNMENT
+       + FIX (1): #r60-client flex:0 0 auto; overflow:visible (cures narrow_960 overlap)
+       ================================================================ */
+    "html:not(.r103-bd-room) #r24-main { padding-left:12px !important; padding-right:12px !important; box-sizing:border-box !important; }",
+    "html:not(.r103-bd-room) #r24-main .adv-main { padding-left:0 !important; padding-right:0 !important; }",
+    "html:not(.r103-bd-room) #r24-main > .orion-amm, html:not(.r103-bd-room) #r24-main > .s5-ws { padding-left:0 !important; padding-right:0 !important; margin-left:0 !important; width:100% !important; max-width:100% !important; box-sizing:border-box !important; }",
+    "#r60-client { padding-left:12px !important; padding-right:12px !important; margin-left:0 !important; width:100% !important; max-width:100% !important; height:auto !important; min-height:0 !important; max-height:none !important; flex:0 0 auto !important; overflow:visible !important; box-sizing:border-box !important; }",
+    "#r60-body { margin-left:0 !important; margin-right:0 !important; padding-left:0 !important; padding-right:0 !important; max-width:100% !important; width:100% !important; box-sizing:border-box !important; }",
+    "#r60-client #d13-hdr-client { margin-left:0 !important; margin-right:0 !important; padding-left:10px !important; padding-right:10px !important; width:100% !important; max-width:100% !important; box-sizing:border-box !important; }",
+    "#r60-client #persp-b-client { margin-left:0 !important; margin-right:0 !important; padding:14px 16px !important; width:100% !important; max-width:100% !important; box-sizing:border-box !important; }",
+    "#r60-client .r60-mode { margin-left:0 !important; margin-bottom:14px !important; position:relative !important; display:flex !important; flex-wrap:wrap !important; align-items:center !important; gap:8px 12px !important; }",
+    "#r60-client .r60-controls, #r60-client .r60-bar { margin-left:0 !important; display:flex !important; flex-wrap:wrap !important; gap:8px 12px !important; }",
+    "#r60-client .r84-b { margin-top:8px !important; }",
+    "#d13-hdr-co { margin-left:12px !important; margin-right:12px !important; width:calc(100% - 24px) !important; max-width:calc(100% - 24px) !important; box-sizing:border-box !important; }",
+    ".r63-frame { max-width:100% !important; width:100% !important; margin-left:0 !important; margin-right:0 !important; padding-left:0 !important; padding-right:0 !important; box-sizing:border-box !important; }",
+    ".r63-zone { max-width:100% !important; width:100% !important; margin-left:0 !important; margin-right:0 !important; padding-left:0 !important; padding-right:0 !important; box-sizing:border-box !important; }",
+    ".r61-thread, .r61-overview, .r61-pivot, .r61-connected, .r72-da, #r72-da-adopted, #r73-amm-adopted, #s5-board-adv, #unif-risk-cards, #r102-cmp-workspace, .r64-co-reg, #r67-co-reg, #unif-systems-map, #unif-coverage-map { " +
+      "margin-left:0 !important; margin-right:0 !important; max-width:100% !important; width:100% !important; box-sizing:border-box !important; }",
+    ".s5-ws .board, .s5-ws .wrap { max-width:100% !important; width:100% !important; margin-left:0 !important; margin-right:0 !important; padding-left:0 !important; padding-right:0 !important; box-sizing:border-box !important; }",
+    "#d13-hdr-amm, #d13-hdr-rem, #d13-hdr-pm, #d13-hdr-da { margin-left:0 !important; margin-right:0 !important; width:100% !important; max-width:100% !important; box-sizing:border-box !important; }"
+  ].join("\n");
+
+  function ensureGlassAlignCss(doc) {
+    if (!doc || !doc.head) return;
+    var st = doc.getElementById("walk6-glass-align-css");
+    if (!st) {
+      st = doc.createElement("style");
+      st.id = "walk6-glass-align-css";
+      st.textContent = CSS;
+      doc.head.appendChild(st);
+    } else if (st.textContent !== CSS) {
+      st.textContent = CSS;
+    }
+  }
+
+  window.__applyGlassAlign = function (doc) {
+    if (!doc || !doc.head) return;
+    ensureGlassAlignCss(doc);
+  };
+
+  /* FIX (2): Pre-inject CSS on iframe boot without re-appending after first paint (prevents REM switchCLS) */
+  var _bootTries = 0;
+  var _bootTimer = setInterval(function () {
+    _bootTries++;
+    try {
+      var frs = document.querySelectorAll("iframe");
+      for (var i = 0; i < frs.length; i++) {
+        var d = frs[i].contentDocument;
+        if (d && d.head && d.getElementById("app")) {
+          ensureGlassAlignCss(d);
+          clearInterval(_bootTimer);
+          return;
+        }
+      }
+    } catch (e) {}
+    if (_bootTries > 120) clearInterval(_bootTimer);
+  }, 150);
+})();
+</script>
+
 <script id="walk5-perspectives-js">
 (function () {
   "use strict";
@@ -6030,6 +6144,7 @@
     else if (ws === "Client") { try { mountClient(doc); } catch (e) {} }
     try { syncHouseholdPills(doc); } catch (e) {}
     try { if (typeof window.__d16MountPause === "function") window.__d16MountPause(doc, ws); } catch (e) {}
+    try { if (typeof window.__applyGlassAlign === "function") window.__applyGlassAlign(doc); } catch (e) {}
     try { if (typeof window.__mountPerspectives === "function") window.__mountPerspectives(doc, ws); } catch (e) {}
   }
 

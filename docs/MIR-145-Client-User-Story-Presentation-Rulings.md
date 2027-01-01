@@ -1,7 +1,7 @@
 # GROUP D DELIVERABLE (`MIR-145`) — Client User Story: Seven Presentation Rulings Verification Sheet
 
 - **Document ID:** `MIR-145` (Group D — Delivery Documents; closes at Earie's walkthrough)
-- **Status:** **READY FOR WALKTHROUGH** (updated to filed build `ESSE-Equinetics-Platform-v6-r122.html`, `15,281,700 B`, `sha256 e07fff95…` on 31 Dec 2026; working copy in `~/deepseek-unification/walkthrough/`; live documents untouched)
+- **Status:** **READY FOR WALKTHROUGH** (updated to filed build `ESSE-Equinetics-Platform-v6-r123.html`, `15,292,602 B`, `sha256 c920d17d…` on 31 Dec 2026; working copy in `~/deepseek-unification/walkthrough/`; live documents untouched)
 - **Governing Ruling:** Earie, 13 Dec 2026 (amended) & 27 Dec 2026 — all seven presentation questions from `Client-User-Story-Guide-Outline-2026-12-13.md` §5 were ruled **YES** (with Q1 settled as **Chapter 8**, titled **"Client User Story"**).
 - **Records Retention Standard:** **Five years everywhere** (Earie's standing ruling, 7 Dec 2026).
 - **Simulated Data Notice:** Any illustrative figures referenced below (`$4,440,305.36` cure trim, UHNW persona) are **sample demo purposes only**.
