@@ -4640,6 +4640,432 @@
 })();
 </script>
 
+<script id="household-os-slice2-today-js">
+(function () {
+  "use strict";
+
+  var TODAY_CSS = [
+    "#persp-today-queue, #persp-today-meeting, #persp-today-client { margin-top: 14px; padding: 14px 16px; border-radius: 12px; " +
+      "background: linear-gradient(155deg, rgba(36,29,18,0.68) 0%, rgba(16,13,8,0.62) 100%); " +
+      "backdrop-filter: blur(18px) saturate(145%); -webkit-backdrop-filter: blur(18px) saturate(145%); " +
+      "border: 1px solid rgba(212,175,106,0.34); " +
+      "box-shadow: inset 0 1px 0 rgba(255,250,235,0.16), 0 8px 22px rgba(0,0,0,0.38); " +
+      "box-sizing: border-box; width: 100%; max-width: 100%; color: #ECE6DA; font-family: Inter, system-ui, sans-serif; }",
+    "body.d13-meeting-mode #persp-today-queue { display: none !important; }",
+    "#persp-today-meeting { display: none; }",
+    "body.d13-meeting-mode #persp-today-meeting { display: block !important; border-color: rgba(246,231,198,0.62); }",
+    "#persp-today-queue .td-hdr, #persp-today-meeting .td-hdr, #persp-today-client .td-hdr { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-bottom: 10px; }",
+    "#persp-today-queue .td-title-wrap, #persp-today-meeting .td-title-wrap, #persp-today-client .td-title-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }",
+    "#persp-today-queue .td-kicker, #persp-today-meeting .td-kicker, #persp-today-client .td-kicker { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #D4AF6A; font-weight: 700; }",
+    "#persp-today-queue .td-title, #persp-today-meeting .td-title, #persp-today-client .td-title { font-size: 15px; font-weight: 600; color: #F5EFE2; margin: 0; }",
+    "#persp-today-queue .td-toggle { background: rgba(212,175,106,0.14); color: #F3D999; border: 1px solid rgba(212,175,106,0.4); border-radius: 999px; padding: 4px 11px; font-size: 11px; font-weight: 600; cursor: pointer; }",
+    "#persp-today-queue .td-toggle:hover { background: rgba(212,175,106,0.24); }",
+    "#persp-today-queue .td-buckets { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }",
+    "#persp-today-queue .td-bucket { padding: 8px 10px; border-radius: 8px; background: rgba(14,11,7,0.58); border: 1px solid rgba(212,175,106,0.22); }",
+    "#persp-today-queue .td-b-lbl { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: #B8AA8F; }",
+    "#persp-today-queue .td-b-val { font-size: 16px; font-weight: 700; color: #F5EFE2; margin-top: 2px; }",
+    "#persp-today-queue .td-list, #persp-today-meeting .td-list, #persp-today-client .td-list { display: flex; flex-direction: column; gap: 7px; }",
+    "#persp-today-queue.td-collapsed .td-list { display: none; }",
+    "#persp-today-queue .td-row { display: grid; grid-template-columns: 76px minmax(180px, 1.4fr) minmax(130px, 0.9fr) minmax(180px, 1.4fr) 104px auto; gap: 8px 10px; align-items: center; padding: 9px 11px; border-radius: 8px; background: rgba(18,14,9,0.62); border: 1px solid rgba(212,175,106,0.18); box-sizing: border-box; }",
+    "#persp-today-queue .td-id { font-size: 11px; font-weight: 700; color: #D4AF6A; letter-spacing: 0.04em; }",
+    "#persp-today-queue .td-cat { display: block; font-size: 10px; font-weight: 500; color: #A99E89; margin-top: 1px; }",
+    "#persp-today-queue .td-item { font-size: 12.5px; color: #F5EFE2; line-height: 1.35; }",
+    "#persp-today-queue .td-move { font-size: 11.5px; color: #E4D7BC; line-height: 1.3; }",
+    "#persp-today-queue .td-move small, #persp-today-queue .td-conseq small, #persp-today-client .td-c-meta small, #persp-today-meeting .td-c-meta small { display: block; font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.06em; color: #9F937D; margin-bottom: 1px; }",
+    "#persp-today-queue .td-conseq { font-size: 11.5px; color: #CFC3AC; line-height: 1.3; }",
+    "#persp-today-queue .td-tier, #persp-today-client .td-view-pill, #persp-today-meeting .td-view-pill { font-size: 10.5px; font-weight: 600; color: #F3D999; background: rgba(184,134,11,0.22); border: 1px solid rgba(212,175,106,0.34); border-radius: 999px; padding: 3px 9px; text-align: center; white-space: nowrap; }",
+    "#persp-today-queue .td-btn, #persp-today-client .td-btn, #persp-today-meeting .td-btn { background: linear-gradient(180deg, rgba(212,175,106,0.26), rgba(154,115,24,0.26)); color: #FFF8E7; border: 1px solid rgba(212,175,106,0.52); border-radius: 7px; padding: 6px 10px; font-size: 11.5px; font-weight: 600; cursor: pointer; white-space: nowrap; }",
+    "#persp-today-queue .td-btn:hover, #persp-today-client .td-btn:hover, #persp-today-meeting .td-btn:hover { background: rgba(212,175,106,0.38); }",
+    "#persp-today-queue .td-status-halted { color: #FF9B8E; font-weight: 700; }",
+    "#persp-today-client .td-c-row, #persp-today-meeting .td-c-row { display: grid; grid-template-columns: minmax(200px, 1.5fr) minmax(140px, 0.9fr) minmax(180px, 1.2fr) auto; gap: 8px 12px; align-items: center; padding: 10px 12px; border-radius: 8px; background: rgba(18,14,9,0.62); border: 1px solid rgba(212,175,106,0.18); box-sizing: border-box; }",
+    "#persp-today-client .td-c-head, #persp-today-meeting .td-c-head { font-size: 13px; font-weight: 600; color: #F5EFE2; line-height: 1.35; }",
+    "#persp-today-client .td-c-sub, #persp-today-meeting .td-c-sub { display: block; font-size: 11.5px; font-weight: 400; color: #CFC3AC; margin-top: 2px; }",
+    "#persp-today-client .td-c-meta, #persp-today-meeting .td-c-meta { font-size: 11.5px; color: #E4D7BC; line-height: 1.3; }",
+    "#persp-today-client .td-c-note { margin-top: 8px; font-size: 11px; color: #B8AA8F; line-height: 1.4; }",
+    "@media (max-width: 1140px) { " +
+      "#persp-today-queue .td-buckets { grid-template-columns: repeat(2, minmax(0, 1fr)); } " +
+      "#persp-today-queue .td-row { grid-template-columns: 1fr auto; gap: 6px 10px; } " +
+      "#persp-today-queue .td-id, #persp-today-queue .td-item, #persp-today-queue .td-move, #persp-today-queue .td-conseq { grid-column: 1 / -1; } " +
+      "#persp-today-queue .td-tier { grid-column: 1 / 2; justify-self: start; } " +
+      "#persp-today-queue .td-btn { grid-column: 2 / 3; justify-self: end; } " +
+      "#persp-today-client .td-c-row, #persp-today-meeting .td-c-row { grid-template-columns: 1fr; gap: 6px; } " +
+      "#persp-today-client .td-btn, #persp-today-meeting .td-btn { justify-self: start; } }",
+    "@media (prefers-reduced-motion: reduce) { #persp-today-queue, #persp-today-queue *, #persp-today-meeting, #persp-today-meeting *, #persp-today-client, #persp-today-client * { transition: none !important; animation: none !important; } }"
+  ].join("\n");
+
+  function ensureTodayCss(doc) {
+    if (!doc || !doc.head) return;
+    var st = doc.getElementById("slice2-today-css");
+    if (!st) {
+      st = doc.createElement("style");
+      st.id = "slice2-today-css";
+      st.textContent = TODAY_CSS;
+      doc.head.appendChild(st);
+    }
+  }
+
+  function clickNavRoom(doc, roomName) {
+    var items = doc.querySelectorAll("#r100-nav .r100-item");
+    for (var i = 0; i < items.length; i++) {
+      var txt = (items[i].textContent || "").trim();
+      if (txt.toLowerCase().indexOf(roomName.toLowerCase()) !== -1) {
+        items[i].click();
+        return true;
+      }
+    }
+    return false;
+  }
+
+  function readSpineFigure(doc, key, fallback) {
+    var win = doc.defaultView || window;
+    try {
+      if (win.__esseSpine && typeof win.__esseSpine.getFigure === "function") {
+        var f = win.__esseSpine.getFigure(key);
+        if (f && f.display) return f.display;
+      }
+    } catch (e) {}
+    return fallback;
+  }
+
+  function buildCanonicalItems(doc) {
+    var win = doc.defaultView || window;
+    var sp = win.__esseSpine || null;
+    var paused = !!win.__d16EmergencyPaused;
+    var pauseStatus = paused ? "HALTED" : "NORMAL";
+    var reNet = readSpineFigure(doc, "re_net_monthly", "+$5,859.78");
+    var reArr = readSpineFigure(doc, "re_arrears", "$924");
+
+    var items = [
+      {
+        id: "TD-01",
+        bucket: "cash",
+        category: "Exception · Cash Need",
+        item: "Property Pro Books arrears: " + reArr + " (RE-003 · 3.5% of $26,394 billed)",
+        whoseMove: "Adviser / REM Manager",
+        consequence: "Arrears age past 30 days; monthly net cashflow (" + reNet + ") erodes",
+        tier: "Tier 1",
+        actionLabel: "Open REM →",
+        targetRoom: "Real Estate Management",
+        actionKind: "room",
+        clientSafe: true,
+        clientTitle: "Rental income check-in (" + reArr + " overdue)",
+        clientDetail: "Your adviser is following up on one rental unit balance (" + reArr + ") so monthly property net income (" + reNet + ") stays on track.",
+        clientWho: "Your adviser is handling this",
+        clientNext: "No action needed from you today",
+        sourceKey: "nw_jones"
+      },
+      {
+        id: "TD-02",
+        bucket: "deadlines",
+        category: "Deadline",
+        item: "Quarterly per-client review due (HH-JONES-SAMPLE-001 · 2 open)",
+        whoseMove: "Adviser (Maker)",
+        consequence: "Fiduciary review cadence slips; blocks client commitment pack",
+        tier: "Tier 1 · HITL-04",
+        actionLabel: "Open Source →",
+        figureKey: "r73_kpi_reviews",
+        actionKind: "source",
+        clientSafe: true,
+        clientTitle: "Quarterly wealth review coming up",
+        clientDetail: "Your household review is being prepared against your latest whole-wealth record ($6,775,064 net worth · $202,200 annual income).",
+        clientWho: "Adviser preparing; you review in meeting",
+        clientNext: "Confirm your preferred review time with your adviser",
+        sourceKey: "nw_jones"
+      },
+      {
+        id: "TD-03",
+        bucket: "deadlines",
+        category: "Deadline · Compliance",
+        item: "Annual advisory agreement attestation (Rule 204-2 · 5y archive)",
+        whoseMove: "Adviser (Maker) → Compliance Checker",
+        consequence: "Attestation clock breaches annual deadline",
+        tier: "Two-Person",
+        actionLabel: "Open Compliance →",
+        targetRoom: "Compliance and Operation",
+        actionKind: "room",
+        clientSafe: false
+      },
+      {
+        id: "TD-04",
+        bucket: "decisions",
+        category: "Human Decision · Drift",
+        item: "Equity overweight +15.2 pts (57.2% actual vs 42.0% Rule of 100 target)",
+        whoseMove: "Adviser (Maker)",
+        consequence: "Portfolio remains outside Rule of 100 risk corridor",
+        tier: "Tier 2 · HITL-02",
+        actionLabel: "Open Portfolio →",
+        targetRoom: "Portfolio Management",
+        actionKind: "room",
+        clientSafe: true,
+        clientTitle: "Investment mix check (equities above target)",
+        clientDetail: "Equities currently sit at 57.2% against your 42.0% target corridor (+15.2 pts). Any rebalance requires your adviser's proposal and approval.",
+        clientWho: "Your adviser will present options for your approval",
+        clientNext: "Review the proposed rebalance at your next check-in",
+        sourceKey: "nw_jones"
+      },
+      {
+        id: "TD-05",
+        bucket: "exceptions",
+        category: "Guardrail · Status",
+        item: "Emergency Pause (D16) live status: " + pauseStatus,
+        whoseMove: "Adviser / BD Trader / Compliance",
+        consequence: "If HALTED, all new orders & modifications remain hard-refused",
+        tier: "Tier 2 · D16",
+        actionLabel: "Open BD Trader →",
+        targetRoom: "BD Trader Pro",
+        actionKind: "room",
+        halted: paused,
+        clientSafe: false
+      }
+    ];
+
+    if (sp && typeof sp.getEvents === "function") {
+      try {
+        var openEvts = sp.getEvents({ exceptionState: "OPEN_ATTENTION" }) || [];
+        for (var i = 0; i < openEvts.length; i++) {
+          var ev = openEvts[i];
+          if (!ev || ev.eventId === "EVT-BASE-PPB-ARR-2026-11-30") continue;
+          items.push({
+            id: "TD-SP-" + (i + 1),
+            bucket: "exceptions",
+            category: "Live Spine Exception",
+            item: (ev.eventType || "SPINE_EVENT") + ": " + (ev.exceptionReason || ev.eventId),
+            whoseMove: ev.actor || "Adviser (Maker)",
+            consequence: "Unresolved Spine attention event requires reason-logged resolution",
+            tier: "Tier 1",
+            actionLabel: "Inspect Source →",
+            figureKey: "nw_jones",
+            actionKind: "source",
+            clientSafe: false
+          });
+        }
+      } catch (e) {}
+    }
+    return items;
+  }
+
+  function openSourceFigure(doc, figKey) {
+    var win = doc.defaultView || window;
+    if (win.__esseSpine && typeof win.__esseSpine.drillToSource === "function") {
+      var ok = win.__esseSpine.drillToSource(figKey || "nw_jones");
+      if (ok) return { ok: true, kind: "source", key: figKey || "nw_jones" };
+    }
+    var el = doc.querySelector('[data-r64-fig="' + (figKey || "nw_jones") + '"], [data-r63-fig="nw_jones"]');
+    if (el) { el.click(); return { ok: true, kind: "source-fallback" }; }
+    return { ok: false, kind: "source" };
+  }
+
+  function triggerItemAction(doc, item) {
+    if (item.actionKind === "source") {
+      return openSourceFigure(doc, item.figureKey || "r73_kpi_reviews");
+    }
+    if (item.actionKind === "room" && item.targetRoom) {
+      var clicked = clickNavRoom(doc, item.targetRoom);
+      return { ok: clicked, kind: "room", targetRoom: item.targetRoom };
+    }
+    return { ok: false };
+  }
+
+  function renderSharedRowsHtml(items) {
+    var safe = items.filter(function (it) { return it.clientSafe; });
+    return safe.map(function (it) {
+      return (
+        '<div class="td-c-row" data-td-client-id="' + it.id + '">' +
+          '<div class="td-c-head">' + it.clientTitle + '<span class="td-c-sub">' + it.clientDetail + '</span></div>' +
+          '<div class="td-c-meta"><small>Who handles this</small>' + it.clientWho + '</div>' +
+          '<div class="td-c-meta"><small>What happens next</small>' + it.clientNext + '</div>' +
+          '<button type="button" class="td-btn" data-td-client-source="' + (it.sourceKey || "nw_jones") + '">Where this figure comes from →</button>' +
+        '</div>'
+      );
+    }).join("");
+  }
+
+  function wireClientSourceButtons(doc, container) {
+    var btns = container.querySelectorAll("button[data-td-client-source]");
+    for (var i = 0; i < btns.length; i++) {
+      (function (btn) {
+        var key = btn.getAttribute("data-td-client-source") || "nw_jones";
+        btn.onclick = function () { openSourceFigure(doc, key); };
+      })(btns[i]);
+    }
+  }
+
+  function renderTodaySurface(doc) {
+    if (!doc) return;
+    ensureTodayCss(doc);
+
+    var items = buildCanonicalItems(doc);
+    var sig = items.map(function (it) { return it.id + "|" + it.item + "|" + (it.halted ? "1" : "0"); }).join(";");
+
+    // 1. Adviser A Density (#persp-today-queue) & Shared Meeting Agenda (#persp-today-meeting)
+    var hostA = doc.getElementById("persp-a-amm");
+    if (hostA) {
+      var sec = doc.getElementById("persp-today-queue");
+      var wasCollapsed = sec ? sec.classList.contains("td-collapsed") : false;
+      if (!sec) {
+        sec = doc.createElement("section");
+        sec.id = "persp-today-queue";
+        sec.setAttribute("aria-label", "Today Control Surface Queue");
+        hostA.appendChild(sec);
+      }
+
+      if (sec.getAttribute("data-td-sig") !== sig || !sec.querySelector("#persp-today-toggle")) {
+        sec.setAttribute("data-td-sig", sig);
+        var counts = { exceptions: 0, deadlines: 0, cash: 0, decisions: 0 };
+        for (var i = 0; i < items.length; i++) {
+          var b = items[i].bucket;
+          if (b === "exceptions") counts.exceptions++;
+          else if (b === "deadlines") counts.deadlines++;
+          else if (b === "cash") { counts.cash++; counts.exceptions++; }
+          else if (b === "decisions") counts.decisions++;
+        }
+
+        var rowsHtml = items.map(function (it) {
+          var itemCls = it.halted ? "td-item td-status-halted" : "td-item";
+          return (
+            '<div class="td-row" data-td-id="' + it.id + '">' +
+              '<div class="td-id">' + it.id + '<span class="td-cat">' + it.category + '</span></div>' +
+              '<div class="' + itemCls + '">' + it.item + '</div>' +
+              '<div class="td-move"><small>Whose move</small>' + it.whoseMove + '</div>' +
+              '<div class="td-conseq"><small>Consequence of inaction</small>' + it.consequence + '</div>' +
+              '<div class="td-tier">' + it.tier + '</div>' +
+              '<button type="button" class="td-btn" data-td-action="' + it.id + '">' + it.actionLabel + '</button>' +
+            '</div>'
+          );
+        }).join("");
+
+        sec.innerHTML =
+          '<div class="td-hdr">' +
+            '<div class="td-title-wrap">' +
+              '<span class="td-kicker">Today Control Surface · Spine-Bound</span>' +
+              '<h3 class="td-title">Operational Queue (' + items.length + ' items)</h3>' +
+            '</div>' +
+            '<button type="button" class="td-toggle" id="persp-today-toggle">' + (wasCollapsed ? 'Expand queue ▾' : 'Collapse queue ▴') + '</button>' +
+          '</div>' +
+          '<div class="td-buckets">' +
+            '<div class="td-bucket"><div class="td-b-lbl">Exceptions</div><div class="td-b-val">' + counts.exceptions + '</div></div>' +
+            '<div class="td-bucket"><div class="td-b-lbl">Deadlines</div><div class="td-b-val">' + counts.deadlines + '</div></div>' +
+            '<div class="td-bucket"><div class="td-b-lbl">Cash Needs</div><div class="td-b-val">' + counts.cash + ' ($924)</div></div>' +
+            '<div class="td-bucket"><div class="td-b-lbl">Human Decisions</div><div class="td-b-val">' + counts.decisions + '</div></div>' +
+          '</div>' +
+          '<div class="td-list">' + rowsHtml + '</div>';
+
+        if (wasCollapsed) sec.classList.add("td-collapsed");
+
+        var tog = sec.querySelector("#persp-today-toggle");
+        if (tog) {
+          tog.onclick = function () {
+            sec.classList.toggle("td-collapsed");
+            tog.textContent = sec.classList.contains("td-collapsed") ? "Expand queue ▾" : "Collapse queue ▴";
+          };
+        }
+
+        var btns = sec.querySelectorAll("button[data-td-action]");
+        for (var j = 0; j < btns.length; j++) {
+          (function (btn) {
+            var tid = btn.getAttribute("data-td-action");
+            btn.onclick = function () {
+              var found = items.find(function (x) { return x.id === tid; });
+              if (found) triggerItemAction(doc, found);
+            };
+          })(btns[j]);
+        }
+      }
+
+      // Shared Meeting Mode surface inside #persp-a-amm (visible only in body.d13-meeting-mode)
+      var secM = doc.getElementById("persp-today-meeting");
+      if (!secM) {
+        secM = doc.createElement("section");
+        secM.id = "persp-today-meeting";
+        secM.setAttribute("aria-label", "Today Shared Meeting Agenda");
+        hostA.appendChild(secM);
+      }
+      if (secM.getAttribute("data-td-sig") !== sig) {
+        secM.setAttribute("data-td-sig", sig);
+        secM.innerHTML =
+          '<div class="td-hdr">' +
+            '<div class="td-title-wrap">' +
+              '<span class="td-kicker">Today · Shared Meeting Agenda</span>' +
+              '<h3 class="td-title">What we are reviewing together today</h3>' +
+            '</div>' +
+            '<span class="td-view-pill">Shared view · internal holds hidden</span>' +
+          '</div>' +
+          '<div class="td-list">' + renderSharedRowsHtml(items) + '</div>';
+        wireClientSourceButtons(doc, secM);
+      }
+    }
+
+    // 2. Client B Plain-English Lens (#persp-today-client inside #persp-b-client)
+    var hostB = doc.getElementById("persp-b-client");
+    if (hostB) {
+      var secC = doc.getElementById("persp-today-client");
+      if (!secC) {
+        secC = doc.createElement("section");
+        secC.id = "persp-today-client";
+        secC.setAttribute("aria-label", "Client Today Plain-English Summary");
+        hostB.appendChild(secC);
+      }
+      if (secC.getAttribute("data-td-sig") !== sig) {
+        secC.setAttribute("data-td-sig", sig);
+        secC.innerHTML =
+          '<div class="td-hdr">' +
+            '<div class="td-title-wrap">' +
+              '<span class="td-kicker">Today · Plain-English Summary</span>' +
+              '<h3 class="td-title">What needs attention &amp; what happens next</h3>' +
+            '</div>' +
+            '<span class="td-view-pill">Partially Managed · Viewing Only</span>' +
+          '</div>' +
+          '<div class="td-list">' + renderSharedRowsHtml(items) + '</div>' +
+          '<div class="td-c-note">All figures come from the same household record as your adviser&rsquo;s view. Viewing-only permissions apply: no trades or transfers can be submitted from this screen. Tax-lot &amp; estate splits remain marked GAP until custodial feeds connect.</div>';
+        wireClientSourceButtons(doc, secC);
+      }
+    }
+
+    var win = doc.defaultView || window;
+    win.__esseToday = {
+      version: "slice2-r126",
+      refresh: function () { renderTodaySurface(doc); return buildCanonicalItems(doc); },
+      getItems: function () { return buildCanonicalItems(doc); },
+      getClientItems: function () { return buildCanonicalItems(doc).filter(function (x) { return x.clientSafe; }); },
+      openItem: function (tid) {
+        var cur = buildCanonicalItems(doc);
+        var found = cur.find(function (x) { return x.id === tid; });
+        return found ? triggerItemAction(doc, found) : { ok: false, error: "not_found" };
+      }
+    };
+  }
+
+  window.__mountTodaySlice2 = function (doc) {
+    if (!doc) return;
+    ensureTodayCss(doc);
+    renderTodaySurface(doc);
+  };
+
+  // Pre-inject CSS on iframe boot to avoid first-paint CLS
+  var _s2Tries = 0;
+  var _s2Timer = setInterval(function () {
+    _s2Tries++;
+    try {
+      var frs = document.querySelectorAll("iframe");
+      for (var i = 0; i < frs.length; i++) {
+        var d = frs[i].contentDocument;
+        if (d && d.head && d.getElementById("app")) {
+          ensureTodayCss(d);
+          if (d.getElementById("persp-a-amm") || d.getElementById("persp-b-client")) {
+            renderTodaySurface(d);
+            if (d.getElementById("persp-a-amm")) {
+              clearInterval(_s2Timer);
+              return;
+            }
+          }
+        }
+      }
+    } catch (e) {}
+    if (_s2Tries > 160) clearInterval(_s2Timer);
+  }, 150);
+})();
+</script>
+
 <script id="walk7-gloss-all-js">
 (function () {
   "use strict";
@@ -6587,6 +7013,7 @@
     try { if (typeof window.__mountSpineSlice1 === "function") window.__mountSpineSlice1(doc); } catch (e) {}
     try { if (typeof window.__applyGlossAll === "function") window.__applyGlossAll(doc); } catch (e) {}
     try { if (typeof window.__mountPerspectives === "function") window.__mountPerspectives(doc, ws); } catch (e) {}
+    try { if (typeof window.__mountTodaySlice2 === "function") window.__mountTodaySlice2(doc); } catch (e) {}
   }
 
   var appF = document.getElementById("app");
