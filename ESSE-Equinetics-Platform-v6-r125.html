@@ -4313,6 +4313,333 @@
 #r61-search-pop { pointer-events: none !important; }
 #r61-search-pop * { pointer-events: none !important; }
 </style>
+<script id="walk8-spine-slice1-js">
+(function () {
+  "use strict";
+
+  var STORE_KEY = "esse.spine.events.v1";
+  var RETENTION_YEARS = 5;
+
+  function addYearsIso(iso, years) {
+    try {
+      var d = new Date(iso || Date.now());
+      d.setFullYear(d.getFullYear() + years);
+      return d.toISOString();
+    } catch (e) {
+      return "2032-01-01T00:00:00.000Z";
+    }
+  }
+
+  function safeParse(raw, fallback) {
+    try { return raw ? JSON.parse(raw) : fallback; } catch (e) { return fallback; }
+  }
+
+  function buildSpine(win) {
+    if (!win) return null;
+    if (win.__esseSpine && win.__esseSpine.__version === "slice1-r125") return win.__esseSpine;
+
+    var events = [];
+    try {
+      var saved = safeParse(win.localStorage && win.localStorage.getItem(STORE_KEY), null);
+      if (Array.isArray(saved) && saved.length) events = saved;
+    } catch (e) {}
+
+    var byId = Object.create(null);
+    for (var i = 0; i < events.length; i++) {
+      if (events[i] && events[i].eventId) byId[events[i].eventId] = events[i];
+    }
+
+    function persist() {
+      try {
+        if (win.localStorage) win.localStorage.setItem(STORE_KEY, JSON.stringify(events));
+      } catch (e) {}
+    }
+
+    var FIGURE_MAP = {
+      /* 10 data-r63-fig keys */
+      nw_jones:         { path: "graph.household.netWorthUsd",       value: 6775064,    display: "$6,775,064",      source: "Shared household ledger (Assets $8,300,100 - Mortgages $1,525,036)", drawer: "r63" },
+      client_fees:      { path: "graph.fees.clientAnnualUsd",        value: null,       display: "Advisory Fee",    source: "Adviser billing schedule (esse.amm-billing.v1)", drawer: "r63" },
+      pm_drift_eq:      { path: "graph.goals.allocationDriftPct",    value: 15.2,       display: "+15.2 pts",       source: "Portfolio Rule of 100 (57.2% vs 42.0% target)", drawer: "r63" },
+      amm_fee:          { path: "graph.fees.adviserSchedule",        value: null,       display: "Adviser Fee",     source: "Adviser billing schedule (esse.amm-billing.v1)", drawer: "r63" },
+      pm_change:        { path: "graph.household.change12mUsd",      value: 54636,      display: "+$54,636 (+0.8%)",source: "EsseDataset5Y trailing 12-month delta ($6,720,428 -> $6,775,064)", drawer: "r63" },
+      amm_cash:         { path: "graph.accounts.cashUsd",            value: 26810,      display: "$26,810",         source: "Stage 1 · Simplifi cash accounts", drawer: "r63" },
+      rem_occ:          { path: "graph.properties.occupancyPct",     value: 93.3,       display: "93.3%",           source: "REM occupancy (14 of 15 units leased)", drawer: "r63" },
+      da_tokens:        { path: "graph.accounts.digitalAssetsUsd",   value: 52100,      display: "$52,100",         source: "CORAL tokenization register (5,000 tokens)", drawer: "r63" },
+      da_custody:       { path: "graph.accounts.daCustodyState",     value: "WHITELISTED", display: "Custody",      source: "Digital Assets custody & maker-checker whitelist", drawer: "r63" },
+      da_howey:         { path: "graph.compliance.da10Verdict",      value: "GATED",    display: "DA-10 Gate",      source: "Digital Assets DA-10 classification gate", drawer: "r63" },
+      /* Core data-r64-fig keys (plus prefix resolver for all 41 r64 keys) */
+      r73_kpi_investable:{ path: "graph.adviser.investableUsd",      value: 1975800,    display: "$1,975,800",      source: "Adviser & Portfolio ledger across 5 accounts", drawer: "r64" },
+      r73_kpi_reviews:  { path: "graph.adviser.openReviews",         value: 2,          display: "2 open",          source: "Adviser Reporting cadence & attestation log", drawer: "r64" },
+      r70_income_monthly:{ path: "graph.cashflow.monthlyNetUsd",     value: 8525.51,    display: "$8,525.51/mo",    source: "Shared household ledger ($202,200/yr incl. rents)", drawer: "r64" },
+      r70_income_obs:   { path: "graph.cashflow.observedInflowUsd",  value: 17325.62,   display: "$17,325.62",      source: "Client cashflow ledger & rent collections", drawer: "r64" },
+      r70_expenses_obs: { path: "graph.cashflow.observedOutflowUsd", value: 4166.88,    display: "$4,166.88",       source: "Client cashflow ledger & operating costs", drawer: "r64" },
+      r64_pb_inflow:    { path: "graph.cashflow.propertyProBooks.inflowUsd",  value: 8800.00, display: "$8,800.00", source: "Property Pro Books golden register", drawer: "r64" },
+      r64_pb_outflow:   { path: "graph.cashflow.propertyProBooks.outflowUsd", value: 2940.22, display: "$2,940.22", source: "Property Pro Books golden register", drawer: "r64" },
+      r64_pb_net:       { path: "graph.cashflow.propertyProBooks.netUsd",     value: 5859.78, display: "+$5,859.78",source: "Property Pro Books golden register", drawer: "r64" },
+      r71_donut_total:  { path: "graph.properties.totalValuationUsd",value: 7320000,    display: "$7,320,000",      source: "Six properties ledger valuation", drawer: "r64" },
+      r71_kpi_arrears:  { path: "graph.properties.arrearsUsd",       value: 924,        display: "$924",            source: "Property Pro Books arrears schedule", drawer: "r64" },
+      r73_corr_65:      { path: "graph.goals.retire65Pct",           value: 71,         display: "71%",             source: "Financial plan corridor at age 65", drawer: "r64" },
+      r73_corr_66:      { path: "graph.goals.retire66Pct",           value: 80,         display: "80%",             source: "Financial plan corridor at age 66 (+9 pts)", drawer: "r64" }
+    };
+
+    var graph = {
+      household: {
+        householdId: "HH-JONES-SAMPLE-001",
+        name: "Thomas & Tina Jones",
+        netWorthUsd: 6775064,
+        totalAssetsUsd: 8300100,
+        totalLiabilitiesUsd: 1525036,
+        annualIncomeUsd: 202200,
+        change12mUsd: 54636,
+        change12mPct: 0.8
+      },
+      firm: {
+        aumUsd: 485000000,
+        retentionYears: RETENTION_YEARS,
+        ruleCount: 52
+      },
+      people: [
+        { personId: "P-TJ", name: "Thomas Jones", role: "CLIENT_PRIMARY" },
+        { personId: "P-TJ2", name: "Tina Jones", role: "CLIENT_SPOUSE" },
+        { personId: "P-ADV", name: "Adviser (Maker)", role: "ADVISER_MAKER" },
+        { personId: "P-CO", name: "Compliance Officer (Checker)", role: "COMPLIANCE_CHECKER" }
+      ],
+      entities: [
+        { entityId: "ENT-HH-001", name: "Thomas & Tina Jones Joint", type: "HOUSEHOLD" },
+        { entityId: "ENT-SPV-RE", name: "Jones Real Estate SPVs (6)", type: "SPV_GROUP" }
+      ],
+      accounts: {
+        investmentsUsd: 751190,
+        externalBrokerageUsd: 150000,
+        digitalAssetsUsd: 52100,
+        cashUsd: 26810,
+        investableTotalUsd: 1975800,
+        bdPaperAccountUsd: 100000
+      },
+      properties: {
+        count: 6,
+        totalValuationUsd: 7320000,
+        occupancyPct: 93.3,
+        arrearsUsd: 924,
+        items: [
+          { id: "RE-001", name: "Backchurch Lane", valuationUsd: 607500 },
+          { id: "RE-002", name: "Purves", valuationUsd: 1425000 },
+          { id: "RE-003", name: "Coral Ridge", valuationUsd: 1250000 },
+          { id: "RE-004", name: "17 Allen Road", valuationUsd: 1485000 },
+          { id: "RE-005", name: "Woodcott", valuationUsd: 1007400 },
+          { id: "RE-006", name: "The Oaks", valuationUsd: 1544600 }
+        ]
+      },
+      liabilities: {
+        mortgageCount: 3,
+        totalMortgagesUsd: 1525036
+      },
+      cashflow: {
+        monthlyNetUsd: 8525.51,
+        observedInflowUsd: 17325.62,
+        observedOutflowUsd: 4166.88,
+        propertyProBooks: { inflowUsd: 8800.00, outflowUsd: 2940.22, netUsd: 5859.78 }
+      },
+      goals: {
+        retire65Pct: 71,
+        retire66Pct: 80,
+        ruleOf100EquityTargetPct: 42.0,
+        actualEquityPct: 57.2,
+        allocationDriftPct: 15.2,
+        customTargetBand: "GAP"
+      },
+      documents: {
+        retentionYears: RETENTION_YEARS,
+        pendingClientTrade: "GAP"
+      },
+      permissions: {
+        getManagementType: function () {
+          return (win.__perspClientMgmt || win.__r60ServiceModel || "partially");
+        },
+        isClientReadOnly: function () {
+          var m = this.getManagementType();
+          return m !== "unmanaged";
+        }
+      }
+    };
+
+    var spine = {
+      __version: "slice1-r125",
+      householdId: "HH-JONES-SAMPLE-001",
+      retentionYears: RETENTION_YEARS,
+      graph: graph,
+
+      /* Idempotent event posting (post-once by eventId; immutable 5-year retention record) */
+      postEvent: function (evt) {
+        if (!evt || !evt.eventId || !evt.eventType) {
+          throw new Error("Spine postEvent requires eventId and eventType");
+        }
+        if (byId[evt.eventId]) {
+          return { posted: false, duplicate: true, event: byId[evt.eventId] };
+        }
+        var now = new Date().toISOString();
+        var rec = {
+          eventId: String(evt.eventId),
+          householdId: evt.householdId || "HH-JONES-SAMPLE-001",
+          eventType: String(evt.eventType),
+          domain: evt.domain || "HOUSEHOLD",
+          occurredAt: evt.occurredAt || now,
+          recordedAt: now,
+          source: evt.source || { system: "EsseSpine", recordId: evt.eventId, stage: "Canonical" },
+          payload: evt.payload || {},
+          postingState: evt.postingState || "POSTED",
+          reconciliationState: evt.reconciliationState || "UNRECONCILED",
+          exceptionState: evt.exceptionState || "NONE",
+          approvalTier: evt.approvalTier || "NONE",
+          retentionUntil: addYearsIso(now, RETENTION_YEARS),
+          auditTrail: [{ at: now, action: "POSTED", state: evt.postingState || "POSTED" }]
+        };
+        events.push(rec);
+        byId[rec.eventId] = rec;
+        persist();
+        try {
+          if (win.EsseBus && typeof win.EsseBus.emit === "function") {
+            win.EsseBus.emit("spine:event", rec);
+          }
+        } catch (e) {}
+        return { posted: true, duplicate: false, event: rec };
+      },
+
+      reconcile: function (eventId, status, note) {
+        var rec = byId[eventId];
+        if (!rec) return { ok: false, error: "event_not_found" };
+        var allowed = { UNRECONCILED: 1, MATCHED: 1, RECONCILED: 1, VARIANCE_FLAGGED: 1 };
+        if (!allowed[status]) return { ok: false, error: "invalid_reconciliation_state" };
+        rec.reconciliationState = status;
+        if (status === "VARIANCE_FLAGGED" && rec.exceptionState === "NONE") {
+          rec.exceptionState = "OPEN_ATTENTION";
+        }
+        rec.auditTrail.push({ at: new Date().toISOString(), action: "RECONCILE", status: status, note: note || "" });
+        persist();
+        return { ok: true, event: rec };
+      },
+
+      setException: function (eventId, state, reason, actor) {
+        var rec = byId[eventId];
+        if (!rec) return { ok: false, error: "event_not_found" };
+        var allowed = { NONE: 1, OPEN_ATTENTION: 1, ESCALATED_COMPLIANCE: 1, RESOLVED_WITH_PROOF: 1 };
+        if (!allowed[state]) return { ok: false, error: "invalid_exception_state" };
+        if (state === "RESOLVED_WITH_PROOF" && (!reason || !actor)) {
+          return { ok: false, error: "proof_requires_reason_and_actor" };
+        }
+        rec.exceptionState = state;
+        rec.auditTrail.push({ at: new Date().toISOString(), action: "EXCEPTION", state: state, reason: reason || "", actor: actor || "" });
+        persist();
+        return { ok: true, event: rec };
+      },
+
+      getEvents: function (filter) {
+        if (!filter) return events.slice();
+        return events.filter(function (e) {
+          if (filter.domain && e.domain !== filter.domain) return false;
+          if (filter.eventType && e.eventType !== filter.eventType) return false;
+          if (filter.reconciliationState && e.reconciliationState !== filter.reconciliationState) return false;
+          if (filter.exceptionState && e.exceptionState !== filter.exceptionState) return false;
+          return true;
+        });
+      },
+
+      resolveFigure: function (key) {
+        if (!key) return null;
+        if (FIGURE_MAP[key]) return Object.assign({ key: key }, FIGURE_MAP[key]);
+        // Dynamic prefix resolution for all 41 r64 keys
+        if (/^r71_/.test(key)) return { key: key, path: "graph.properties." + key, source: "REM Executive Portfolio Dashboard", drawer: "r64" };
+        if (/^r72_/.test(key)) return { key: key, path: "graph.accounts.digitalAssets." + key, source: "Digital Assets Dashboard", drawer: "r64" };
+        if (/^r73_/.test(key)) return { key: key, path: "graph.adviser." + key, source: "Adviser Workstation", drawer: "r64" };
+        if (/^r64_pb_/.test(key)) return { key: key, path: "graph.cashflow.propertyProBooks." + key, source: "Property Pro Books", drawer: "r64" };
+        if (/^r66_|^r68_/.test(key)) return { key: key, path: "graph.compliance." + key, source: "Compliance & Corporate Actions", drawer: "r64" };
+        return null;
+      },
+
+      drillToSource: function (key) {
+        var doc = win.document;
+        var el = doc.querySelector('[data-r63-fig="' + key + '"], [data-r64-fig="' + key + '"]');
+        if (el) { el.click(); return true; }
+        return false;
+      },
+
+      getBackboneBridges: function () {
+        return {
+          EsseBus: !!win.EsseBus,
+          EsseDataset5Y: !!win.EsseDataset5Y,
+          r64: !!win.__r64,
+          WFE: !!win.__WFE,
+          wk3Reg: !!win.__wk3Reg,
+          r7Props: !!win.__r7Props,
+          r7PbRows: !!win.__r7PbRows,
+          r59DA: !!win.__r59DA,
+          r60ServiceModel: win.__r60ServiceModel || null,
+          esseAccount: !!win.__esseAccount
+        };
+      },
+
+      verifyParity: function () {
+        var assets = graph.properties.totalValuationUsd + graph.accounts.investmentsUsd +
+          graph.accounts.externalBrokerageUsd + graph.accounts.digitalAssetsUsd + graph.accounts.cashUsd;
+        var computedNW = assets - graph.liabilities.totalMortgagesUsd;
+        var pbNet = Number((graph.cashflow.propertyProBooks.inflowUsd - graph.cashflow.propertyProBooks.outflowUsd).toFixed(2));
+        return {
+          netWorthMatches: computedNW === graph.household.netWorthUsd && computedNW === 6775064,
+          propertyProNetMatches: pbNet === graph.cashflow.propertyProBooks.netUsd && pbNet === 5859.78,
+          firmAumExact: graph.firm.aumUsd === 485000000,
+          gapPreserved: graph.goals.customTargetBand === "GAP" && graph.documents.pendingClientTrade === "GAP"
+        };
+      }
+    };
+
+    /* Seed canonical baseline reconciliation events once (idempotent) */
+    spine.postEvent({
+      eventId: "EVT-BASE-LEDGER-2026-11-30",
+      eventType: "VALUATION_SNAPSHOT",
+      domain: "HOUSEHOLD",
+      source: { system: "EsseDataset5Y", recordId: "DAY-1825", stage: "Stage 1-4 Reconciled" },
+      payload: { netWorthUsd: 6775064, investableUsd: 1975800, annualIncomeUsd: 202200 },
+      reconciliationState: "RECONCILED"
+    });
+    spine.postEvent({
+      eventId: "EVT-BASE-PPB-ARR-2026-11-30",
+      eventType: "RENT_ARREARS_DETECTED",
+      domain: "REAL_ESTATE",
+      source: { system: "PropertyProBooks", recordId: "PPB-ARR-924", stage: "Stage 1 · Bookkeeping as supplied" },
+      payload: { arrearsUsd: 924, inflowUsd: 8800.00, outflowUsd: 2940.22, netUsd: 5859.78 },
+      reconciliationState: "RECONCILED",
+      exceptionState: "OPEN_ATTENTION"
+    });
+
+    win.__esseSpine = spine;
+    return spine;
+  }
+
+  window.__mountSpineSlice1 = function (doc) {
+    if (!doc || !doc.defaultView) return;
+    buildSpine(doc.defaultView);
+  };
+
+  /* Pre-mount onto app iframe as soon as available */
+  var _sTries = 0;
+  var _sTimer = setInterval(function () {
+    _sTries++;
+    try {
+      var frs = document.querySelectorAll("iframe");
+      for (var i = 0; i < frs.length; i++) {
+        var d = frs[i].contentDocument;
+        if (d && d.defaultView && d.getElementById("app")) {
+          buildSpine(d.defaultView);
+          clearInterval(_sTimer);
+          return;
+        }
+      }
+    } catch (e) {}
+    if (_sTries > 120) clearInterval(_sTimer);
+  }, 150);
+})();
+</script>
+
 <script id="walk7-gloss-all-js">
 (function () {
   "use strict";
@@ -6257,6 +6584,7 @@
     try { syncHouseholdPills(doc); } catch (e) {}
     try { if (typeof window.__d16MountPause === "function") window.__d16MountPause(doc, ws); } catch (e) {}
     try { if (typeof window.__applyGlassAlign === "function") window.__applyGlassAlign(doc); } catch (e) {}
+    try { if (typeof window.__mountSpineSlice1 === "function") window.__mountSpineSlice1(doc); } catch (e) {}
     try { if (typeof window.__applyGlossAll === "function") window.__applyGlossAll(doc); } catch (e) {}
     try { if (typeof window.__mountPerspectives === "function") window.__mountPerspectives(doc, ws); } catch (e) {}
   }
