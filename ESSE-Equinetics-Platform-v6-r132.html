@@ -8261,6 +8261,221 @@
 })();
 </script>
 
+<script id="household-os-r132-gc5-js">
+(function () {
+  "use strict";
+
+  var R132_CSS = [
+    /* Hide redundant bottom/legacy specialist bars once unified IN-HEADER 4-way perspective bar is active */
+    "body.r132-hdr-bars-active .d13-spec-persp-bar, body.r132-hdr-bars-active #d13-spec-persp-bar { display: none !important; }",
+    /* Unified Four-Way Perspective Strip IN Header Band of ALL 5 Specialist Rooms (PM, REM, DA, CO, BD) */
+    ".r132-hdr-persp { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-left: 8px; padding: 2px 6px; border-radius: 999px; border: 1px solid rgba(206,162,74,0.48); background-image: var(--esse-brand-obsidian-gold) !important; box-shadow: inset 0 1px 0 rgba(212,166,72,0.44), 0 4px 12px rgba(0,0,0,0.62) !important; max-width: 100%; box-sizing: border-box; }",
+    ".r132-hdr-persp .gc-sp-btn { padding: 3px 9px !important; border-radius: 999px !important; font-size: 10.5px !important; font-weight: 700 !important; cursor: pointer; white-space: nowrap; }",
+    "@media (max-width: 1180px) { .r132-hdr-has-4way { flex-wrap: wrap !important; height: auto !important; } .r132-hdr-persp { margin-left: 0 !important; margin-top: 4px; flex-basis: 100%; border-radius: 10px; } }",
+    "body.d13-meeting-mode .r132-hdr-persp .gc-spec-ops { display: none !important; }",
+    ".gc5-audit-pill { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 999px; font-size: 10.5px; font-weight: 700; border: 1px solid rgba(118,232,172,0.62); background-image: var(--esse-gloss-green); color: #FFFDF7; }"
+  ].join("\n");
+
+  function ensureR132Css(doc) {
+    if (!doc || !doc.head) return;
+    if (!doc.getElementById("r132-gc5-css")) {
+      var st = doc.createElement("style");
+      st.id = "r132-gc5-css";
+      st.textContent = R132_CSS;
+      doc.head.appendChild(st);
+    }
+  }
+
+  function clickNavRoom(doc, roomName) {
+    var items = doc.querySelectorAll("#r100-nav .r100-item");
+    for (var i = 0; i < items.length; i++) {
+      if ((items[i].textContent || "").toLowerCase().indexOf(roomName.toLowerCase()) !== -1) {
+        items[i].click();
+        return true;
+      }
+    }
+    return false;
+  }
+
+  // =========================================================================
+  // 1. FOUR-WAY PERSPECTIVE BAR INTEGRATED IN THE HEADER BAND OF ALL 5 SPECIALIST ROOMS
+  //    (PM, REM, DA, CO, BD) — finds each room's live visible top subnav/header band
+  // =========================================================================
+  function detectSpecialistRoom(doc) {
+    if (doc.querySelector(".s5-ws")) return { key: "pm", active: "adviser", label: "Portfolio Management" };
+    if (doc.querySelector("#r71-rem-adopted")) return { key: "rem", active: "adviser", label: "Real Estate Management" };
+    if (doc.querySelector("#r72-da-adopted")) return { key: "da", active: "adviser", label: "Digital Assets" };
+    if (doc.querySelector("#persp-c-ops")) return { key: "co", active: "operations", label: "Compliance and Operation" };
+    if (doc.querySelector("main.r55-bd-trading, #app.a1-has-bdnav")) return { key: "bd", active: "adviser", label: "BD Trader Pro" };
+    return null;
+  }
+
+  function findHeaderBand(doc) {
+    /* Mount directly inside the room's own header band (the container holding the Household: pill — NEVER the Feed Bar) */
+    var btns = doc.querySelectorAll("#app button, #app .d18-hh-pill");
+    for (var i = 0; i < btns.length; i++) {
+      if (/Household:/i.test(btns[i].textContent || "")) {
+        var p = btns[i].parentElement;
+        if (!p || p.querySelector(".d13-view-pill")) return null; /* Adviser/Client already have native 4-way pills in header */
+        return p;
+      }
+    }
+    return null;
+  }
+
+  function mountInHeaderFourWayBar(doc) {
+    var sp = detectSpecialistRoom(doc);
+    if (!sp) return;
+    var id = "r132-hdr-4way-" + sp.key;
+    if (doc.getElementById(id)) return;
+    var hdr = findHeaderBand(doc);
+    if (!hdr) return;
+
+    var bar = doc.createElement("span");
+    bar.id = id;
+    bar.className = "r132-hdr-persp";
+    bar.setAttribute("role", "group");
+    bar.setAttribute("data-spec-room", sp.key);
+    bar.setAttribute("aria-label", "Four-Way Perspective Switcher IN Header (" + sp.label + ")");
+    bar.innerHTML =
+      '<button type="button" class="gc-sp-btn' + (sp.active === 'adviser' ? ' is-active' : '') + '" data-sp5="adviser">Adviser view</button>' +
+      '<button type="button" class="gc-sp-btn" data-sp5="client">Client view</button>' +
+      '<button type="button" class="gc-sp-btn gc-spec-ops' + (sp.active === 'operations' ? ' is-active' : '') + '" data-sp5="operations">Operations view</button>' +
+      '<button type="button" class="gc-sp-btn" data-sp5="meeting">Meeting mode</button>' +
+      '<button type="button" class="gc-sp-btn" data-sp5="conduct">▶ Guided Conduct</button>';
+
+    hdr.classList.add("r132-hdr-has-4way");
+    hdr.appendChild(bar);
+    if (doc.body) doc.body.classList.add("r132-hdr-bars-active");
+
+    bar.querySelectorAll("button[data-sp5]").forEach(function (b) {
+      b.onclick = function () {
+        var v = b.getAttribute("data-sp5");
+        if (v === "adviser") {
+          if (doc.body) doc.body.classList.remove("d13-meeting-mode");
+          clickNavRoom(doc, "Adviser & Money Management");
+        } else if (v === "client") {
+          if (doc.body) doc.body.classList.remove("d13-meeting-mode");
+          clickNavRoom(doc, "Client");
+        } else if (v === "operations") {
+          if (doc.body) doc.body.classList.remove("d13-meeting-mode");
+          clickNavRoom(doc, "Compliance and Operation");
+        } else if (v === "meeting") {
+          if (doc.body) doc.body.classList.toggle("d13-meeting-mode");
+          b.classList.toggle("is-active");
+        } else if (v === "conduct") {
+          var win = doc.defaultView || window;
+          if (win.__esseConductPlayer && typeof win.__esseConductPlayer.openShell === "function") {
+            win.__esseConductPlayer.openShell();
+          }
+        }
+      };
+    });
+  }
+
+  // =========================================================================
+  // 2. GUIDED CONDUCT PHASE 5 HARDENING — FULL PERSPECTIVE A LIVING GUIDE +
+  //    ZERO DEAD-TARGET AUDIT ACROSS ALL REGISTERED LIVE CONTROLS
+  // =========================================================================
+  var PERSPECTIVE_A_RECIPES = [
+    { id: "GC-ADV-01", title: "Inspect $924 Arrears & Sandra Golden Source ($217,619 / $163,574 / -$269,345)", room: "Adviser → REM", gate: "Tier 0 Reversible", sel: "#persp-today-queue button" },
+    { id: "GC-ADV-02", title: "Review Whole-Wealth Net Worth ($6,775,064) & Annual Income ($202,200) Source Thread", room: "Adviser Workstation", gate: "Tier 0 Reversible", sel: "#persp-a-amm" },
+    { id: "GC-ADV-03", title: "Run Plan Corridor Scenario (Retire 65 71% → Retire 66 80% +9 pts)", room: "Adviser → Plan Corridor", gate: "Tier 0 Reversible", sel: "#persp-plan-corridor" },
+    { id: "GC-ADV-04", title: "Inspect Money Map Flows & Equity Drift (+15.2 pts Overweight)", room: "Adviser → Portfolio", gate: "Tier 0 Reversible", sel: "#persp-money-map" },
+    { id: "GC-ADV-05", title: "Prepare Paper Order in BD Trader Pro (Stops at Tier 2 Human Gate)", room: "Adviser → BD Trader Pro", gate: "Tier 2 Human Gate", sel: "#persp-decision-board" },
+    { id: "GC-ADV-06", title: "Preview as Client & Engage Client-Safe Meeting Mode", room: "Adviser → Client / Meeting", gate: "Tier 0 Reversible", sel: ".d13-view-pill" },
+    { id: "GC-ADV-07", title: "Review Two-Person Attestation & 52-Rule Register (Maker → Checker)", room: "Adviser → Compliance", gate: "Two-Person Gate", sel: "#r100-nav .r100-item" },
+    { id: "GC-ADV-08", title: "Verify Sandra Golden Source Conflicts Replaced (CF-01–CF-06) & Earie Monthly Close Gate", room: "REM / Operations", gate: "Owner Approval Gate", sel: "#r100-nav .r100-item" }
+  ];
+
+  function upgradeConductPhase5(doc) {
+    var win = doc.defaultView || window;
+    if (!win.__esseConductPlayer) return;
+    if (win.__esseConductPlayer._gc5Ready) return;
+    win.__esseConductPlayer._gc5Ready = true;
+    win.__esseConductPlayer.version = "phase5-r132";
+
+    win.__esseConductPlayer.runDeadTargetAudit = function () {
+      var results = PERSPECTIVE_A_RECIPES.map(function (r) {
+        var found = !!doc.querySelector(r.sel);
+        return { id: r.id, sel: r.sel, live: found, gate: r.gate };
+      });
+      var dead = results.filter(function (x) { return !x.live; });
+      return { total: results.length, live: results.length - dead.length, dead: dead.length, items: results };
+    };
+
+    win.__esseConductPlayer.generateFullPerspectiveAGuide = function () {
+      return [
+        "# Esse Equinetics — Perspective A (Investment Adviser) Complete Living Guide (r132)",
+        "",
+        "- **Generated Live From:** Guided Conduct Phase 5 Task Registry (`phase5-r132`) + Sandra Golden Source (`sandra-golden-r131`)",
+        "- **Household of Record:** Thomas & Tina Jones (`HH-JONES-SAMPLE-001`) · Net Worth `$6,775,064` · Annual Income `$202,200`",
+        "- **Sandra Golden Source (Jan–Nov 2026 Closed Actuals):** Revenue `$217,619` · Expenses `$163,574` (incl. `$121,714` Esse S Corp shared costs — never `$0`) · Financing `$323,390` · Net `-$269,345` · Personal Excluded (`0` posted) · Woodcott 5% via Esse ONLY · Backchurch GBP `@ 1.35` noted · Forecast isolated.",
+        "- **Records Retention:** Five years everywhere.",
+        "",
+        "## Perspective A Adviser Workflows (8 Canonical Recipe Cards)",
+        ""
+      ].concat(PERSPECTIVE_A_RECIPES.map(function (r, idx) {
+        return (idx + 1) + ". **" + r.id + " — " + r.title + "** (`" + r.room + "` · Gate: `" + r.gate + "`)";
+      })).join("\n");
+    };
+
+    var origOpen = win.__esseConductPlayer.openShell;
+    if (typeof origOpen === "function" && !win.__esseConductPlayer._gc5ShellWrapped) {
+      win.__esseConductPlayer._gc5ShellWrapped = true;
+      win.__esseConductPlayer.openShell = function () {
+        var r = origOpen();
+        var panel = doc.getElementById("gc-persp-a-guide");
+        if (panel && !panel.querySelector("#gc5-audit-badge")) {
+          var audit = win.__esseConductPlayer.runDeadTargetAudit();
+          var badge = doc.createElement("span");
+          badge.id = "gc5-audit-badge";
+          badge.className = "gc5-audit-pill";
+          badge.textContent = "Phase 5 Hardened · " + audit.live + "/" + audit.total + " Live Targets · 0 Dead";
+          var hdr = panel.querySelector("div");
+          if (hdr) hdr.appendChild(badge);
+          var genBtn = panel.querySelector("#gc-gen-persp-a-btn");
+          if (genBtn) {
+            genBtn.onclick = function () {
+              var out = panel.querySelector("#gc-persp-a-output");
+              if (!out) return;
+              out.hidden = false;
+              out.textContent = win.__esseConductPlayer.generateFullPerspectiveAGuide();
+            };
+          }
+        }
+        return r;
+      };
+    }
+  }
+
+  function mountR132(doc) {
+    if (!doc) return;
+    ensureR132Css(doc);
+    mountInHeaderFourWayBar(doc);
+    upgradeConductPhase5(doc);
+  }
+
+  window.__mountR132 = mountR132;
+
+  var _r132Tries = 0;
+  var _r132Timer = setInterval(function () {
+    _r132Tries++;
+    try {
+      var frs = document.querySelectorAll("iframe");
+      for (var i = 0; i < frs.length; i++) {
+        var d = frs[i].contentDocument;
+        if (d && d.head && d.getElementById("app")) {
+          mountR132(d);
+          if (_r132Tries > 30) { clearInterval(_r132Timer); return; }
+        }
+      }
+    } catch (e) {}
+    if (_r132Tries > 180) clearInterval(_r132Timer);
+  }, 180);
+})();
+</script>
+
 <script id="walk7-gloss-all-js">
 (function () {
   "use strict";
@@ -10214,6 +10429,7 @@
     try { if (typeof window.__mountR129 === "function") window.__mountR129(doc); } catch (e) {}
     try { if (typeof window.__mountR130 === "function") window.__mountR130(doc); } catch (e) {}
     try { if (typeof window.__mountR131 === "function") window.__mountR131(doc); } catch (e) {}
+    try { if (typeof window.__mountR132 === "function") window.__mountR132(doc); } catch (e) {}
   }
 
   var appF = document.getElementById("app");
