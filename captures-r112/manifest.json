@@ -1,0 +1,32 @@
+{
+  "target": "/Users/earie.stallnationsrecords.com/deepseek-unification/ESSE-Equinetics-Platform-v6-r112.html",
+  "beforeBytes": 14990954,
+  "beforeSha": "37b508b615388c4bef83cebbc82c12cf14dbca2a012b42e53248c5c9514d80b2",
+  "afterBytes": 14990954,
+  "afterSha": "37b508b615388c4bef83cebbc82c12cf14dbca2a012b42e53248c5c9514d80b2",
+  "shaMatch": true,
+  "count": 2,
+  "captures": [
+    {
+      "file": "r112-BD-entry-1060.png",
+      "dims": [
+        1060,
+        820
+      ],
+      "bytes": 437743,
+      "sha256": "c325525f70ebc8de",
+      "state": "Filed r112: BD Trader Pro entry at 1060x820 (0 scroll) showing full Order Entry ticket (Market/Limit, Quantity, Confirm and Send) in view at entry"
+    },
+    {
+      "file": "r112-BD-entry-1440.png",
+      "dims": [
+        1440,
+        960
+      ],
+      "bytes": 610537,
+      "sha256": "6d44b69e5cfc25c1",
+      "state": "Filed r112: BD Trader Pro entry at 1440x960 (0 scroll) showing unchanged three-column cockpit and bottom Order Entry ticket"
+    }
+  ],
+  "errors": []
+}

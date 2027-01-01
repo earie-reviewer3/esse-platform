@@ -1,0 +1,19 @@
+{
+  "sourceFile": "ESSE-Equinetics-Platform-v6-r117.html",
+  "sourceBytes": 15140990,
+  "sourceSha256": "5e13e538dbd384ac4f24e006a88ed5a929d3c86f01143b3c5f1b2ea45272e12d",
+  "shaMatch": true,
+  "errors": 0,
+  "captures": [
+    {
+      "file": "r117-menu-25pct-expanded.png",
+      "bytes": 693696,
+      "sha256": "9660d4a43491f0dee8f33db43d0e44424039e332c55e1c0017aea4ae2cb565f9"
+    },
+    {
+      "file": "r117-DA-bundle3-suite.png",
+      "bytes": 560806,
+      "sha256": "4ca23e55c9ca99bb43d832bd161989a1cf5917c03fc1ef33b89b8de08e3c5f54"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "sourceFile": "ESSE-Equinetics-Platform-v6-r118.html",
+  "sourceBytes": 15181670,
+  "sourceSha256": "d8d04a994afa86006b78b860f654c63028d3d75fb3312ac608631413ca1de6ac",
+  "shaMatch": true,
+  "errors": 0,
+  "captures": [
+    {
+      "file": "r118-BD-margin-lending.png",
+      "bytes": 586691,
+      "sha256": "d6f369b7a10e839ece2ee4fd1c43925806f106b7835dfb2577bf03b7beb35701"
+    },
+    {
+      "file": "r118-PM-sunburst-treemap.png",
+      "bytes": 500170,
+      "sha256": "98ed49c73213d06308150dea6a390cef1bd31c7d3429aa91282a8e5b9a0d5286"
+    },
+    {
+      "file": "r118-Client-biometric-signoff.png",
+      "bytes": 594321,
+      "sha256": "e0b8cfc7b0607cb426db84b58e7919707a4127a34fd3fb3ecb7533e67caceb22"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "sourceFile": "ESSE-Equinetics-Platform-v6-r116.html",
+  "sourceBytes": 15097694,
+  "sourceSha256": "06a1dddab9703a01341fb815ae83a19efe1ffdf3dffed78e891cb1c7979c36d7",
+  "shaMatch": true,
+  "errors": 0,
+  "captures": [
+    {
+      "file": "r116-PM-time-scrubber.png",
+      "bytes": 511832,
+      "sha256": "c422cc8d55b9b56e2ae974c72fe140d78d0f8382c7309f6f011a3ebd906de77b"
+    },
+    {
+      "file": "r116-DA-staking-tax.png",
+      "bytes": 514327,
+      "sha256": "dbdaa0b493281b171ba84bebaf0fcfe681edd1831885fc977b495e32c6865787"
+    }
+  ]
+}
