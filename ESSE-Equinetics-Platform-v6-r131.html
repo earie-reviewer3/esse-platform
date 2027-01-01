@@ -7035,11 +7035,9 @@
       var host = doc.querySelector(sp.sel);
       if (!host) continue;
 
-      // Remove legacy single-ID bar inside this host if present so we never duplicate
+      // Reuse legacy single-ID bar in place if present (0 layout shift!) rather than removing & re-appending
       var legacy = host.querySelector("#d13-spec-persp-bar");
-      if (legacy && legacy.parentElement) legacy.parentElement.removeChild(legacy);
-
-      var bar = doc.createElement("nav");
+      var bar = legacy || doc.createElement("nav");
       bar.id = sp.id;
       bar.className = "d13-spec-persp-bar";
       bar.setAttribute("aria-label", "Four-Way Perspective Switcher (" + sp.label + ")");
@@ -7052,7 +7050,7 @@
         '</div>' +
         '<button type="button" class="gc-sp-btn" data-sp3="conduct">▶ Guided Conduct (4 Modes)</button>';
 
-      host.appendChild(bar);
+      if (!legacy) host.appendChild(bar);
 
       bar.querySelectorAll("button[data-sp3]").forEach(function (b) {
         b.onclick = function () {
@@ -7402,6 +7400,864 @@
     } catch (e) {}
     if (_r130Tries > 160) clearInterval(_r130Timer);
   }, 160);
+})();
+</script>
+
+<script id="household-os-r131-sandra-gc4-js">
+(function () {
+  "use strict";
+
+  // =========================================================================
+  // 1. SANDRA GOLDEN SOURCE DATA PACK (Accounting_2026_by_Company.xlsx +
+  //    ESSE_Homes_Cash_Overview_2026-12-30.xlsx — Jan–Nov 2026 Actuals)
+  //    Rules enforced in code & UI:
+  //      - Forecast NEVER renders as actual
+  //      - Personal / employment items EXCLUDED (0 posted)
+  //      - Woodcott 5% home-office share via Esse Homes Mgt (S Corp) ONLY
+  //      - Backchurch Lane GBP @ 1.35 noted explicitly
+  //      - Shared costs (Esse Homes Mgt S Corp $121,714) NEVER $0
+  //      - Conflicting legacy figures replaced & explicitly named
+  //      - Every figure Source-Threads to tab + cell + receipt + 5y record
+  //      - Monthly close posts ONLY on explicit Earie owner approval
+  // =========================================================================
+  var SANDRA_GOLDEN_PACK = {
+    sourceWorkbook: "Accounting_2026_by_Company.xlsx & ESSE_Homes_Cash_Overview_2026-12-30.xlsx",
+    author: "Sandra (Accounting Tracker — Golden Source)",
+    actualPeriod: "Jan–Nov 2026 (11 months closed)",
+    unclosedPeriod: "December 2026 & Jan–Dec 2027 (Forecast / Unclosed — excluded from Actuals)",
+    fxNote: "Backchurch Lane booked in USD from GBP @ 1.35 per Sandra Notes!A11 (£1,400/mo rent = $1,890/mo; £503.70/mo maint = $680/mo)",
+    personalExcluded: [
+      { item: "UBS unreimbursed travel & Series 65", tab: "Open items", cell: "Open items!A10", reason: "Personal / employment item — excluded from property & business totals" },
+      { item: "Woodcott personal improvements file", tab: "Notes", cell: "Notes!A11 / Woodcott!Row38", reason: "Marked 'keep file for personal improvements' — excluded from business actuals" }
+    ],
+    entities: [
+      { id: "ENT-ESSE", entity: "Esse Homes Mgt (S Corp)", role: "Shared Operating Costs (Never $0)", currency: "USD", revenue: 0, expenses: 121714, financing: 0, net: -121714, status: "actual", tax_line: "Form 1120-S · Shared Property Mgmt & Admin", source: { sheet: "Accounting_2026_by_Company.xlsx", tab: "Summary", cell: "Summary!A5:E5", receipt: "Monthly Cost_Esse Homes Mgt_2026_TIDY (ver. Nov 2026)" } },
+      { id: "ENT-CR", entity: "Coral Ridge (RE-003)", role: "30+ Days Short-Term Rental", currency: "USD", revenue: 40057, expenses: 0, financing: 67412, net: -27355, status: "actual", tax_line: "Schedule E · Short-Term Rent & Mortgage", source: { sheet: "Accounting_2026_by_Company.xlsx", tab: "Summary", cell: "Summary!A6:E6", receipt: "2026-11 Coral Ridge AirBnB Revenue $10252 Host Fee $1589.pdf + bank ver." } },
+      { id: "ENT-OAKS", entity: "The Oaks (RE-006)", role: "Long-Term Lease ($9,000/mo × 11)", currency: "USD", revenue: 99000, expenses: 0, financing: 140671, net: -41671, status: "actual", tax_line: "Schedule E · Rental Income & Mortgage", source: { sheet: "Accounting_2026_by_Company.xlsx", tab: "Summary", cell: "Summary!A7:E7", receipt: "The Oaks!B6:L6 + bank verification 2026-10/11" } },
+      { id: "ENT-PURV", entity: "Purves (RE-002)", role: "Apt $4,500 + Parking 21 $302 + Parking 22 $450", currency: "USD", revenue: 57772, expenses: 0, financing: 65719, net: -7947, status: "actual", tax_line: "Schedule E · Rental Income & Mortgage/Maint", source: { sheet: "Accounting_2026_by_Company.xlsx", tab: "Summary", cell: "Summary!A8:E8", receipt: "Purves!B6:L9 + $3,000 Oct/Nov principal bank ver." } },
+      { id: "ENT-WOOD", entity: "Woodcott (RE-005)", role: "5% Home-Office Share via Esse ONLY (no double-count)", currency: "USD", revenue: 0, expenses: 34380, financing: 49588, net: -83968, status: "actual", tax_line: "Schedule E / 1120-S · 5% via Esse ONLY", source: { sheet: "Accounting_2026_by_Company.xlsx", tab: "Summary", cell: "Summary!A9:E9", receipt: "Woodcott!B9:L22 + 2026-10 Woodcott Security Brinks $58.pdf" } },
+      { id: "ENT-BKLN", entity: "Backchurch Lane (RE-001)", role: "UK Property — GBP Noted (@ 1.35 FX)", currency: "GBP→USD @1.35", revenue: 20790, expenses: 7480, financing: 0, net: 13310, status: "actual", tax_line: "Schedule E · Foreign Rental (GBP @ 1.35)", source: { sheet: "Accounting_2026_by_Company.xlsx", tab: "Summary", cell: "Summary!A10:E10", receipt: "Backchurch Lane!B6:L10 (£1,400 rent / £503.70 maint @ 1.35; legal expenses pending)" } }
+    ],
+    lineItems: [
+      /* ACTUALS (Jan–Nov 2026) */
+      { id: "SG-01", entity: "Esse Homes Mgt (S Corp)", period: "Jan–Nov 2026", tax_line: "1120-S · Auto Repairs", category: "Business Auto Repairs (Tesla)", amount: 11658, currency: "USD", status: "actual", source: { sheet: "Accounting_2026_by_Company.xlsx", tab: "Esse Homes Mgt (S Corp)", cell: "M18", receipt: "2026-06 Tesla Service $2866.pdf + Oct $8,792 Citi prints (deduped)" } },
+      { id: "SG-02", entity: "Esse Homes Mgt (S Corp)", period: "Jan–Nov 2026", tax_line: "1120-S · Insurance", category: "Auto Insurance (Progressive)", amount: 3147, currency: "USD", status: "actual", source: { sheet: "Accounting_2026_by_Company.xlsx", tab: "Esse Homes Mgt (S Corp)", cell: "M11", receipt: "2026-09 Auto Insurance $2432.pdf + Mar $715" } },
+      { id: "SG-03", entity: "Esse Homes Mgt (S Corp)", period: "Jan–Nov 2026", tax_line: "1120-S · Communications", category: "Verizon Wireless (Cell) + Brightspeed", amount: 3683, currency: "USD", status: "actual", source: { sheet: "Accounting_2026_by_Company.xlsx", tab: "Esse Homes Mgt (S Corp)", cell: "B12:L14", receipt: "2026-11 Verizon $238.png + 2026-11 Brightspeed $89.png" } },
+      { id: "SG-04", entity: "Esse Homes Mgt (S Corp)", period: "Jan–Nov 2026", tax_line: "1120-S · Filing Fees", category: "All LLC Corporate Filing Fees", amount: 1431, currency: "USD", status: "actual", source: { sheet: "Accounting_2026_by_Company.xlsx", tab: "Esse Homes Mgt (S Corp)", cell: "M15", receipt: "2026-01 Esse Homes Mgt FL Annual Report + filings" } },
+      { id: "SG-05", entity: "Woodcott (RE-005)", period: "Jan–Nov 2026", tax_line: "1120-S · Home Office 5% via Esse ONLY", category: "Brinks Security + 5% Home Office Share (via Esse ONLY)", amount: 623, currency: "USD", status: "actual", source: { sheet: "Accounting_2026_by_Company.xlsx", tab: "Esse Homes Mgt (S Corp)", cell: "B16:L16", receipt: "2026-10 Woodcott Security Brinks $58.pdf (5% share via Esse only)" } },
+      { id: "SG-06", entity: "Coral Ridge (RE-003)", period: "Jan–Nov 2026", tax_line: "Schedule E · 30+ Days Rent", category: "AirBnB Short-Term Rent (Mar/May/Jun/Nov)", amount: 40057, currency: "USD", status: "actual", source: { sheet: "Accounting_2026_by_Company.xlsx", tab: "Coral Ridge", cell: "M7", receipt: "2026-11 Coral Ridge AirBnB Revenue $10252 Host Fee $1589.pdf" } },
+      { id: "SG-07", entity: "The Oaks (RE-006)", period: "Jan–Nov 2026", tax_line: "Schedule E · Residential Rent", category: "Monthly Rent ($9,000 × 11)", amount: 99000, currency: "USD", status: "actual", source: { sheet: "Accounting_2026_by_Company.xlsx", tab: "The Oaks", cell: "B6:L6", receipt: "Bank verification log 2026-10/11 (Notes!A15)" } },
+      { id: "SG-08", entity: "Purves (RE-002)", period: "Jan–Nov 2026", tax_line: "Schedule E · Apt + Parking Rent", category: "Apt $4,500 + Parking 21/22 ($5,252 × 11)", amount: 57772, currency: "USD", status: "actual", source: { sheet: "Accounting_2026_by_Company.xlsx", tab: "Purves", cell: "B9:L9", receipt: "Bank verification log 2026-10/11 + Nov gas detector $67.pdf" } },
+      { id: "SG-09", entity: "Backchurch Lane (RE-001)", period: "Jan–Nov 2026", tax_line: "Schedule E · UK Rental (GBP @ 1.35)", category: "UK Rent (£1,400/mo @ 1.35 = $1,890 × 11)", amount: 20790, currency: "GBP→USD @1.35", status: "actual", source: { sheet: "Accounting_2026_by_Company.xlsx", tab: "Backchurch Lane", cell: "B6:L6", receipt: "Backchurch Lane GBP ledger (@ 1.35 per Notes!A11)" } },
+      { id: "SG-10", entity: "Backchurch Lane (RE-001)", period: "Jan–Nov 2026", tax_line: "Schedule E · UK Maint (GBP @ 1.35)", category: "UK Maintenance (£503.70/mo @ 1.35 = $680 × 11)", amount: 7480, currency: "GBP→USD @1.35", status: "actual", source: { sheet: "Accounting_2026_by_Company.xlsx", tab: "Backchurch Lane", cell: "B10:L10", receipt: "Backchurch Lane GBP maint (@ 1.35; legal expenses pending)" } },
+      /* PROVISIONAL / OPEN ITEMS (Never mixed into Closed Actuals) */
+      { id: "SG-P1", entity: "Esse Homes Mgt (S Corp)", period: "May–Jun 2026", tax_line: "Provisional · Unbooked Receipts", category: "NJ Filings ($76×2) + Oaks Washer $115 + Annual Mtg ($665)", amount: 932, currency: "USD", status: "provisional", source: { sheet: "Accounting_2026_by_Company.xlsx", tab: "Notes", cell: "Notes!A10", receipt: "Receipts on file; awaiting Earie booking confirmation" } },
+      { id: "SG-P2", entity: "Esse Homes Mgt (S Corp)", period: "Mar 2026", tax_line: "Provisional · Receipt Gap", category: "March Repairs Variance Without Matching Files", amount: 1220, currency: "USD", status: "provisional", source: { sheet: "ESSE_Homes_Cash_Overview_2026-12-30.xlsx", tab: "Open items", cell: "Open items!A7:C7", receipt: "MISSING — verify against March invoices" } },
+      { id: "SG-P3", entity: "Coral Ridge (RE-003)", period: "Oct 2026", tax_line: "Provisional · Conditional", category: "FL Temporary Rental ('if incurred' — not booked)", amount: 6154, currency: "USD", status: "provisional", source: { sheet: "Accounting_2026_by_Company.xlsx", tab: "Notes", cell: "Notes!A19", receipt: "Awaiting Sandra confirmation — excluded from Actuals" } },
+      /* FORECAST (Dec 2026 & 2027 — NEVER renders as Actual!) */
+      { id: "SG-F1", entity: "Coral Ridge (RE-003)", period: "Dec 2026 (Forecast)", tax_line: "Forecast · Short-Term Rent", category: "December 2026 Projected AirBnB Rent (Unclosed)", amount: 9922, currency: "USD", status: "forecast", source: { sheet: "ESSE_Homes_Cash_Overview_2026-12-30.xlsx", tab: "Coral Ridge", cell: "Coral Ridge!M7", receipt: "FORECAST ONLY — Dec 2026 not closed" } },
+      { id: "SG-F2", entity: "Woodcott (RE-005)", period: "Dec 2026 (Forecast)", tax_line: "Forecast · Chase Escrow Change", category: "Woodcott Dec Mortgage ($4,050 Chase Escrow eff. 2026-12-01)", amount: 4050, currency: "USD", status: "forecast", source: { sheet: "Accounting_2026_by_Company.xlsx", tab: "Notes", cell: "Notes!A17", receipt: "FORECAST ONLY — Nov stays $3,943; Dec posts on close" } },
+      { id: "SG-F3", entity: "All 6 Entities", period: "Jan–Dec 2027 (Forecast)", tax_line: "Forecast · 12-Month Cash Plan", category: "2027 Draft Cash Forecast (Oaks/Purves/Backchurch GBP@1.35/CR)", amount: 248400, currency: "USD", status: "forecast", source: { sheet: "ESSE_Homes_Cash_Overview_2026-12-30.xlsx", tab: "Forecast", cell: "Forecast!A4:P16", receipt: "FORECAST ONLY — NEVER renders as Actual" } }
+    ],
+    namedConflicts: [
+      { id: "CF-01", legacyFigure: "Property Pro Books 8-row sample ($8,800.00 rent / $2,940.22 exp / +$5,859.78 net)", sandraFigure: "Jan–Nov 2026 Actuals: $217,619 revenue / $163,574 expenses / $323,390 financing / -$269,345 net", tabCell: "Summary!A5:E11", resolution: "REPLACED by Sandra Golden Source as authoritative property books; 8-row sample retained strictly as historical audit trace." },
+      { id: "CF-02", legacyFigure: "Shared operating costs / Reserves shown as $0.00", sandraFigure: "Esse Homes Mgt (S Corp) Shared Costs = $121,714 (Jan–Nov 2026 actuals)", tabCell: "Summary!C5 & Esse Homes Mgt (S Corp)!A1:N105", resolution: "REPLACED — shared costs NEVER render as $0." },
+      { id: "CF-03", legacyFigure: "Woodcott 5% home-office double-counted in combined totals", sandraFigure: "Woodcott 5% share via Esse Homes Mgt (S Corp) ONLY (Woodcott full bills $34,380 not double-counted)", tabCell: "Open items!A5:C5", resolution: "ENFORCED — Woodcott 5% routed via Esse ONLY." },
+      { id: "CF-04", legacyFigure: "UBS unreimbursed travel, Series 65 & Woodcott personal improvements in business view", sandraFigure: "Personal & employment items EXCLUDED (0 personal rows posted)", tabCell: "Open items!A10 & Notes!A11", resolution: "EXCLUDED — Personal items quarantined from business totals." },
+      { id: "CF-05", legacyFigure: "Backchurch Lane shown without GBP FX note", sandraFigure: "Backchurch Lane GBP noted explicitly (£1,400/mo rent, £503.70/mo maint converted @ 1.35 USD/GBP)", tabCell: "Backchurch Lane!B6:L10 & Notes!A11", resolution: "NOTED — GBP @ 1.35 disclosed on every Backchurch Lane figure." },
+      { id: "CF-06", legacyFigure: "December 2026 / 2027 projections mixed into YTD totals", sandraFigure: "December 2026 ($9,922 CR, $4,050 Woodcott escrow) & 2027 Draft Forecast strictly isolated", tabCell: "Forecast!A1:P16 & Open items!A9", resolution: "ENFORCED — Forecast NEVER renders as Actual; monthly close posts ONLY on Earie approval." }
+    ],
+    monthlyCloseState: { period: "December 2026", status: "LOCKED_AWAITING_EARIE_APPROVAL", posted: false, approverRequired: "Earie (Owner)" }
+  };
+
+  function computeActualTotals() {
+    var rev = 0, exp = 0, fin = 0, net = 0;
+    for (var i = 0; i < SANDRA_GOLDEN_PACK.entities.length; i++) {
+      var e = SANDRA_GOLDEN_PACK.entities[i];
+      if (e.status !== "actual") continue;
+      rev += e.revenue; exp += e.expenses; fin += e.financing; net += e.net;
+    }
+    return { revenue: rev, expenses: exp, financing: fin, net: net, sharedCosts: 121714, personalPosted: 0 };
+  }
+
+  function fmtMoney(n) {
+    var neg = n < 0;
+    var s = Math.abs(n).toLocaleString("en-US", { maximumFractionDigits: 0 });
+    return (neg ? "-$" : "$") + s;
+  }
+
+  // Expose canonical Sandra Golden Source API on window + iframe window
+  function exposeSandraPack(win) {
+    if (!win) return;
+    win.__esseBookkeepingFeed = {
+      version: "sandra-golden-r131",
+      pack: SANDRA_GOLDEN_PACK,
+      getActualTotals: computeActualTotals,
+      getRowsByStatus: function (st) {
+        return SANDRA_GOLDEN_PACK.lineItems.filter(function (r) { return r.status === st; });
+      },
+      attemptMonthlyClose: function (actor, reason) {
+        var isEarie = /earie/i.test(String(actor || ""));
+        var hasReason = String(reason || "").trim().length >= 6;
+        if (!isEarie || !hasReason) {
+          if (win.__esseSpine && typeof win.__esseSpine.postEvent === "function") {
+            win.__esseSpine.postEvent({
+              eventId: "EVT-BK-REF-" + Date.now(),
+              eventType: "BOOKKEEPING_CLOSE_APPROVAL_REQUIRED",
+              room: "Operations / REM",
+              status: "REFUSED",
+              detail: "Monthly close blocked: requires explicit Earie owner approval with reason.",
+              retention: "5 years"
+            });
+          }
+          return { ok: false, posted: false, reason: "Monthly close posts ONLY on explicit Earie approval with recorded reason." };
+        }
+        SANDRA_GOLDEN_PACK.monthlyCloseState = { period: "December 2026", status: "APPROVED_BY_EARIE", posted: true, approver: actor, reason: reason, at: new Date().toISOString() };
+        if (win.__esseSpine && typeof win.__esseSpine.postEvent === "function") {
+          win.__esseSpine.postEvent({
+            eventId: "EVT-BK-POST-" + Date.now(),
+            eventType: "BOOKKEEPING_MONTHLY_CLOSE_POSTED",
+            room: "Operations / REM",
+            status: "POSTED",
+            detail: "December 2026 monthly close approved by " + actor + ": " + reason,
+            retention: "5 years"
+          });
+        }
+        return { ok: true, posted: true, state: SANDRA_GOLDEN_PACK.monthlyCloseState };
+      }
+    };
+  }
+  exposeSandraPack(window);
+
+  // =========================================================================
+  // 2. R131 STYLES (Sandra Golden Source Panel + Virtual-Video Ghost Pointer
+  //    + Click Ripple + Playback Controls + Storyboard + Header-Embedded 4-Way Bar)
+  // =========================================================================
+  var R131_CSS = [
+    ".sg-panel { margin: 14px 0; padding: 16px 18px; border-radius: 12px; color: #F5EFE2; font-family: Inter, system-ui, sans-serif; box-sizing: border-box; width: 100%; max-width: 100%; }",
+    ".sg-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-bottom: 12px; }",
+    ".sg-kicker { font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #D4AF6A; }",
+    ".sg-title { font-size: 17px; font-weight: 700; color: #FFF8E8; margin: 2px 0 0; }",
+    ".sg-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }",
+    ".sg-badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px; font-size: 10.5px; font-weight: 700; border: 1px solid rgba(206,162,74,0.52); background: rgba(34,24,10,0.92); color: #F5EFE2; }",
+    ".sg-badge.is-gold { background-image: var(--esse-gloss-gold); color: #161006; }",
+    ".sg-badge.is-green { background-image: var(--esse-gloss-green); color: #FFFDF7; }",
+    ".sg-badge.is-red { background-image: var(--esse-gloss-red); color: #FFFDF7; }",
+    ".sg-badge.is-amber { background-image: var(--esse-gloss-amber); color: #161006; }",
+    ".sg-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 12px; }",
+    ".sg-kpi { padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(202,158,68,0.45); background: rgba(20,14,7,0.88); cursor: pointer; text-align: left; }",
+    ".sg-kpi-l { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: #C5B698; }",
+    ".sg-kpi-v { font-size: 18px; font-weight: 700; color: #FFF8E8; margin-top: 3px; }",
+    ".sg-kpi-v.is-pos { color: #5CE09B; } .sg-kpi-v.is-neg { color: #FF7B72; }",
+    ".sg-kpi-s { font-size: 10.5px; color: #B8A88A; margin-top: 2px; }",
+    ".sg-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }",
+    ".sg-tab { padding: 5px 11px; border-radius: 999px; font-size: 11px; font-weight: 700; cursor: pointer; }",
+    ".sg-table-wrap { width: 100%; overflow-x: auto; }",
+    ".sg-table { width: 100%; border-collapse: collapse; font-size: 12px; }",
+    ".sg-table th, .sg-table td { padding: 7px 9px; border-bottom: 1px solid rgba(202,158,68,0.22); text-align: left; vertical-align: top; }",
+    ".sg-table th { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: #D4AF6A; }",
+    ".sg-fig-btn { background: transparent !important; border: none !important; box-shadow: none !important; padding: 0 !important; color: #FFE39E !important; text-decoration: underline dotted rgba(212,175,106,0.65); cursor: pointer; font: 700 12px/1.3 Inter, system-ui, sans-serif; }",
+    ".sg-close-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(202,158,68,0.28); font-size: 11.5px; }",
+    ".sg-drawer { margin-top: 10px; padding: 11px 13px; border-radius: 10px; border: 1px solid rgba(212,175,106,0.62); background: rgba(16,11,5,0.96); font-size: 12px; }",
+    /* Virtual-Video Ghost Pointer + Click Ripple + Playback Controls */
+    "#gc-ghost-ptr { transition: left 620ms cubic-bezier(.22,1,.36,1), top 620ms cubic-bezier(.22,1,.36,1), transform 140ms ease !important; pointer-events: none !important; z-index: 999999 !important; }",
+    "#gc-ghost-ptr.is-pressing { transform: scale(0.82) translate(-2px, 2px) !important; }",
+    "#gc-click-ripple { position: fixed; width: 42px; height: 42px; border-radius: 50%; border: 2.5px solid #F2C96B; box-shadow: 0 0 18px rgba(242,201,107,0.75); pointer-events: none; z-index: 999998; opacity: 0; transform: translate(-50%,-50%) scale(0.35); transition: transform 420ms ease-out, opacity 420ms ease-out; }",
+    "#gc-click-ripple.is-pop { opacity: 0.95; transform: translate(-50%,-50%) scale(1.45); }",
+    "@media (prefers-reduced-motion: reduce) { #gc-ghost-ptr, #gc-click-ripple { transition: none !important; } }",
+    ".gc-vid-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(206,162,74,0.28); }",
+    ".gc-storyboard { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; margin-top: 8px; padding: 8px; border-radius: 8px; border: 1px solid rgba(206,162,74,0.35); background: rgba(14,10,5,0.94); }",
+    ".gc-sb-card { padding: 7px 9px; border-radius: 7px; border: 1px solid rgba(206,162,74,0.28); font-size: 11px; cursor: pointer; }",
+    ".gc-sb-card.is-cur { border-color: #F2C96B; background: rgba(56,40,14,0.65); }",
+    ".gc-persp-a-guide { margin-top: 12px; padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(206,162,74,0.45); background: rgba(18,13,6,0.92); }",
+    ".gc-recipe-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; margin-top: 8px; }",
+    ".gc-recipe-card { padding: 9px 11px; border-radius: 9px; border: 1px solid rgba(206,162,74,0.35); background: rgba(24,17,8,0.92); font-size: 11.5px; }",
+    /* Header-Embedded Four-Way Perspective Strip (IN header across all 5 specialist rooms) */
+    ".r131-hdr-persp { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-left: auto; }",
+    ".r131-hdr-persp .gc-sp-btn { padding: 3px 9px; border-radius: 999px; font-size: 10.5px; font-weight: 700; cursor: pointer; white-space: nowrap; }",
+    "body.d13-meeting-mode .r131-hdr-persp .gc-spec-ops { display: none !important; }",
+    /* ESSE BRANDING LOCKDOWN: Canonical Brand Tokens + Left Rail & Top Chrome Obsidian-Gold Gloss */
+    ":root { " +
+      "--esse-brand-obsidian-gold: linear-gradient(180deg, rgba(196,150,58,0.12) 0%, rgba(154,114,38,0.05) 36%, rgba(0,0,0,0.00) 40%, rgba(10,6,2,0.44) 100%), linear-gradient(166deg, rgba(44,31,14,0.96) 0%, rgba(24,17,8,0.97) 46%, rgba(14,10,5,0.99) 100%); " +
+      "--esse-brand-specular-gold: inset 0 1px 0 rgba(208,162,68,0.42), inset 0 -1.5px 0 rgba(8,5,2,0.88); " +
+      "--esse-brand-positive-green: #4CC38A; --esse-brand-negative-red: #E5534B; --esse-brand-neutral-white: #F5EFE2; }",
+    "#r100-nav, #r61-topbar, .r61-topbar, #r61-subnav, .r61-subnav, .d13-topbar, .r61-header { " +
+      "background-image: var(--esse-brand-obsidian-gold) !important; " +
+      "border-color: rgba(202,158,68,0.48) !important; " +
+      "box-shadow: var(--esse-brand-specular-gold), 0 8px 24px rgba(0,0,0,0.72) !important; }",
+    /* BRANDING PERMANENCE FIX (Earie 16:02 ET): EVERY menu, header, sidebar (#r100-nav .r100-item), breadcrumb (.r61-crumb-btn), dropdown & perspective button gets permanent obsidian-gold gloss */
+    "#r100-nav .r100-item, #app .r61-crumb-btn, #app .r61-dd button, #app .r61-dd a, #app [role='menuitem'], #app [role='tab'], " +
+    "#app .r61-subnav button, #app .r61-topbar button, #app .d13-view-pill, #app .gc-sp-btn { " +
+      "background-image: var(--esse-gloss-btn-primary) !important; " +
+      "border: 1px solid rgba(206,162,74,0.56) !important; " +
+      "box-shadow: inset 0 1px 0 rgba(212,166,72,0.46), inset 0 -1.5px 0 rgba(8,5,2,0.86), 0 6px 16px rgba(0,0,0,0.72) !important; " +
+      "color: #F7F1E3 !important; border-radius: 8px !important; }",
+    "#r100-nav .r100-item.is-active, #r100-nav .r100-item[aria-current='page'], #app .r61-subnav button.is-active { " +
+      "background-image: var(--esse-gloss-gold) !important; border-color: #E2B862 !important; color: #161006 !important; text-shadow: none !important; }",
+    /* TRANSITION FIX (Earie 16:03 ET): Instant ghost-free room/perspective/modal transitions + eliminate opaque blur, fixed-bg & SVG drop-shadow compositor lag */
+    "html, body, #app { background-attachment: scroll !important; }",
+    "#app *, #r100-nav { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }",
+    "#app svg { filter: none !important; }",
+    "#app .view, #app .ws, #app .r63-frame, #app .r61-dd, #app #gc-phase1-back, #app .gc-modal, #app [role='dialog'] { " +
+      "transition: none !important; animation: none !important; }"
+  ].join("\n");
+
+  function ensureR131Css(doc) {
+    if (!doc || !doc.head) return;
+    if (!doc.getElementById("r131-sandra-gc4-css")) {
+      var st = doc.createElement("style");
+      st.id = "r131-sandra-gc4-css";
+      st.textContent = R131_CSS;
+      doc.head.appendChild(st);
+    }
+  }
+
+  function clickNavRoom(doc, roomName) {
+    var items = doc.querySelectorAll("#r100-nav .r100-item");
+    for (var i = 0; i < items.length; i++) {
+      if ((items[i].textContent || "").toLowerCase().indexOf(roomName.toLowerCase()) !== -1) {
+        items[i].click();
+        return true;
+      }
+    }
+    return false;
+  }
+
+  // =========================================================================
+  // 3. MOUNT SANDRA GOLDEN SOURCE SURFACES IN REM / PROPERTY BOOKS + OPERATIONS
+  // =========================================================================
+  function renderSandraPanel(doc, panelId, roomLabel) {
+    var totals = computeActualTotals();
+    var sec = doc.createElement("section");
+    sec.id = panelId;
+    sec.className = "sg-panel card";
+    sec.setAttribute("data-sandra-golden", "true");
+    sec.innerHTML =
+      '<div class="sg-head">' +
+        '<div>' +
+          '<div class="sg-kicker">SANDRA ACCOUNTING TRACKER · GOLDEN SOURCE OF RECORD (' + roomLabel + ')</div>' +
+          '<h3 class="sg-title">Governed Property Books &amp; Operating Ledger — Jan–Nov 2026 Actuals</h3>' +
+        '</div>' +
+        '<div class="sg-badges">' +
+          '<span class="sg-badge is-gold">Golden Source Active</span>' +
+          '<span class="sg-badge is-green">Personal Excluded (0 posted)</span>' +
+          '<span class="sg-badge">Woodcott 5% · Via Esse ONLY</span>' +
+          '<span class="sg-badge">Backchurch · GBP @ 1.35</span>' +
+          '<span class="sg-badge is-amber">Forecast Isolated (Never Actual)</span>' +
+        '</div>' +
+      '</div>' +
+      '<div class="sg-kpis">' +
+        '<button type="button" class="sg-kpi" data-sg-src="Summary!B11" data-sg-rec="Accounting_2026_by_Company.xlsx · Summary!B11 (Jan–Nov 2026 Closed Actuals)">' +
+          '<div class="sg-kpi-l">Actual Revenue (Jan–Nov)</div>' +
+          '<div class="sg-kpi-v is-pos">' + fmtMoney(totals.revenue) + '</div>' +
+          '<div class="sg-kpi-s">6 entities · Backchurch GBP @ 1.35</div>' +
+        '</button>' +
+        '<button type="button" class="sg-kpi" data-sg-src="Summary!C11" data-sg-rec="Accounting_2026_by_Company.xlsx · Summary!C11 (incl. Esse Homes Mgt S Corp $121,714 shared costs)">' +
+          '<div class="sg-kpi-l">Actual Expenses (Shared Never $0)</div>' +
+          '<div class="sg-kpi-v">' + fmtMoney(totals.expenses) + '</div>' +
+          '<div class="sg-kpi-s">Incl. Esse S Corp shared $121,714</div>' +
+        '</button>' +
+        '<button type="button" class="sg-kpi" data-sg-src="Summary!D11" data-sg-rec="Accounting_2026_by_Company.xlsx · Summary!D11 (Bank-verified mortgages/maint/principal)">' +
+          '<div class="sg-kpi-l">Actual Financing (Jan–Nov)</div>' +
+          '<div class="sg-kpi-v">' + fmtMoney(totals.financing) + '</div>' +
+          '<div class="sg-kpi-s">Coral Ridge, Oaks, Purves, Woodcott</div>' +
+        '</button>' +
+        '<button type="button" class="sg-kpi" data-sg-src="Summary!E11" data-sg-rec="Accounting_2026_by_Company.xlsx · Summary!E11 (Replaces legacy 8-row sample conflict)">' +
+          '<div class="sg-kpi-l">Net Profit / (Loss) Actual</div>' +
+          '<div class="sg-kpi-v is-neg">' + fmtMoney(totals.net) + '</div>' +
+          '<div class="sg-kpi-s">6 legacy conflicts named &amp; replaced</div>' +
+        '</button>' +
+      '</div>' +
+      '<div class="sg-tabs" role="tablist">' +
+        '<button type="button" class="sg-tab is-active" data-sg-tab="entities">Actuals by Entity (6)</button>' +
+        '<button type="button" class="sg-tab" data-sg-tab="actual">Actual Line Items (10)</button>' +
+        '<button type="button" class="sg-tab" data-sg-tab="provisional">Provisional / Open Items (3)</button>' +
+        '<button type="button" class="sg-tab" data-sg-tab="forecast">Forecast — Excluded from Actuals (3)</button>' +
+        '<button type="button" class="sg-tab" data-sg-tab="conflicts">Conflicts Replaced (6)</button>' +
+      '</div>' +
+      '<div class="sg-table-wrap" data-sg-body></div>' +
+      '<div class="sg-drawer" data-sg-drawer hidden></div>' +
+      '<div class="sg-close-bar">' +
+        '<div><strong>Monthly Close Gate (December 2026):</strong> <span data-sg-close-status>LOCKED — Posts ONLY on explicit Earie approval (Forecast never auto-posts as Actual).</span></div>' +
+        '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
+          '<button type="button" data-sg-close-btn>Post Monthly Close (Earie Approval Gate)</button>' +
+        '</div>' +
+      '</div>';
+
+    var bodyEl = sec.querySelector("[data-sg-body]");
+    var drawerEl = sec.querySelector("[data-sg-drawer]");
+    var closeStatusEl = sec.querySelector("[data-sg-close-status]");
+
+    function openSourceThread(title, tab, cell, receipt, status, note) {
+      drawerEl.hidden = false;
+      drawerEl.innerHTML =
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">' +
+          '<strong style="color:#F2C96B;">SOURCE THREAD · SANDRA GOLDEN SOURCE (' + status.toUpperCase() + ')</strong>' +
+          '<button type="button" data-sg-close-drawer style="padding:2px 8px;font-size:10.5px;">Close ×</button>' +
+        '</div>' +
+        '<div><strong>Figure / Item:</strong> ' + title + '</div>' +
+        '<div><strong>Workbook Tab &amp; Cell:</strong> <code>' + tab + '!' + cell + '</code></div>' +
+        '<div><strong>Receipt / Verification Proof:</strong> ' + receipt + '</div>' +
+        (note ? '<div><strong>Governance Note:</strong> ' + note + '</div>' : '') +
+        '<div style="margin-top:4px;opacity:.85;">Retention: 5 years · Personal excluded · Forecast isolated from Actuals.</div>';
+      var cb = drawerEl.querySelector("[data-sg-close-drawer]");
+      if (cb) cb.onclick = function () { drawerEl.hidden = true; };
+    }
+
+    function renderTab(tabKey) {
+      sec.querySelectorAll(".sg-tab").forEach(function (b) {
+        b.classList.toggle("is-active", b.getAttribute("data-sg-tab") === tabKey);
+      });
+      if (tabKey === "entities") {
+        var rows = SANDRA_GOLDEN_PACK.entities.map(function (e) {
+          return '<tr>' +
+            '<td><strong>' + e.entity + '</strong><div style="font-size:10.5px;opacity:.8;">' + e.role + '</div></td>' +
+            '<td>' + e.currency + '</td>' +
+            '<td><button type="button" class="sg-fig-btn" data-st-t="' + e.entity + ' Revenue" data-st-tab="' + e.source.tab + '" data-st-cell="' + e.source.cell + '" data-st-rec="' + e.source.receipt + '" data-st-st="actual">' + fmtMoney(e.revenue) + '</button></td>' +
+            '<td><button type="button" class="sg-fig-btn" data-st-t="' + e.entity + ' Expenses" data-st-tab="' + e.source.tab + '" data-st-cell="' + e.source.cell + '" data-st-rec="' + e.source.receipt + '" data-st-st="actual">' + fmtMoney(e.expenses) + '</button></td>' +
+            '<td><button type="button" class="sg-fig-btn" data-st-t="' + e.entity + ' Financing" data-st-tab="' + e.source.tab + '" data-st-cell="' + e.source.cell + '" data-st-rec="' + e.source.receipt + '" data-st-st="actual">' + fmtMoney(e.financing) + '</button></td>' +
+            '<td><button type="button" class="sg-fig-btn" data-st-t="' + e.entity + ' Net" data-st-tab="' + e.source.tab + '" data-st-cell="' + e.source.cell + '" data-st-rec="' + e.source.receipt + '" data-st-st="actual">' + fmtMoney(e.net) + '</button></td>' +
+            '<td><span class="sg-badge is-green">ACTUAL</span> <code>' + e.source.cell + '</code></td>' +
+          '</tr>';
+        }).join("");
+        bodyEl.innerHTML =
+          '<table class="sg-table"><thead><tr><th>Entity &amp; Rule</th><th>Currency</th><th>Revenue</th><th>Expenses</th><th>Financing</th><th>Net</th><th>Status &amp; Cell</th></tr></thead>' +
+          '<tbody>' + rows + '</tbody></table>';
+      } else if (tabKey === "conflicts") {
+        var crows = SANDRA_GOLDEN_PACK.namedConflicts.map(function (c) {
+          return '<tr><td><strong>' + c.id + '</strong></td><td>' + c.legacyFigure + '</td><td style="color:#FFE39E;"><strong>' + c.sandraFigure + '</strong></td><td><code>' + c.tabCell + '</code></td><td>' + c.resolution + '</td></tr>';
+        }).join("");
+        bodyEl.innerHTML =
+          '<table class="sg-table"><thead><tr><th>ID</th><th>Superseded Legacy Figure</th><th>Sandra Golden Source Replacement</th><th>Tab &amp; Cell</th><th>Resolution</th></tr></thead>' +
+          '<tbody>' + crows + '</tbody></table>';
+      } else {
+        var filtered = SANDRA_GOLDEN_PACK.lineItems.filter(function (r) { return r.status === tabKey; });
+        var badgeCls = tabKey === "actual" ? "is-green" : (tabKey === "provisional" ? "is-amber" : "is-red");
+        var lrows = filtered.map(function (r) {
+          return '<tr>' +
+            '<td><strong>' + r.entity + '</strong></td>' +
+            '<td>' + r.period + '</td>' +
+            '<td>' + r.tax_line + '</td>' +
+            '<td>' + r.category + '</td>' +
+            '<td><button type="button" class="sg-fig-btn" data-st-t="' + r.entity + ' · ' + r.category + '" data-st-tab="' + r.source.tab + '" data-st-cell="' + r.source.cell + '" data-st-rec="' + r.source.receipt + '" data-st-st="' + r.status + '">' + fmtMoney(r.amount) + ' (' + r.currency + ')</button></td>' +
+            '<td><span class="sg-badge ' + badgeCls + '">' + r.status.toUpperCase() + '</span></td>' +
+            '<td><code>' + r.source.tab + '!' + r.source.cell + '</code></td>' +
+          '</tr>';
+        }).join("");
+        var warn = tabKey === "forecast"
+          ? '<div style="margin-bottom:6px;padding:6px 10px;border-radius:7px;border:1px solid rgba(226,82,68,0.55);background:rgba(84,16,12,0.45);font-size:11.5px;"><strong>FORECAST ISOLATION GUARD:</strong> These projected rows NEVER render as Actuals and are excluded from Jan–Nov 2026 Actual totals ($217,619 / $163,574 / $323,390 / -$269,345).</div>'
+          : '';
+        bodyEl.innerHTML = warn +
+          '<table class="sg-table"><thead><tr><th>Entity</th><th>Period</th><th>Tax Line</th><th>Category</th><th>Amount (Click Source)</th><th>Status</th><th>Sheet + Cell</th></tr></thead>' +
+          '<tbody>' + lrows + '</tbody></table>';
+      }
+      bodyEl.querySelectorAll(".sg-fig-btn").forEach(function (btn) {
+        btn.onclick = function () {
+          openSourceThread(
+            btn.getAttribute("data-st-t"),
+            btn.getAttribute("data-st-tab"),
+            btn.getAttribute("data-st-cell"),
+            btn.getAttribute("data-st-rec"),
+            btn.getAttribute("data-st-st"),
+            SANDRA_GOLDEN_PACK.fxNote
+          );
+        };
+      });
+    }
+
+    sec.querySelectorAll(".sg-tab").forEach(function (btn) {
+      btn.onclick = function () { renderTab(btn.getAttribute("data-sg-tab")); };
+    });
+    sec.querySelectorAll(".sg-kpi").forEach(function (btn) {
+      btn.onclick = function () {
+        openSourceThread(
+          (btn.querySelector(".sg-kpi-l") || {}).textContent + " (" + (btn.querySelector(".sg-kpi-v") || {}).textContent + ")",
+          "Summary",
+          (btn.getAttribute("data-sg-src") || "").replace(/^Summary!/, ""),
+          btn.getAttribute("data-sg-rec"),
+          "actual",
+          "Personal excluded (0 posted); Woodcott 5% via Esse ONLY; Backchurch GBP @ 1.35 noted; Shared costs $121,714 never $0."
+        );
+      };
+    });
+
+    var closeBtn = sec.querySelector("[data-sg-close-btn]");
+    if (closeBtn) {
+      closeBtn.onclick = function () {
+        var win = doc.defaultView || window;
+        var res = win.__esseBookkeepingFeed.attemptMonthlyClose("Automated-Attempt", "");
+        drawerEl.hidden = false;
+        drawerEl.innerHTML =
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">' +
+            '<strong style="color:#FF7B72;">MONTHLY CLOSE GATE — EARIE OWNER APPROVAL REQUIRED</strong>' +
+            '<button type="button" data-sg-close-drawer style="padding:2px 8px;font-size:10.5px;">Close ×</button>' +
+          '</div>' +
+          '<div>' + res.reason + '</div>' +
+          '<div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;">' +
+            '<input type="text" data-sg-approver placeholder="Type Earie to authorise" style="padding:5px 8px;border-radius:6px;border:1px solid rgba(206,162,74,0.55);background:#120D06;color:#FFF8E8;font-size:11.5px;" />' +
+            '<input type="text" data-sg-reason placeholder="Recorded approval reason (min 6 chars)" style="padding:5px 8px;border-radius:6px;border:1px solid rgba(206,162,74,0.55);background:#120D06;color:#FFF8E8;font-size:11.5px;min-width:220px;" />' +
+            '<button type="button" data-sg-confirm-close style="padding:5px 10px;font-size:11px;">Confirm Earie Approval</button>' +
+          '</div>';
+        var cb = drawerEl.querySelector("[data-sg-close-drawer]");
+        if (cb) cb.onclick = function () { drawerEl.hidden = true; };
+        var cf = drawerEl.querySelector("[data-sg-confirm-close]");
+        if (cf) cf.onclick = function () {
+          var ap = (drawerEl.querySelector("[data-sg-approver]") || {}).value || "";
+          var rs = (drawerEl.querySelector("[data-sg-reason]") || {}).value || "";
+          var r2 = win.__esseBookkeepingFeed.attemptMonthlyClose(ap, rs);
+          if (r2.ok) {
+            closeStatusEl.textContent = "POSTED — Approved by " + ap + " (" + rs + ")";
+            drawerEl.innerHTML = '<strong style="color:#5CE09B;">MONTHLY CLOSE POSTED BY EARIE</strong> · 5-year Spine audit record written.';
+          } else {
+            closeStatusEl.textContent = "REFUSED — " + r2.reason;
+          }
+        };
+      };
+    }
+
+    renderTab("entities");
+    return sec;
+  }
+
+  function mountSandraSurfaces(doc) {
+    /* Mount in Real Estate Management (appended cleanly to avoid first-paint CLS) */
+    var remHost = doc.querySelector("#r71-rem-adopted");
+    if (remHost && !doc.getElementById("sandra-golden-rem")) {
+      remHost.appendChild(renderSandraPanel(doc, "sandra-golden-rem", "REM · Property Books"));
+    }
+    /* Mount in Operations Control Tower (Perspective C) */
+    var opsHost = doc.querySelector("#persp-c-ops");
+    if (opsHost && !doc.getElementById("sandra-golden-ops")) {
+      opsHost.appendChild(renderSandraPanel(doc, "sandra-golden-ops", "Operations · Accounting"));
+    }
+  }
+
+  // =========================================================================
+  // 4. FOUR-WAY PERSPECTIVE HEADER INTEGRATED IN HEADER OF ALL 5 SPECIALIST ROOMS
+  //    (PM, REM, DA, CO, BD) — zero duplicate bottom bars, zero PM CLS shift!
+  // =========================================================================
+  function mountHeaderSpecialistPerspectives(doc) {
+    var specs = [
+      { id: "r131-hdr-pm",  hostSel: ".s5-ws", hdrSel: ".s5-ws .r61-subnav, .s5-ws header, #r61-subnav", active: "adviser" },
+      { id: "r131-hdr-rem", hostSel: "#r71-rem-adopted", hdrSel: "#r71-rem-adopted .r61-subnav, #r61-subnav", active: "adviser" },
+      { id: "r131-hdr-da",  hostSel: "#r72-da-adopted", hdrSel: "#r72-da-adopted .r61-subnav, #r61-subnav", active: "adviser" },
+      { id: "r131-hdr-co",  hostSel: "#persp-c-ops", hdrSel: "#r61-subnav", active: "operations" },
+      { id: "r131-hdr-bd",  hostSel: "main.r55-bd-trading, #app.a1-has-bdnav", hdrSel: "#r61-subnav, .r55-subnav", active: "adviser" }
+    ];
+    for (var i = 0; i < specs.length; i++) {
+      var sp = specs[i];
+      if (!doc.querySelector(sp.hostSel)) continue;
+      if (doc.getElementById(sp.id)) continue;
+      var hdr = doc.querySelector(sp.hdrSel);
+      if (!hdr || hdr.querySelector(".d13-view-pill")) continue;
+      var wrap = doc.createElement("span");
+      wrap.id = sp.id;
+      wrap.className = "r131-hdr-persp";
+      wrap.setAttribute("role", "group");
+      wrap.setAttribute("aria-label", "Four-Way Perspective Switcher (In Header)");
+      wrap.innerHTML =
+        '<button type="button" class="gc-sp-btn' + (sp.active === 'adviser' ? ' is-active' : '') + '" data-sp4="adviser">Adviser view</button>' +
+        '<button type="button" class="gc-sp-btn" data-sp4="client">Client view</button>' +
+        '<button type="button" class="gc-sp-btn gc-spec-ops' + (sp.active === 'operations' ? ' is-active' : '') + '" data-sp4="operations">Operations view</button>' +
+        '<button type="button" class="gc-sp-btn" data-sp4="meeting">Meeting mode</button>' +
+        '<button type="button" class="gc-sp-btn" data-sp4="conduct">▶ Guided Conduct</button>';
+      hdr.appendChild(wrap);
+      wrap.querySelectorAll("button[data-sp4]").forEach(function (b) {
+        b.onclick = function () {
+          var v = b.getAttribute("data-sp4");
+          if (v === "adviser") {
+            if (doc.body) doc.body.classList.remove("d13-meeting-mode");
+            clickNavRoom(doc, "Adviser & Money Management");
+          } else if (v === "client") {
+            if (doc.body) doc.body.classList.remove("d13-meeting-mode");
+            clickNavRoom(doc, "Client");
+          } else if (v === "operations") {
+            if (doc.body) doc.body.classList.remove("d13-meeting-mode");
+            clickNavRoom(doc, "Compliance and Operation");
+          } else if (v === "meeting") {
+            if (doc.body) doc.body.classList.toggle("d13-meeting-mode");
+            b.classList.toggle("is-active");
+          } else if (v === "conduct") {
+            var win = doc.defaultView || window;
+            if (win.__esseConductPlayer && typeof win.__esseConductPlayer.openShell === "function") {
+              win.__esseConductPlayer.openShell();
+            }
+          }
+        };
+      });
+    }
+  }
+
+  // =========================================================================
+  // 5. GUIDED CONDUCT PHASE 4 — VIRTUAL-VIDEO ANIMATED "SHOW ME" ENGINE
+  //    + Play/Pause/Back/Replay/Speed (0.5x/1x/1.5x/2x) + Reduced-Motion Storyboard
+  //    + Perspective A Guide Generation & Embedded Recipe Card Animations
+  // =========================================================================
+  var VIDEO_JOURNEYS = {
+    "GC-ADV-01": {
+      id: "GC-ADV-01",
+      title: "Inspect $924 Arrears & Sandra Golden Source (Adviser → REM → Source Thread)",
+      perspective: "Perspective A · Adviser",
+      steps: [
+        { room: "Adviser & Money Management", sel: "#persp-today-queue button, #persp-a-amm button", clickReal: false, click: "Locate TD-01 ($924 arrears) in Today Operational Queue", because: "Every morning starts on the shared Spine queue so nothing slips.", expect: "TD-01 highlights with Open REM action.", proof: "Spine Today Queue bound to HH-JONES-SAMPLE-001." },
+        { room: "Real Estate Management", sel: "#r100-nav .r100-item", matchText: "Real Estate Management", clickReal: true, click: "Press Real Estate Management in the workspace rail", because: "Switch directly from Adviser Today into governed Property Books.", expect: "Real Estate Management loads with Sandra Golden Source ($217,619 / $163,574 / -$269,345).", proof: "Same household Spine; Forecast isolated from Actuals." },
+        { room: "Real Estate Management", sel: "#sandra-golden-rem .sg-tab[data-sg-tab='conflicts']", clickReal: true, click: "Press Conflicts Replaced (6) on Sandra Golden Source", because: "Verify every legacy discrepancy was explicitly named and replaced.", expect: "6 named conflicts display (shared costs $121,714, Woodcott 5% via Esse only, Backchurch GBP @ 1.35).", proof: "Tab + cell provenance recorded for all 6 resolutions." },
+        { room: "Real Estate Management", sel: "#sandra-golden-rem .sg-kpi", clickReal: true, click: "Press Actual Revenue ($217,619) KPI to open Source Thread", because: "Zero static results — every figure drills to tab + cell + receipt.", expect: "Source Thread opens showing Summary!B11 + receipt verification.", proof: "5-year Spine audit trail confirmed (CONDUCT_VIDEO_DEMO_COMPLETED)." }
+      ]
+    },
+    "GC-OPS-01": {
+      id: "GC-OPS-01",
+      title: "Operations Accounting & Emergency Pause Human Gate (Perspective C)",
+      perspective: "Perspective C · Operations",
+      steps: [
+        { room: "Compliance and Operation", sel: "#r100-nav .r100-item", matchText: "Compliance and Operation", clickReal: true, click: "Press Compliance and Operation in the workspace rail", because: "Open Perspective C Operations Control Tower.", expect: "Operations Control Tower & Sandra Golden Source Accounting mount.", proof: "Firm AUM $485,000,000 visible in Operations/Compliance only." },
+        { room: "Compliance and Operation", sel: "#sandra-golden-ops .sg-tab[data-sg-tab='forecast']", clickReal: true, click: "Press Forecast — Excluded from Actuals tab", because: "Confirm December 2026 & 2027 projections never mix into closed actuals.", expect: "Forecast isolation guard banner displays ($9,922 CR, $4,050 Woodcott escrow).", proof: "Forecast rows tagged status='forecast', 0 impact on Actuals." },
+        { room: "Compliance and Operation", sel: "#sandra-golden-ops [data-sg-close-btn]", clickReal: true, click: "Press Post Monthly Close (Earie Approval Gate)", because: "Prove automated posting is hard-refused without Earie owner approval.", expect: "Monthly Close Gate opens and refuses unapproved post.", proof: "BOOKKEEPING_CLOSE_APPROVAL_REQUIRED logged (5-year retention)." }
+      ]
+    }
+  };
+
+  function ensureRipple(doc) {
+    var r = doc.getElementById("gc-click-ripple");
+    if (!r && doc.body) {
+      r = doc.createElement("div");
+      r.id = "gc-click-ripple";
+      doc.body.appendChild(r);
+    }
+    return r;
+  }
+
+  function findStepTarget(doc, step) {
+    if (step.matchText) {
+      var list = doc.querySelectorAll(step.sel);
+      for (var i = 0; i < list.length; i++) {
+        if ((list[i].textContent || "").toLowerCase().indexOf(step.matchText.toLowerCase()) !== -1) return list[i];
+      }
+    }
+    return doc.querySelector(step.sel);
+  }
+
+  function attachVirtualVideoEngine(doc) {
+    var win = doc.defaultView || window;
+    if (!win.__esseConductPlayer) return;
+    if (win.__esseConductPlayer._gc4VideoReady) return;
+    win.__esseConductPlayer._gc4VideoReady = true;
+    win.__esseConductPlayer.version = "phase4-r131";
+
+    var state = { running: false, paused: false, speed: 1, storyboard: false, journeyId: null, stepIdx: 0, timer: null };
+
+    function clearTimer() {
+      if (state.timer) { clearTimeout(state.timer); state.timer = null; }
+    }
+
+    function ensureVideoDock(doc) {
+      var dock = doc.getElementById("gc-dock");
+      if (!dock && doc.body) {
+        dock = doc.createElement("aside");
+        dock.id = "gc-dock";
+        dock.style.cssText = "position:fixed;right:16px;bottom:16px;width:min(440px,calc(100vw - 32px));padding:12px 14px;border-radius:12px;border:1px solid rgba(212,175,106,0.65);background:rgba(16,11,5,0.96);color:#F5EFE2;box-shadow:0 16px 40px rgba(0,0,0,0.85);z-index:999990;font-family:Inter,system-ui,sans-serif;";
+        doc.body.appendChild(dock);
+      }
+      if (!doc.getElementById("gc-ghost-ptr") && doc.body) {
+        var gp = doc.createElement("div");
+        gp.id = "gc-ghost-ptr";
+        gp.style.cssText = "position:fixed;left:40px;top:40px;width:24px;height:24px;border-radius:50%;border:2px solid #F2C96B;background:rgba(212,175,106,0.45);box-shadow:0 0 14px rgba(242,201,107,0.85);pointer-events:none;z-index:999999;";
+        gp.hidden = true;
+        doc.body.appendChild(gp);
+      }
+      return dock;
+    }
+
+    function renderVideoDock(journey) {
+      var dock = ensureVideoDock(doc);
+      if (!dock) return;
+      var st = journey.steps[state.stepIdx] || journey.steps[0];
+      dock.hidden = false;
+      var bar = dock.querySelector("#gc-vid-controls");
+      if (!bar) {
+        bar = doc.createElement("div");
+        bar.id = "gc-vid-controls";
+        bar.className = "gc-vid-bar";
+        dock.appendChild(bar);
+      }
+      bar.innerHTML =
+        '<span class="sg-badge is-gold">VIRTUAL VIDEO · Step ' + (state.stepIdx + 1) + '/' + journey.steps.length + '</span>' +
+        '<button type="button" id="gc-v-play">' + (state.paused ? '▶ Play' : '⏸ Pause') + '</button>' +
+        '<button type="button" id="gc-v-back">← Back</button>' +
+        '<button type="button" id="gc-v-replay">↻ Replay</button>' +
+        '<button type="button" id="gc-v-speed">Speed: ' + state.speed + '×</button>' +
+        '<button type="button" id="gc-v-sb">' + (state.storyboard ? 'Video Mode' : 'Storyboard (Reduced Motion)') + '</button>' +
+        '<div style="width:100%;font-size:11.5px;margin-top:4px;line-height:1.4;">' +
+          '<strong>Click:</strong> ' + st.click + ' · <strong>Because:</strong> ' + st.because + '<br/>' +
+          '<strong>Expect:</strong> ' + st.expect + ' · <strong>Proof:</strong> ' + st.proof +
+        '</div>';
+
+      var sbEl = dock.querySelector("#gc-vid-storyboard");
+      if (state.storyboard) {
+        if (!sbEl) { sbEl = doc.createElement("div"); sbEl.id = "gc-vid-storyboard"; sbEl.className = "gc-storyboard"; dock.appendChild(sbEl); }
+        sbEl.hidden = false;
+        sbEl.innerHTML = journey.steps.map(function (s, idx) {
+          return '<div class="gc-sb-card' + (idx === state.stepIdx ? ' is-cur' : '') + '" data-sb-i="' + idx + '">' +
+            '<strong>Step ' + (idx + 1) + '</strong> · ' + s.click + '<div style="opacity:.8;margin-top:3px;">' + s.expect + '</div></div>';
+        }).join("");
+        sbEl.querySelectorAll("[data-sb-i]").forEach(function (c) {
+          c.onclick = function () {
+            state.stepIdx = parseInt(c.getAttribute("data-sb-i"), 10) || 0;
+            executeVideoStep(journey);
+          };
+        });
+      } else if (sbEl) {
+        sbEl.hidden = true;
+      }
+
+      bar.querySelector("#gc-v-play").onclick = function () {
+        state.paused = !state.paused;
+        renderVideoDock(journey);
+        if (!state.paused) scheduleNext(journey);
+        else clearTimer();
+      };
+      bar.querySelector("#gc-v-back").onclick = function () {
+        clearTimer();
+        state.stepIdx = Math.max(0, state.stepIdx - 1);
+        executeVideoStep(journey);
+      };
+      bar.querySelector("#gc-v-replay").onclick = function () {
+        clearTimer();
+        state.paused = false;
+        state.stepIdx = 0;
+        executeVideoStep(journey);
+      };
+      bar.querySelector("#gc-v-speed").onclick = function () {
+        var speeds = [0.5, 1, 1.5, 2];
+        state.speed = speeds[(speeds.indexOf(state.speed) + 1) % speeds.length];
+        renderVideoDock(journey);
+      };
+      bar.querySelector("#gc-v-sb").onclick = function () {
+        state.storyboard = !state.storyboard;
+        renderVideoDock(journey);
+      };
+    }
+
+    function scheduleNext(journey) {
+      clearTimer();
+      if (state.paused || state.storyboard) return;
+      if (state.stepIdx >= journey.steps.length - 1) {
+        state.running = false;
+        if (win.__esseSpine && typeof win.__esseSpine.postEvent === "function") {
+          win.__esseSpine.postEvent({ eventId: "EVT-VID-" + Date.now(), eventType: "CONDUCT_VIDEO_DEMO_COMPLETED", room: "Guided Conduct", status: "COMPLETED", detail: journey.id + " virtual-video completed (" + journey.steps.length + " steps)", retention: "5 years" });
+        }
+        return;
+      }
+      var delay = Math.round(1650 / state.speed);
+      state.timer = setTimeout(function () {
+        state.stepIdx++;
+        executeVideoStep(journey);
+      }, delay);
+    }
+
+    function executeVideoStep(journey) {
+      var st = journey.steps[state.stepIdx];
+      if (!st) return;
+      renderVideoDock(journey);
+      var target = findStepTarget(doc, st);
+      if (target && target.scrollIntoView) {
+        try { target.scrollIntoView({ block: "center", behavior: state.storyboard ? "instant" : "smooth" }); } catch (e) {}
+      }
+      var ghost = doc.getElementById("gc-ghost-ptr");
+      var ripple = ensureRipple(doc);
+      var spot = doc.getElementById("gc-spotlight");
+      var med = doc.getElementById("gc-medallion");
+      if (target) {
+        var r = target.getBoundingClientRect();
+        var cx = Math.max(24, Math.min(win.innerWidth - 24, r.left + r.width / 2));
+        var cy = Math.max(24, Math.min(win.innerHeight - 24, r.top + r.height / 2));
+        if (spot) {
+          spot.hidden = false;
+          spot.style.left = (r.left - 4) + "px";
+          spot.style.top = (r.top - 4) + "px";
+          spot.style.width = (r.width + 8) + "px";
+          spot.style.height = (r.height + 8) + "px";
+        }
+        if (med) {
+          med.hidden = false;
+          med.textContent = String(state.stepIdx + 1);
+          med.style.left = Math.max(8, r.left - 14) + "px";
+          med.style.top = Math.max(8, r.top - 14) + "px";
+        }
+        if (ghost && !state.storyboard) {
+          ghost.hidden = false;
+          ghost.style.left = cx + "px";
+          ghost.style.top = cy + "px";
+          setTimeout(function () {
+            ghost.classList.add("is-pressing");
+            if (ripple) {
+              ripple.style.left = cx + "px";
+              ripple.style.top = cy + "px";
+              ripple.classList.add("is-pop");
+              setTimeout(function () { ripple.classList.remove("is-pop"); }, 420);
+            }
+            if (st.clickReal && typeof target.click === "function") {
+              try { target.click(); } catch (e) {}
+            }
+            setTimeout(function () { ghost.classList.remove("is-pressing"); }, 200);
+          }, Math.round(520 / state.speed));
+        } else if (st.clickReal && typeof target.click === "function") {
+          try { target.click(); } catch (e) {}
+        }
+      }
+      scheduleNext(journey);
+    }
+
+    win.__esseConductPlayer.playVirtualVideo = function (journeyId, opts) {
+      var j = VIDEO_JOURNEYS[journeyId] || VIDEO_JOURNEYS["GC-ADV-01"];
+      var reduced = (opts && opts.storyboard) || (win.matchMedia && win.matchMedia("(prefers-reduced-motion: reduce)").matches);
+      clearTimer();
+      state.running = true;
+      state.paused = false;
+      state.speed = (opts && opts.speed) || 1;
+      state.storyboard = !!reduced;
+      state.journeyId = j.id;
+      state.stepIdx = 0;
+      var back = doc.getElementById("gc-phase1-back");
+      if (back) back.classList.remove("is-open");
+      if (back) back.style.display = "none";
+      executeVideoStep(j);
+      return { ok: true, journeyId: j.id, steps: j.steps.length, mode: state.storyboard ? "STORYBOARD" : "VIRTUAL_VIDEO", speed: state.speed };
+    };
+    win.__esseConductPlayer.videoState = function () { return Object.assign({}, state); };
+
+    /* Enhance Guide Shell with Perspective A Guide Generation & Embedded Virtual-Video Recipe Cards */
+    var origOpen = win.__esseConductPlayer.openShell;
+    if (typeof origOpen === "function" && !win.__esseConductPlayer._gc4ShellWrapped) {
+      win.__esseConductPlayer._gc4ShellWrapped = true;
+      win.__esseConductPlayer.openShell = function () {
+        var r = origOpen();
+        var back = doc.getElementById("gc-phase1-back");
+        if (back) back.style.display = "";
+        var sh = back && back.querySelector(".gc-modal");
+        if (sh && !sh.querySelector("#gc-persp-a-guide")) {
+          var panel = doc.createElement("div");
+          panel.id = "gc-persp-a-guide";
+          panel.className = "gc-persp-a-guide";
+          panel.innerHTML =
+            '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">' +
+              '<div><div class="sg-kicker">GUIDED CONDUCT PHASE 4 · VIRTUAL-VIDEO RECIPE CARDS</div><strong style="color:#FFF8E8;">Perspective A Live Guide &amp; Embedded Show-me Demos</strong></div>' +
+              '<button type="button" id="gc-gen-persp-a-btn">Generate Perspective A Guide (Markdown)</button>' +
+            '</div>' +
+            '<div class="gc-recipe-grid">' +
+              Object.keys(VIDEO_JOURNEYS).map(function (k) {
+                var j = VIDEO_JOURNEYS[k];
+                return '<div class="gc-recipe-card">' +
+                  '<div style="font-size:10px;color:#D4AF6A;font-weight:700;">' + j.id + ' · ' + j.perspective + '</div>' +
+                  '<div style="font-weight:700;margin:3px 0 6px;color:#FFF8E8;">' + j.title + '</div>' +
+                  '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
+                    '<button type="button" class="gc-watch-vid-btn" data-vid-id="' + j.id + '">▶ Watch Virtual-Video Show me</button>' +
+                    '<button type="button" class="gc-watch-sb-btn" data-vid-id="' + j.id + '">Storyboard</button>' +
+                  '</div>' +
+                '</div>';
+              }).join("") +
+            '</div>' +
+            '<pre id="gc-persp-a-output" hidden style="margin-top:8px;padding:8px 10px;border-radius:8px;background:#0C0904;border:1px solid rgba(206,162,74,0.35);font-size:11px;white-space:pre-wrap;max-height:180px;overflow:auto;"></pre>';
+          var inner = sh.querySelector(".gc-shell-inner, .gc-modal-body") || sh;
+          inner.appendChild(panel);
+          panel.querySelectorAll(".gc-watch-vid-btn").forEach(function (b) {
+            b.onclick = function () { win.__esseConductPlayer.playVirtualVideo(b.getAttribute("data-vid-id"), { speed: 1 }); };
+          });
+          panel.querySelectorAll(".gc-watch-sb-btn").forEach(function (b) {
+            b.onclick = function () { win.__esseConductPlayer.playVirtualVideo(b.getAttribute("data-vid-id"), { storyboard: true }); };
+          });
+          var genBtn = panel.querySelector("#gc-gen-persp-a-btn");
+          if (genBtn) genBtn.onclick = function () {
+            var out = panel.querySelector("#gc-persp-a-output");
+            if (!out) return;
+            out.hidden = false;
+            out.textContent =
+              "# Esse Equinetics — Perspective A (Adviser) Living Guide (r131)\n" +
+              "Generated live from Guided Conduct Task Registry + Sandra Golden Source.\n\n" +
+              Object.keys(VIDEO_JOURNEYS).map(function (k) {
+                var j = VIDEO_JOURNEYS[k];
+                return "## " + j.id + ": " + j.title + "\n" +
+                  j.steps.map(function (s, idx) {
+                    return (idx + 1) + ". **Click:** " + s.click + " — **Expect:** " + s.expect + " (**Proof:** " + s.proof + ")";
+                  }).join("\n");
+              }).join("\n\n");
+          };
+        }
+        return r;
+      };
+    }
+  }
+
+  /* Inject ESSE BRANDING LOCKDOWN CSS into outer shell document (#bridge, ESSE EQUINETICS wordmark, ESSE PLATFORM badge, #backBtn) */
+  (function ensureOuterBrandingCss() {
+    if (!document || !document.head || document.getElementById("r131-outer-brand-css")) return;
+    var st = document.createElement("style");
+    st.id = "r131-outer-brand-css";
+    st.textContent = [
+      ":root { " +
+        "--esse-brand-obsidian-gold: linear-gradient(180deg, rgba(196,150,58,0.12) 0%, rgba(154,114,38,0.05) 36%, rgba(0,0,0,0.00) 40%, rgba(10,6,2,0.44) 100%), linear-gradient(166deg, rgba(44,31,14,0.96) 0%, rgba(24,17,8,0.97) 46%, rgba(14,10,5,0.99) 100%); " +
+        "--esse-brand-btn: linear-gradient(180deg, rgba(204,158,62,0.22) 0%, rgba(148,106,34,0.52) 45%, rgba(56,39,13,0.94) 49%, rgba(24,16,6,0.98) 100%); " +
+        "--esse-brand-specular-gold: inset 0 1px 0 rgba(208,162,68,0.44), inset 0 -1.5px 0 rgba(8,5,2,0.88); " +
+        "--esse-brand-positive-green: #4CC38A; --esse-brand-negative-red: #E5534B; --esse-brand-neutral-white: #F5EFE2; }",
+      "#bridge { background-image: var(--esse-brand-obsidian-gold) !important; border-bottom: 1px solid rgba(206,162,74,0.54) !important; box-shadow: var(--esse-brand-specular-gold), 0 6px 20px rgba(0,0,0,0.74) !important; }",
+      "#bridge #backBtn { background-image: var(--esse-brand-btn) !important; border: 1px solid rgba(206,162,74,0.58) !important; box-shadow: inset 0 1px 0 rgba(212,166,72,0.48), inset 0 -1.5px 0 rgba(8,5,2,0.86), 0 4px 12px rgba(0,0,0,0.68) !important; color: #F7F1E3 !important; }",
+      "#bridge .b { display: inline-flex; align-items: center; gap: 6px; padding: 4px 13px; border-radius: 7px; background-image: var(--esse-brand-obsidian-gold) !important; border: 1px solid rgba(206,162,74,0.52) !important; box-shadow: inset 0 1px 0 rgba(212,166,72,0.46), inset 0 -1.5px 0 rgba(8,5,2,0.88), 0 4px 12px rgba(0,0,0,0.68) !important; color: #F7F1E3 !important; text-shadow: 0 1px 2px rgba(0,0,0,0.85); }",
+      "#bridge .b span { color: #E2B862 !important; }",
+      "#bridge .tag { background-image: var(--esse-brand-obsidian-gold) !important; border: 1px solid rgba(206,162,74,0.58) !important; border-radius: 6px !important; padding: 4px 11px !important; box-shadow: inset 0 1px 0 rgba(212,166,72,0.48), inset 0 -1.5px 0 rgba(8,5,2,0.88), 0 4px 12px rgba(0,0,0,0.68) !important; color: #EBD08E !important; text-shadow: 0 1px 2px rgba(0,0,0,0.85); }"
+    ].join("\n");
+    document.head.appendChild(st);
+  })();
+
+  function installTransitionCleaner(doc) {
+    if (!doc || doc._r131TransClean) return;
+    doc._r131TransClean = true;
+    doc.addEventListener("click", function (ev) {
+      var t = ev.target && ev.target.closest ? ev.target.closest("#r100-nav .r100-item, .d13-view-pill, .gc-sp-btn, .r61-subnav button") : null;
+      if (!t) return;
+      /* Synchronously clear stale dropdowns & inactive conduct overlays so zero ghost frames render on room/perspective switch */
+      doc.querySelectorAll(".r61-dd.open, .r61-dd.is-open").forEach(function (dd) {
+        dd.classList.remove("open", "is-open");
+      });
+      var win = doc.defaultView || window;
+      var vs = win.__esseConductPlayer && win.__esseConductPlayer.videoState ? win.__esseConductPlayer.videoState() : null;
+      if (!vs || !vs.running) {
+        ["gc-ghost-ptr", "gc-spotlight", "gc-medallion"].forEach(function (id) {
+          var el = doc.getElementById(id);
+          if (el) el.hidden = true;
+        });
+      }
+      var rip = doc.getElementById("gc-click-ripple");
+      if (rip) rip.classList.remove("is-pop");
+    }, true);
+  }
+
+  function mountR131(doc) {
+    if (!doc) return;
+    ensureR131Css(doc);
+    exposeSandraPack(doc.defaultView);
+    mountSandraSurfaces(doc);
+    mountHeaderSpecialistPerspectives(doc);
+    attachVirtualVideoEngine(doc);
+    installTransitionCleaner(doc);
+  }
+
+  window.__mountR131 = mountR131;
+
+  var _r131Tries = 0;
+  var _r131Timer = setInterval(function () {
+    _r131Tries++;
+    try {
+      var frs = document.querySelectorAll("iframe");
+      for (var i = 0; i < frs.length; i++) {
+        var d = frs[i].contentDocument;
+        if (d && d.head && d.getElementById("app")) {
+          mountR131(d);
+          if (_r131Tries > 30) { clearInterval(_r131Timer); return; }
+        }
+      }
+    } catch (e) {}
+    if (_r131Tries > 180) clearInterval(_r131Timer);
+  }, 180);
 })();
 </script>
 
@@ -9357,6 +10213,7 @@
     try { if (typeof window.__mountR128 === "function") window.__mountR128(doc); } catch (e) {}
     try { if (typeof window.__mountR129 === "function") window.__mountR129(doc); } catch (e) {}
     try { if (typeof window.__mountR130 === "function") window.__mountR130(doc); } catch (e) {}
+    try { if (typeof window.__mountR131 === "function") window.__mountR131(doc); } catch (e) {}
   }
 
   var appF = document.getElementById("app");
