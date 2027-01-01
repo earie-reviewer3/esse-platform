@@ -5066,6 +5066,1200 @@
 })();
 </script>
 
+<script id="household-os-slice3-mm-pc-db-js">
+(function () {
+  "use strict";
+
+  var SLICE3_CSS = [
+    "@keyframes s3DashFlow { from { stroke-dashoffset: 24; } to { stroke-dashoffset: 0; } }",
+    "#persp-money-map, #persp-money-map-client, #persp-plan-corridor, #persp-plan-corridor-client, #persp-decision-board { " +
+      "margin-top: 14px; padding: 14px 16px; border-radius: 12px; " +
+      "background: linear-gradient(155deg, rgba(36,29,18,0.68) 0%, rgba(16,13,8,0.62) 100%); " +
+      "backdrop-filter: blur(18px) saturate(145%); -webkit-backdrop-filter: blur(18px) saturate(145%); " +
+      "border: 1px solid rgba(212,175,106,0.34); " +
+      "box-shadow: inset 0 1px 0 rgba(255,250,235,0.16), 0 8px 22px rgba(0,0,0,0.38); " +
+      "box-sizing: border-box; width: 100%; max-width: 100%; color: #ECE6DA; font-family: Inter, system-ui, sans-serif; }",
+    "body.d13-meeting-mode #persp-decision-board { display: none !important; }",
+    "body.d13-meeting-mode #persp-money-map .s3-adv-only { display: none !important; }",
+    ".s3-hdr { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-bottom: 10px; }",
+    ".s3-title-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }",
+    ".s3-kicker { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #D4AF6A; font-weight: 700; }",
+    ".s3-title { font-size: 15px; font-weight: 600; color: #F5EFE2; margin: 0; }",
+    ".s3-pill { font-size: 10.5px; font-weight: 600; color: #F3D999; background: rgba(184,134,11,0.22); border: 1px solid rgba(212,175,106,0.34); border-radius: 999px; padding: 3px 9px; white-space: nowrap; }",
+    ".s3-mm-svg { width: 100%; height: auto; display: block; margin-bottom: 10px; }",
+    ".s3-mm-flow { stroke-dasharray: 6 6; animation: s3DashFlow 1.8s linear infinite; }",
+    ".s3-mm-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }",
+    ".s3-mm-node { padding: 9px 10px; border-radius: 8px; background: rgba(14,11,7,0.62); border: 1px solid rgba(212,175,106,0.22); display: flex; flex-direction: column; gap: 4px; }",
+    ".s3-mm-lbl { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: #B8AA8F; }",
+    ".s3-mm-val { font-size: 15px; font-weight: 700; color: #F5EFE2; }",
+    ".s3-mm-sub { font-size: 11px; color: #CFC3AC; line-height: 1.3; }",
+    ".s3-mm-acts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }",
+    ".s3-btn { background: linear-gradient(180deg, rgba(212,175,106,0.24), rgba(154,115,24,0.24)); color: #FFF8E7; border: 1px solid rgba(212,175,106,0.48); border-radius: 7px; padding: 5px 9px; font-size: 11px; font-weight: 600; cursor: pointer; white-space: nowrap; }",
+    ".s3-btn:hover { background: rgba(212,175,106,0.38); }",
+    ".s3-btn.is-active { background: rgba(212,175,106,0.42); border-color: #F3D999; color: #FFFDF7; }",
+    ".s3-btn.is-refused { background: rgba(160,42,32,0.38); border-color: rgba(255,130,115,0.65); color: #FFD2CC; }",
+    ".s3-pc-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 12px; align-items: start; }",
+    ".s3-pc-box { padding: 10px 12px; border-radius: 9px; background: rgba(14,11,7,0.6); border: 1px solid rgba(212,175,106,0.22); }",
+    ".s3-pc-svg { width: 100%; height: auto; display: block; }",
+    ".s3-pc-marker { transition: transform 180ms ease; }",
+    ".s3-pc-toggles { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }",
+    ".s3-pc-table { width: 100%; border-collapse: collapse; font-size: 11.5px; }",
+    ".s3-pc-table td { padding: 5px 4px; border-bottom: 1px solid rgba(212,175,106,0.14); vertical-align: top; }",
+    ".s3-pc-table td:first-child { color: #B8AA8F; width: 42%; }",
+    ".s3-pc-table td:last-child { color: #F5EFE2; font-weight: 600; }",
+    ".s3-db-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }",
+    ".s3-db-card { padding: 11px 12px; border-radius: 9px; background: rgba(16,13,8,0.66); border: 1px solid rgba(212,175,106,0.22); display: flex; flex-direction: column; gap: 7px; box-sizing: border-box; }",
+    ".s3-db-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; }",
+    ".s3-db-id { font-size: 11px; font-weight: 700; color: #D4AF6A; letter-spacing: 0.05em; }",
+    ".s3-db-rec { font-size: 13px; font-weight: 600; color: #F5EFE2; line-height: 1.35; }",
+    ".s3-db-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 10px; font-size: 11px; }",
+    ".s3-db-f { background: rgba(10,8,5,0.52); border: 1px solid rgba(212,175,106,0.14); border-radius: 6px; padding: 5px 7px; line-height: 1.3; }",
+    ".s3-db-f small { display: block; font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.06em; color: #9F937D; margin-bottom: 1px; }",
+    ".s3-db-ba { padding: 6px 8px; border-radius: 6px; background: rgba(212,175,106,0.1); border: 1px solid rgba(212,175,106,0.24); font-size: 11.5px; color: #F5EFE2; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; align-items: center; }",
+    ".s3-db-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 2px; }",
+    ".s3-db-msg { font-size: 11px; color: #B9F6D2; min-height: 14px; }",
+    ".s3-db-msg.is-err { color: #FF9B8E; font-weight: 600; }",
+    "@media (max-width: 1140px) { " +
+      ".s3-mm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } " +
+      ".s3-pc-grid { grid-template-columns: 1fr; } " +
+      ".s3-db-grid { grid-template-columns: 1fr; } " +
+      ".s3-db-fields { grid-template-columns: 1fr; } }",
+    "@media (prefers-reduced-motion: reduce) { " +
+      ".s3-mm-flow { animation: none !important; } " +
+      ".s3-pc-marker { transition: none !important; } " +
+      "#persp-money-map *, #persp-money-map-client *, #persp-plan-corridor *, #persp-plan-corridor-client *, #persp-decision-board * { transition: none !important; animation: none !important; } }"
+  ].join("\n");
+
+  var SCENARIOS = {
+    retire65: {
+      id: "retire65",
+      label: "Baseline · Retire 65 (71%)",
+      readiness: "71% at age 65",
+      delta: "Baseline (▲ +$54,636 / +0.8% trailing 12m)",
+      allocation: "57.2% equity vs 42.0% target (+15.2 pts overweight)",
+      tax: "No rebalance tax event",
+      action: "Hold baseline plan; monitor equity corridor",
+      markerX: 210
+    },
+    retire66: {
+      id: "retire66",
+      label: "Retire 66 · 80% (+9 pts)",
+      readiness: "80% at age 66 (▲ +9 pts)",
+      delta: "+9 pts plan readiness (+1 yr contribution & deferral)",
+      allocation: "57.2% equity vs 42.0% target (+15.2 pts overweight)",
+      tax: "GAP (retirement tax bracket projection pending)",
+      action: "Defer retirement target by 12 months (Tier 0 preview)",
+      markerX: 305
+    },
+    closeDrift: {
+      id: "closeDrift",
+      label: "Close Equity Drift (-15.2 pts)",
+      readiness: "76% risk-adjusted corridor (on-band)",
+      delta: "-15.2 pts equity overweight (57.2% → 42.0% Rule of 100)",
+      allocation: "42.0% equity target restored",
+      tax: "GAP (custodial tax-lot feed pending)",
+      action: "Adviser proposes rebalance via Decision Board DB-01 (Tier 2)",
+      markerX: 268
+    }
+  };
+
+  function ensureSlice3Css(doc) {
+    if (!doc || !doc.head) return;
+    if (!doc.getElementById("slice3-os-css")) {
+      var st = doc.createElement("style");
+      st.id = "slice3-os-css";
+      st.textContent = SLICE3_CSS;
+      doc.head.appendChild(st);
+    }
+  }
+
+  function clickNavRoom(doc, roomName) {
+    var items = doc.querySelectorAll("#r100-nav .r100-item");
+    for (var i = 0; i < items.length; i++) {
+      var txt = (items[i].textContent || "").trim();
+      if (txt.toLowerCase().indexOf(roomName.toLowerCase()) !== -1) {
+        items[i].click();
+        return true;
+      }
+    }
+    return false;
+  }
+
+  function openSource(doc, key) {
+    var win = doc.defaultView || window;
+    if (win.__esseSpine && typeof win.__esseSpine.drillToSource === "function") {
+      if (win.__esseSpine.drillToSource(key || "nw_jones")) return true;
+    }
+    var el = doc.querySelector('[data-r64-fig="' + (key || "nw_jones") + '"], [data-r63-fig="nw_jones"]');
+    if (el) { el.click(); return true; }
+    return false;
+  }
+
+  function readFig(doc, key, fallback) {
+    var win = doc.defaultView || window;
+    try {
+      if (win.__esseSpine && typeof win.__esseSpine.getFigure === "function") {
+        var f = win.__esseSpine.getFigure(key);
+        if (f && f.display) return f.display;
+      }
+    } catch (e) {}
+    return fallback;
+  }
+
+  function renderMoneyMap(doc, host, id, isClient) {
+    if (!host) return;
+    var sec = doc.getElementById(id);
+    if (!sec) {
+      sec = doc.createElement("section");
+      sec.id = id;
+      sec.setAttribute("aria-label", isClient ? "Client Money Map" : "Household Money Map");
+      host.appendChild(sec);
+    }
+    if (sec.getAttribute("data-s3-mm") === "1") return;
+    sec.setAttribute("data-s3-mm", "1");
+
+    var nw = readFig(doc, "nw_jones", "$6,775,064");
+    var inc = readFig(doc, "annual_income", "$202,200");
+    var reNet = readFig(doc, "re_net_monthly", "+$5,859.78");
+    var reArr = readFig(doc, "re_arrears", "$924");
+    var srcLabel = isClient ? "Where this figure comes from →" : "Source Drawer →";
+
+    sec.innerHTML =
+      '<div class="s3-hdr">' +
+        '<div class="s3-title-wrap">' +
+          '<span class="s3-kicker">Money Map · Spine-Bound Whole-Wealth Flow</span>' +
+          '<h3 class="s3-title">' + (isClient ? 'Where your wealth sits &amp; how money flows' : 'Household Asset, Income &amp; Leak Map') + '</h3>' +
+        '</div>' +
+        '<span class="s3-pill">' + (isClient ? 'Partially Managed · Viewing Only' : 'HH-JONES-SAMPLE-001 · 5y Ledger') + '</span>' +
+      '</div>' +
+      '<svg class="s3-mm-svg" viewBox="0 0 860 112" preserveAspectRatio="xMidYMid meet" aria-label="Whole-wealth money flow diagram">' +
+        '<rect x="6" y="14" width="230" height="84" rx="10" fill="rgba(76,195,138,0.14)" stroke="rgba(76,195,138,0.55)"/>' +
+        '<text x="20" y="38" fill="#B9F6D2" font-size="11" font-weight="700">INCOME SOURCES</text>' +
+        '<text x="20" y="62" fill="#FFFFFF" font-size="15" font-weight="700">' + inc + '/yr</text>' +
+        '<text x="20" y="82" fill="#CFC3AC" font-size="11">RE Rent $8,800/mo · $17,325.62 obs</text>' +
+        '<path class="s3-mm-flow" d="M240,56 L306,56" stroke="#4CC38A" stroke-width="2.5" fill="none"/>' +
+        '<rect x="310" y="14" width="240" height="84" rx="10" fill="rgba(212,175,106,0.16)" stroke="rgba(212,175,106,0.58)"/>' +
+        '<text x="324" y="38" fill="#F3D999" font-size="11" font-weight="700">WHOLE-WEALTH HOLDINGS</text>' +
+        '<text x="324" y="62" fill="#FFFFFF" font-size="15" font-weight="700">' + nw + ' Net Worth</text>' +
+        '<text x="324" y="82" fill="#CFC3AC" font-size="11">$8,300,100 Assets − $1,525,036 Debt</text>' +
+        '<path class="s3-mm-flow" d="M554,56 L620,56" stroke="#D4AF6A" stroke-width="2.5" fill="none"/>' +
+        '<rect x="624" y="14" width="230" height="84" rx="10" fill="rgba(220,120,90,0.14)" stroke="rgba(220,140,105,0.52)"/>' +
+        '<text x="638" y="38" fill="#FFD2B8" font-size="11" font-weight="700">OUTFLOWS &amp; LEAKS</text>' +
+        '<text x="638" y="62" fill="#FFFFFF" font-size="15" font-weight="700">$2,940.22/mo · ' + reArr + ' Arrears</text>' +
+        '<text x="638" y="82" fill="#CFC3AC" font-size="11">RE Net ' + reNet + '/mo · Tax Drag: GAP</text>' +
+      '</svg>' +
+      '<div class="s3-mm-grid">' +
+        '<div class="s3-mm-node">' +
+          '<div class="s3-mm-lbl">Real Estate &amp; Mortgages</div>' +
+          '<div class="s3-mm-val">$7,320,000</div>' +
+          '<div class="s3-mm-sub">Mortgages $1,525,036 · Net ' + reNet + '/mo</div>' +
+          '<div class="s3-mm-acts">' +
+            '<button type="button" class="s3-btn" data-s3-src="nw_jones">' + srcLabel + '</button>' +
+            (isClient ? '' : '<button type="button" class="s3-btn s3-adv-only" data-s3-room="Real Estate Management">REM →</button>') +
+          '</div>' +
+        '</div>' +
+        '<div class="s3-mm-node">' +
+          '<div class="s3-mm-lbl">Investments &amp; External</div>' +
+          '<div class="s3-mm-val">$901,190</div>' +
+          '<div class="s3-mm-sub">Investments $751,190 · External $150,000</div>' +
+          '<div class="s3-mm-acts">' +
+            '<button type="button" class="s3-btn" data-s3-src="nw_jones">' + srcLabel + '</button>' +
+            (isClient ? '' : '<button type="button" class="s3-btn s3-adv-only" data-s3-room="Portfolio Management">Portfolio →</button>') +
+          '</div>' +
+        '</div>' +
+        '<div class="s3-mm-node">' +
+          '<div class="s3-mm-lbl">Digital Assets &amp; Cash</div>' +
+          '<div class="s3-mm-val">$78,910</div>' +
+          '<div class="s3-mm-sub">Digital $52,100 · Cash $26,810</div>' +
+          '<div class="s3-mm-acts">' +
+            '<button type="button" class="s3-btn" data-s3-src="nw_jones">' + srcLabel + '</button>' +
+            (isClient ? '' : '<button type="button" class="s3-btn s3-adv-only" data-s3-room="Digital Assets">DA →</button>') +
+          '</div>' +
+        '</div>' +
+        '<div class="s3-mm-node">' +
+          '<div class="s3-mm-lbl">Leaks &amp; Unconnected Feeds</div>' +
+          '<div class="s3-mm-val">' + reArr + ' Arrears</div>' +
+          '<div class="s3-mm-sub">RE-003 (3.5%) · Tax Drag: GAP</div>' +
+          '<div class="s3-mm-acts">' +
+            '<button type="button" class="s3-btn" data-s3-src="r70_income_monthly">' + srcLabel + '</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+
+    sec.querySelectorAll("button[data-s3-src]").forEach(function (b) {
+      b.onclick = function () { openSource(doc, b.getAttribute("data-s3-src")); };
+    });
+    sec.querySelectorAll("button[data-s3-room]").forEach(function (b) {
+      b.onclick = function () { clickNavRoom(doc, b.getAttribute("data-s3-room")); };
+    });
+  }
+
+  function renderPlanCorridor(doc, host, id, isClient) {
+    if (!host) return;
+    var sec = doc.getElementById(id);
+    if (!sec) {
+      sec = doc.createElement("section");
+      sec.id = id;
+      sec.setAttribute("aria-label", isClient ? "Client Plan Corridor" : "Household Plan Corridor");
+      host.appendChild(sec);
+    }
+    if (sec.getAttribute("data-s3-pc") === "1") return;
+    sec.setAttribute("data-s3-pc", "1");
+
+    var activeId = "retire65";
+    sec.innerHTML =
+      '<div class="s3-hdr">' +
+        '<div class="s3-title-wrap">' +
+          '<span class="s3-kicker">Plan Corridor · Trajectory &amp; Recovery</span>' +
+          '<h3 class="s3-title">' + (isClient ? 'Are we on track &amp; what moves the needle?' : 'Household Plan Corridor (Tier 0 Scenario Preview)') + '</h3>' +
+        '</div>' +
+        '<span class="s3-pill">Trailing 12m: ▲ +$54,636 (+0.8%)</span>' +
+      '</div>' +
+      '<div class="s3-pc-grid">' +
+        '<div class="s3-pc-box">' +
+          '<svg class="s3-pc-svg" viewBox="0 0 420 130" preserveAspectRatio="xMidYMid meet" aria-label="Plan corridor readiness band">' +
+            '<rect x="20" y="24" width="380" height="58" rx="8" fill="rgba(76,195,138,0.12)" stroke="rgba(76,195,138,0.4)"/>' +
+            '<text x="30" y="40" fill="#B9F6D2" font-size="10" font-weight="700">ON-TRACK TARGET CORRIDOR (75% – 90%)</text>' +
+            '<line x1="20" y1="96" x2="400" y2="96" stroke="rgba(212,175,106,0.35)" stroke-width="2"/>' +
+            '<text x="20" y="116" fill="#B8AA8F" font-size="10">50%</text>' +
+            '<text x="195" y="116" fill="#B8AA8F" font-size="10">71% Base</text>' +
+            '<text x="295" y="116" fill="#B9F6D2" font-size="10">80% (+9)</text>' +
+            '<text x="376" y="116" fill="#B8AA8F" font-size="10">95%</text>' +
+            '<g class="s3-pc-marker" data-s3-marker="1" transform="translate(210, 0)">' +
+              '<line x1="0" y1="22" x2="0" y2="98" stroke="#F3D999" stroke-width="2.5"/>' +
+              '<circle cx="0" cy="60" r="8" fill="#D4AF6A" stroke="#FFFDF7" stroke-width="2"/>' +
+            '</g>' +
+          '</svg>' +
+        '</div>' +
+        '<div class="s3-pc-box">' +
+          '<div class="s3-pc-toggles">' +
+            '<button type="button" class="s3-btn is-active" data-s3-scen="retire65">' + SCENARIOS.retire65.label + '</button>' +
+            '<button type="button" class="s3-btn" data-s3-scen="retire66">' + SCENARIOS.retire66.label + '</button>' +
+            '<button type="button" class="s3-btn" data-s3-scen="closeDrift">' + SCENARIOS.closeDrift.label + '</button>' +
+          '</div>' +
+          '<table class="s3-pc-table">' +
+            '<tr><td>Readiness</td><td data-s3-f="readiness"></td></tr>' +
+            '<tr><td>Plan Delta</td><td data-s3-f="delta"></td></tr>' +
+            '<tr><td>Risk Corridor</td><td data-s3-f="allocation"></td></tr>' +
+            '<tr><td>Tax Effect</td><td data-s3-f="tax"></td></tr>' +
+            '<tr><td>Next Step</td><td data-s3-f="action"></td></tr>' +
+          '</table>' +
+        '</div>' +
+      '</div>';
+
+    function applyScenario(sid) {
+      var sc = SCENARIOS[sid] || SCENARIOS.retire65;
+      activeId = sc.id;
+      sec.setAttribute("data-s3-active-scen", sc.id);
+      var mk = sec.querySelector('[data-s3-marker="1"]');
+      if (mk) mk.setAttribute("transform", "translate(" + sc.markerX + ", 0)");
+      sec.querySelectorAll("button[data-s3-scen]").forEach(function (b) {
+        b.classList.toggle("is-active", b.getAttribute("data-s3-scen") === sc.id);
+      });
+      ["readiness", "delta", "allocation", "tax", "action"].forEach(function (k) {
+        var td = sec.querySelector('[data-s3-f="' + k + '"]');
+        if (td) td.textContent = sc[k];
+      });
+    }
+
+    sec.querySelectorAll("button[data-s3-scen]").forEach(function (b) {
+      b.onclick = function () { applyScenario(b.getAttribute("data-s3-scen")); };
+    });
+    applyScenario(activeId);
+  }
+
+  function buildDecisionCards(doc) {
+    var win = doc.defaultView || window;
+    var paused = !!win.__d16EmergencyPaused;
+    var d16Label = paused ? "HALTED (Execution Hard-Refused)" : "NORMAL (52-Rule Gate Ready)";
+    return [
+      {
+        id: "DB-01",
+        tier: "Tier 2 · HITL-02",
+        rec: "Rebalance equity overweight towards Rule of 100 target corridor (42.0%)",
+        impact: "-15.2 pts equity drift",
+        urgency: "This Week",
+        confidence: "100% positions reconciled",
+        tax: "GAP (custodial tax-lot feed pending)",
+        cost: "GAP (execution fee schedule)",
+        compliance: "52-Rule PASS · D16 " + d16Label,
+        beforeAfter: "57.2% Equity → 42.0% Target",
+        sourceKey: "nw_jones",
+        d16Blocked: true,
+        actionLabel: paused ? "HARD REFUSED · D16 HALTED" : "Route to BD Trader (Tier 2) →",
+        actionKind: "bd"
+      },
+      {
+        id: "DB-02",
+        tier: "Two-Person · HITL-01",
+        rec: "Authorise monthly rental net cashflow transfer (+$5,859.78 net; $924 arrears check)",
+        impact: "Protects +$5,859.78/mo RE net",
+        urgency: "Immediate",
+        confidence: "100% Property Pro Books reconciled",
+        tax: "GAP (entity distribution split)",
+        cost: "$0 internal transfer",
+        compliance: "No Self-Approval · D16 " + d16Label,
+        beforeAfter: "Arrears $924 (3.5%) → $0 target",
+        sourceKey: "nw_jones",
+        d16Blocked: true,
+        actionLabel: paused ? "HARD REFUSED · D16 HALTED" : "Open Two-Person Queue →",
+        actionKind: "co"
+      },
+      {
+        id: "DB-03",
+        tier: "Tier 1 · HITL-04",
+        rec: "Sign off quarterly fiduciary review & prepare HH-JONES-SAMPLE-001 commitment pack",
+        impact: "+9 pts readiness review cadence",
+        urgency: "Quarterly",
+        confidence: "100% household graph",
+        tax: "N/A",
+        cost: "$0",
+        compliance: "Rule 204-2 (5y archive) · Allowed during D16",
+        beforeAfter: "2 reviews open → 1 signed",
+        sourceKey: "r73_kpi_reviews",
+        d16Blocked: false,
+        actionLabel: "Sign Off (Tier 1) & Log Proof →",
+        actionKind: "tier1"
+      },
+      {
+        id: "DB-04",
+        tier: "Tier 3 · HITL-03",
+        rec: "Remove stale digital-asset custody whitelist entry ($52,100 DA register)",
+        impact: "Tightens custody hygiene",
+        urgency: "This Week",
+        confidence: "100% DA custody register",
+        tax: "N/A",
+        cost: "$0",
+        compliance: "Type-to-Confirm Gate · D16 " + d16Label,
+        beforeAfter: "Entry active → Revoked (5y proof)",
+        sourceKey: "nw_jones",
+        d16Blocked: true,
+        actionLabel: paused ? "HARD REFUSED · D16 HALTED" : "Route to Digital Assets (Tier 3) →",
+        actionKind: "da"
+      },
+      {
+        id: "DB-05",
+        tier: "Compliance Exception · HITL-05",
+        rec: "Log case-authorised annual advisory attestation exception review (Rule 204-2)",
+        impact: "Preserves regulatory standing",
+        urgency: "Quarterly",
+        confidence: "100% 52-Rule Register",
+        tax: "N/A",
+        cost: "$0",
+        compliance: "CCO / Compliance Seat Reason Required",
+        beforeAfter: "Attestation Due → Case-Logged",
+        sourceKey: "nw_jones",
+        d16Blocked: false,
+        actionLabel: "Open Compliance Exceptions →",
+        actionKind: "co"
+      }
+    ];
+  }
+
+  function renderDecisionBoard(doc, host) {
+    if (!host) return;
+    var sec = doc.getElementById("persp-decision-board");
+    if (!sec) {
+      sec = doc.createElement("section");
+      sec.id = "persp-decision-board";
+      sec.setAttribute("aria-label", "Unified Decision Board");
+      host.appendChild(sec);
+    }
+
+    var win = doc.defaultView || window;
+    var paused = !!win.__d16EmergencyPaused;
+    var sig = paused ? "HALTED" : "NORMAL";
+    if (sec.getAttribute("data-s3-db-sig") === sig && sec.querySelector(".s3-db-card")) return;
+    sec.setAttribute("data-s3-db-sig", sig);
+
+    var cards = buildDecisionCards(doc);
+    var cardsHtml = cards.map(function (c) {
+      var refused = paused && c.d16Blocked;
+      var btnCls = refused ? "s3-btn is-refused" : "s3-btn";
+      return (
+        '<article class="s3-db-card" data-db-id="' + c.id + '">' +
+          '<div class="s3-db-top">' +
+            '<span class="s3-db-id">' + c.id + '</span>' +
+            '<span class="s3-pill">' + c.tier + '</span>' +
+          '</div>' +
+          '<div class="s3-db-rec">' + c.rec + '</div>' +
+          '<div class="s3-db-fields">' +
+            '<div class="s3-db-f"><small>Plan Impact</small>' + c.impact + '</div>' +
+            '<div class="s3-db-f"><small>Urgency</small>' + c.urgency + '</div>' +
+            '<div class="s3-db-f"><small>Confidence</small>' + c.confidence + '</div>' +
+            '<div class="s3-db-f"><small>Tax Effect</small>' + c.tax + '</div>' +
+            '<div class="s3-db-f"><small>Cost / Fee Impact</small>' + c.cost + '</div>' +
+            '<div class="s3-db-f"><small>Compliance Check</small>' + c.compliance + '</div>' +
+          '</div>' +
+          '<div class="s3-db-ba">' +
+            '<span><strong>Before / After:</strong> ' + c.beforeAfter + '</span>' +
+            '<button type="button" class="s3-btn" data-db-src="' + c.sourceKey + '">Source Drawer →</button>' +
+          '</div>' +
+          '<div class="s3-db-foot">' +
+            '<span class="s3-db-msg" data-db-msg="' + c.id + '"></span>' +
+            '<button type="button" class="' + btnCls + '" data-db-act="' + c.id + '">' + c.actionLabel + '</button>' +
+          '</div>' +
+        '</article>'
+      );
+    }).join("");
+
+    sec.innerHTML =
+      '<div class="s3-hdr">' +
+        '<div class="s3-title-wrap">' +
+          '<span class="s3-kicker">Decision Board · Ruled Tiers Only (No New Tiers)</span>' +
+          '<h3 class="s3-title">Unified Household Decision Queue (' + cards.length + ' items)</h3>' +
+        '</div>' +
+        '<span class="s3-pill">D16 Status: ' + sig + ' · 5y Proof Archive</span>' +
+      '</div>' +
+      '<div class="s3-db-grid">' + cardsHtml + '</div>';
+
+    sec.querySelectorAll("button[data-db-src]").forEach(function (b) {
+      b.onclick = function () { openSource(doc, b.getAttribute("data-db-src")); };
+    });
+
+    sec.querySelectorAll("button[data-db-act]").forEach(function (b) {
+      b.onclick = function () {
+        var cid = b.getAttribute("data-db-act");
+        var card = cards.find(function (x) { return x.id === cid; });
+        if (!card) return;
+        var msgEl = sec.querySelector('[data-db-msg="' + cid + '"]');
+        var isPausedNow = !!(doc.defaultView || window).__d16EmergencyPaused;
+        if (isPausedNow && card.d16Blocked) {
+          if (win.__esseSpine && typeof win.__esseSpine.postEvent === "function") {
+            win.__esseSpine.postEvent({
+              eventId: "EVT-D16-REFUSAL-" + cid + "-" + Date.now(),
+              eventType: "D16_REFUSAL",
+              domain: "DECISION_BOARD",
+              payload: { decisionId: cid, tier: card.tier, reason: "Emergency Pause active" }
+            });
+          }
+          if (msgEl) {
+            msgEl.className = "s3-db-msg is-err";
+            msgEl.textContent = "HARD REFUSED — Emergency Pause (D16) active (0 fills / 0 transfers)";
+          }
+          return;
+        }
+        if (card.actionKind === "tier1") {
+          if (win.__esseSpine && typeof win.__esseSpine.postEvent === "function") {
+            win.__esseSpine.postEvent({
+              eventId: "EVT-TIER1-SIGNOFF-" + cid + "-" + Date.now(),
+              eventType: "TIER1_ADVISER_SIGNOFF",
+              domain: "ADVISER",
+              payload: { decisionId: cid, tier: card.tier, retentionYears: 5 }
+            });
+          }
+          if (msgEl) {
+            msgEl.className = "s3-db-msg";
+            msgEl.textContent = "Tier 1 Adviser sign-off logged to 5y Spine archive";
+          }
+          openSource(doc, card.sourceKey);
+        } else if (card.actionKind === "bd") {
+          clickNavRoom(doc, "BD Trader Pro");
+        } else if (card.actionKind === "da") {
+          clickNavRoom(doc, "Digital Assets");
+        } else if (card.actionKind === "co") {
+          clickNavRoom(doc, "Compliance and Operation");
+        }
+      };
+    });
+  }
+
+  function mountSlice3(doc) {
+    if (!doc) return;
+    ensureSlice3Css(doc);
+    var hostA = doc.getElementById("persp-a-amm");
+    var hostB = doc.getElementById("persp-b-client");
+    if (hostA) {
+      renderMoneyMap(doc, hostA, "persp-money-map", false);
+      renderPlanCorridor(doc, hostA, "persp-plan-corridor", false);
+      renderDecisionBoard(doc, hostA);
+    }
+    if (hostB) {
+      renderMoneyMap(doc, hostB, "persp-money-map-client", true);
+      renderPlanCorridor(doc, hostB, "persp-plan-corridor-client", true);
+    }
+    var win = doc.defaultView || window;
+    win.__esseSlice3 = {
+      version: "slice3-r127",
+      refresh: function () {
+        if (hostA) renderDecisionBoard(doc, hostA);
+        return true;
+      },
+      getDecisions: function () { return buildDecisionCards(doc); }
+    };
+  }
+
+  window.__mountSlice3 = mountSlice3;
+
+  // Pre-inject CSS on iframe boot to avoid first-paint CLS
+  var _s3Tries = 0;
+  var _s3Timer = setInterval(function () {
+    _s3Tries++;
+    try {
+      var frs = document.querySelectorAll("iframe");
+      for (var i = 0; i < frs.length; i++) {
+        var d = frs[i].contentDocument;
+        if (d && d.head && d.getElementById("app")) {
+          ensureSlice3Css(d);
+          if (d.getElementById("persp-a-amm") || d.getElementById("persp-b-client")) {
+            mountSlice3(d);
+            if (d.getElementById("persp-a-amm")) {
+              clearInterval(_s3Timer);
+              return;
+            }
+          }
+        }
+      }
+    } catch (e) {}
+    if (_s3Tries > 160) clearInterval(_s3Timer);
+  }, 150);
+})();
+</script>
+
+<script id="household-os-r128-slice4-ops-gc1-js">
+(function () {
+  "use strict";
+
+  var CONDUCT_TASKS = [{"taskId":"GC-ADV-01","perspective":"A_ADVISER","roles":["Adviser (Maker)","REM Manager"],"goal":"Triage $924 Property Pro Books arrears from Today Queue to Real Estate Management","realSelectors":["#persp-today-queue button[data-td-action='TD-01']","#r71-rem-adopted"],"approvalTier":"Tier 0 (Nav/Inspect) / Tier 1 (Follow-up)","humanGateWall":null,"permittedModes":["SHOW_ME","GUIDE_ME","DO_IT_WITH_ME","DO_IT_FOR_ME"],"guideWording":{"clickThis":"Open REM \u2192 on Today row TD-01 ($924 arrears)","because":"RE-003 arrears (3.5% of $26,394 billed) threaten monthly RE net (+$5,859.78).","expect":"Real Estate Management opens with Property Pro Books reconciled totals.","proof":"Spine navigation + Source Drawer lineage ($7,320,000 / $8,800.00 / $2,940.22 / +$5,859.78 / $924)."},"sourceFigures":["r71_kpi_arrears","r64_pb_net","r71_donut_total"],"guideRef":"Guide-Ch01-AMM / Guide-Ch02-REM \u00b7 DW-05","status":"REGISTERED_LIVE_R126","nextAction":"Wire into r128 Conduct Registry"},{"taskId":"GC-ADV-02","perspective":"A_ADVISER","roles":["Adviser (Maker)"],"goal":"Trace Household Net Worth ($6,775,064) 3-click Source Drawer lineage","realSelectors":["[data-r63-fig='nw_jones']","#r63-source-back"],"approvalTier":"Tier 0 (Inspect)","humanGateWall":null,"permittedModes":["SHOW_ME","GUIDE_ME","DO_IT_WITH_ME","DO_IT_FOR_ME"],"guideWording":{"clickThis":"$6,775,064 headline Net Worth figure","because":"Every headline figure must reconcile component-by-component to origin records.","expect":"Source Drawer opens with tally ($8,300,100 assets \u2212 $1,525,036 debt = $6,775,064).","proof":"As-of date, sum check, and 5-year Spine event reference."},"sourceFigures":["nw_jones"],"guideRef":"Guide-Ch01-AMM \u00b7 DW-04","status":"REGISTERED_LIVE_R126","nextAction":"Wire into r128 Conduct Registry"},{"taskId":"GC-ADV-03","perspective":"A_ADVISER","roles":["Adviser (Maker)"],"goal":"Preview Retirement Scenario (Retire 65 \u00b7 71% \u2192 Retire 66 \u00b7 80% +9 pts)","realSelectors":["#persp-eff-65","#persp-eff-66"],"approvalTier":"Tier 0 (Reversible Preview)","humanGateWall":null,"permittedModes":["SHOW_ME","GUIDE_ME","DO_IT_WITH_ME","DO_IT_FOR_ME"],"guideWording":{"clickThis":"Retire 66 \u00b7 80% button in Decision Effects","because":"Compare 12-month deferral impact on household plan readiness.","expect":"Delta updates to \u25b2 +9 PTS \u00b7 80% (and moves Plan Corridor marker in r127).","proof":"Reversible Tier 0 preview logged; zero ledger mutation."},"sourceFigures":["r73_corr_65","r73_corr_66"],"guideRef":"Guide-Ch01-AMM \u00b7 DW-03","status":"REGISTERED_LIVE_R126","nextAction":"Wire into r128 Conduct Registry"},{"taskId":"GC-ADV-04","perspective":"A_ADVISER","roles":["Adviser (Maker)"],"goal":"Inspect Equity Overweight (+15.2 pts vs Rule of 100) in Portfolio Management","realSelectors":["#persp-today-queue button[data-td-action='TD-04']",".s5-ws"],"approvalTier":"Tier 0 (Inspect)","humanGateWall":null,"permittedModes":["SHOW_ME","GUIDE_ME","DO_IT_WITH_ME","DO_IT_FOR_ME"],"guideWording":{"clickThis":"Open Portfolio \u2192 on Today row TD-04","because":"Equities sit at 57.2% vs 42.0% Rule of 100 target (+15.2 pts).","expect":"Portfolio Management opens with Actual vs Target and Breakdown (Firm AUM excluded).","proof":"pm_drift_eq and nw_jones reconcile to Spine."},"sourceFigures":["pm_drift_eq","nw_jones","r73_kpi_investable"],"guideRef":"Guide-Ch05-PM \u00b7 DW-06","status":"REGISTERED_LIVE_R126","nextAction":"Wire into r128 Conduct Registry"},{"taskId":"GC-ADV-05","perspective":"A_ADVISER","roles":["Adviser (Maker)","BD Trader"],"goal":"Stage & Execute Trade in BD Trader Pro (Tier 2 Named Confirmation)","realSelectors":["#persp-today-queue button[data-td-action='TD-05']","button:has-text('Confirm and Send')"],"approvalTier":"Tier 2 (Named Confirmation \u00b7 HITL-02)","humanGateWall":"TIER_2_TRADE_AND_D16","permittedModes":["SHOW_ME","GUIDE_ME","DO_IT_WITH_ME"],"guideWording":{"clickThis":"Confirm and Send on staged ticket (human click required)","because":"Tier 2 trade execution requires named confirmation and live D16 check.","expect":"Named confirmation modal opens; double-submit blocked; refused if D16 HALTED.","proof":"ORDER_EXECUTED or D16_REFUSAL written to 5-year Spine archive."},"sourceFigures":["nw_jones","r73_kpi_investable"],"guideRef":"Guide-Ch03-BD \u00b7 DW-08 / DW-09","status":"REGISTERED_LIVE_R126","nextAction":"Enforce hard stop before Confirm in r128/r129"},{"taskId":"GC-ADV-06","perspective":"A_ADVISER","roles":["Adviser (Maker)","Custody Operator"],"goal":"Remove Stale Digital Asset Custody Record (Tier 3 Type-to-Confirm)","realSelectors":["#r100-nav","button:has-text('Remove custody record')","#r61-type-confirm"],"approvalTier":"Tier 3 (Type-to-Confirm \u00b7 HITL-03)","humanGateWall":"TIER_3_DESTRUCTIVE_AND_D16","permittedModes":["SHOW_ME","GUIDE_ME","DO_IT_WITH_ME"],"guideWording":{"clickThis":"Remove custody record \u2192 human types exact confirmation phrase","because":"Destructive custody changes require irreversible Tier 3 verification.","expect":"Type-to-confirm modal opens; Conduct pauses for human input.","proof":"CUSTODY_DESTRUCTIVE_REQUEST logged to 5-year Spine archive."},"sourceFigures":["da_tokens","da_custody"],"guideRef":"Guide-Ch04-DA \u00b7 DW-07","status":"REGISTERED_LIVE_R126","nextAction":"Enforce hard stop at typed input"},{"taskId":"GC-ADV-07","perspective":"A_ADVISER","roles":["Adviser (Maker)"],"goal":"Review & Sign Off Quarterly Client Commitment (TD-02 / DB-03)","realSelectors":["#persp-today-queue button[data-td-action='TD-02']","#persp-decision-board button[data-db-act='DB-03']"],"approvalTier":"Tier 1 (Adviser-Signed \u00b7 HITL-04)","humanGateWall":"SIGNED_COMMITMENT","permittedModes":["SHOW_ME","GUIDE_ME","DO_IT_WITH_ME"],"guideWording":{"clickThis":"Open Source \u2192 on TD-02 (or Sign Off on Decision Board DB-03 in r127)","because":"Fiduciary review cadence requires explicit Adviser sign-off.","expect":"Source Drawer opens; Adviser sign-off logs TIER1_ADVISER_SIGNOFF.","proof":"5-year Spine archive event + review counter provenance."},"sourceFigures":["r73_kpi_reviews"],"guideRef":"Guide-Ch01-AMM \u00b7 DW-03","status":"REGISTERED_LIVE_R126","nextAction":"Enforce hard stop at sign-off click"},{"taskId":"GC-ADV-08","perspective":"A_ADVISER","roles":["Adviser (Maker)"],"goal":"Switch Between Adviser View and Client View","realSelectors":["#d13-view-client","#persp-preview-client","#d13-view-adviser","#persp-back-adviser"],"approvalTier":"Tier 0 (Reversible View Switch)","humanGateWall":null,"permittedModes":["SHOW_ME","GUIDE_ME","DO_IT_WITH_ME","DO_IT_FOR_ME"],"guideWording":{"clickThis":"Client view pill in header (or Preview as client \u2192)","because":"Inspect the exact household record through Perspective B plain English.","expect":"Client room loads with identical $6,775,064 NW and Viewing Only default.","proof":"Perspective switch preserves household HH-JONES-SAMPLE-001."},"sourceFigures":["nw_jones","r70_income_monthly"],"guideRef":"Guide-Ch01-AMM / Guide-Ch09-CLIENT \u00b7 DW-02","status":"REGISTERED_LIVE_R126","nextAction":"Wire into r128 Conduct Registry"},{"taskId":"GC-ADV-09","perspective":"A_ADVISER","roles":["Adviser (Maker)"],"goal":"Expand / Collapse Today Operational Queue","realSelectors":["#persp-today-toggle"],"approvalTier":"Tier 0 (Reversible UI)","humanGateWall":null,"permittedModes":["SHOW_ME","GUIDE_ME","DO_IT_WITH_ME","DO_IT_FOR_ME"],"guideWording":{"clickThis":"Collapse queue \u25b4 / Expand queue \u25be","because":"Manage workstation density without hiding summary bucket counts.","expect":"Queue rows toggle smoothly with 0px overflow.","proof":"UI state toggles cleanly; summary counts remain visible."},"sourceFigures":["r71_kpi_arrears","r73_kpi_reviews"],"guideRef":"Guide-Ch01-AMM","status":"REGISTERED_LIVE_R126","nextAction":"Wire into r128 Conduct Registry"},{"taskId":"GC-ADV-10","perspective":"A_ADVISER","roles":["Adviser (Maker)"],"goal":"Inspect Household Money Map & Close-Drift Scenario (r127 Slice 3)","realSelectors":["#persp-money-map button[data-s3-src='nw_jones']","#persp-plan-corridor button[data-s3-scen='closeDrift']"],"approvalTier":"Tier 0 (Reversible Preview)","humanGateWall":null,"permittedModes":["SHOW_ME","GUIDE_ME","DO_IT_WITH_ME","DO_IT_FOR_ME"],"guideWording":{"clickThis":"Close Equity Drift (-15.2 pts) in Plan Corridor","because":"Evaluate restoring equity weight from 57.2% to 42.0% Rule of 100 target.","expect":"Corridor marker moves to 76% risk-adjusted band; Tax Effect displays GAP.","proof":"Tier 0 preview; zero ledger mutation."},"sourceFigures":["nw_jones","pm_drift_eq"],"guideRef":"Guide-Ch01-AMM (r127)","status":"QUEUED_R127","nextAction":"Activates on r127 filing"},{"taskId":"GC-ADV-11","perspective":"A_ADVISER","roles":["Adviser (Maker)","Tax Ops"],"goal":"Execute Automated Tax-Loss Harvesting (Custodial Tax-Lot Feed)","realSelectors":[],"approvalTier":"Tier 2 (Trade) + Tax-Lot Feed","humanGateWall":"TIER_2_TRADE_AND_D16","permittedModes":[],"guideWording":{"clickThis":"GAP \u2014 custodial tax-lot feed not yet connected","because":"Tax-lot splits cannot be fabricated without live custodial feed.","expect":"GAP badge displayed with explicit reason.","proof":"Recorded in GAP register (GAP-OPS-01)."},"sourceFigures":[],"guideRef":"Guide-Ch05-PM","status":"GAP","nextAction":"Connect custodial tax-lot feed; keep GAP label until connected"},{"taskId":"GC-CLI-01","perspective":"B_CLIENT","roles":["Client (View Only)"],"goal":"Review Whole Wealth in Plain English (5 Questions & Today Summary)","realSelectors":["#persp-b-client","#persp-today-client"],"approvalTier":"Tier 0 (Viewing Only)","humanGateWall":"CLIENT_VIEWING_ONLY","permittedModes":["SHOW_ME","GUIDE_ME","DO_IT_WITH_ME","DO_IT_FOR_ME"],"guideWording":{"clickThis":"Review cards 1\u20135 and plain-English Today summary","because":"Confirm net worth ($6,775,064), on-track status (71% \u2192 80%), and adviser actions.","expect":"Viewing-only banner active; zero trade/transfer buttons enabled.","proof":"Exact figure parity with Adviser Perspective A."},"sourceFigures":["nw_jones","r70_income_monthly","pm_change"],"guideRef":"Guide-Ch09-CLIENT \u00b7 DW-12","status":"REGISTERED_LIVE_R126","nextAction":"Wire into r128 Conduct Registry"},{"taskId":"GC-CLI-02","perspective":"B_CLIENT","roles":["Client (View Only)"],"goal":"Open 'Where this figure comes from' Source Drawer","realSelectors":["#persp-today-client button[data-td-client-source]","[data-r63-fig='nw_jones']"],"approvalTier":"Tier 0 (Viewing Only)","humanGateWall":"CLIENT_VIEWING_ONLY","permittedModes":["SHOW_ME","GUIDE_ME","DO_IT_WITH_ME","DO_IT_FOR_ME"],"guideWording":{"clickThis":"Where this figure comes from \u2192","because":"Verify every figure in plain English back to its household record.","expect":"Source Drawer opens with disguised identifiers and sum check.","proof":"Same Universal Source Thread as Adviser A; viewing-only preserved."},"sourceFigures":["nw_jones"],"guideRef":"Guide-Ch09-CLIENT \u00b7 DW-14","status":"REGISTERED_LIVE_R126","nextAction":"Wire into r128 Conduct Registry"},{"taskId":"GC-CLI-03","perspective":"B_CLIENT","roles":["Client"],"goal":"Inspect Management-Type Boundaries (Partially / Fully / Unmanaged)","realSelectors":["#persp-b-state-note","#persp-b-next-act"],"approvalTier":"Tier 0 / Self-Directed Ack (Unmanaged Only)","humanGateWall":"CLIENT_VIEWING_ONLY","permittedModes":["SHOW_ME","GUIDE_ME"],"guideWording":{"clickThis":"Management-type pills (Partially Managed / Fully Managed / Unmanaged)","because":"Demonstrates viewing-only lock in Partially/Fully Managed vs self-directed ack in Unmanaged.","expect":"Action button stays disabled in Partially/Fully Managed; unlocks only in Unmanaged.","proof":"Permission boundary enforced by window.__r60ServiceModel."},"sourceFigures":["nw_jones"],"guideRef":"Guide-Ch09-CLIENT \u00b7 DW-13","status":"REGISTERED_LIVE_R126","nextAction":"Enforce Viewing-Only wall in Conduct"},{"taskId":"GC-CLI-04","perspective":"B_CLIENT","roles":["Client (View Only)"],"goal":"Explore Client Money Map & Plan Corridor Scenarios (r127 Slice 3)","realSelectors":["#persp-money-map-client button[data-s3-src='nw_jones']","#persp-plan-corridor-client button[data-s3-scen='retire66']"],"approvalTier":"Tier 0 (Viewing Only)","humanGateWall":"CLIENT_VIEWING_ONLY","permittedModes":["SHOW_ME","GUIDE_ME","DO_IT_WITH_ME","DO_IT_FOR_ME"],"guideWording":{"clickThis":"Retire 66 \u00b7 80% (+9 pts) in Client Plan Corridor","because":"See how 12 months extra deferral moves the household into the target corridor.","expect":"Marker slides smoothly (instant under reduced-motion); zero trade actions shown.","proof":"Plain-English Tier 0 preview; viewing-only preserved."},"sourceFigures":["nw_jones","r73_corr_65","r73_corr_66"],"guideRef":"Guide-Ch09-CLIENT (r127)","status":"QUEUED_R127","nextAction":"Activates on r127 filing"},{"taskId":"GC-OPS-01","perspective":"C_OPERATIONS","roles":["CCO / Compliance","Operations","BD Trader"],"goal":"Engage, Verify & Lift Global Emergency Pause (D16)","realSelectors":[".d16-pause-pill","#d16-pause-confirm","#d16-resume-btn"],"approvalTier":"Tier 2 (Global Halt Control \u00b7 D16)","humanGateWall":"EMERGENCY_PAUSE_D16","permittedModes":["SHOW_ME","GUIDE_ME","DO_IT_WITH_ME"],"guideWording":{"clickThis":"Emergency Pause pill \u2192 human confirms halt in #d16-pause-confirm","because":"Immediately halts new orders, modifications, and money-out while keeping Cancel allowed.","expect":"BD Trader Pro & Decision Board hard-refuse execution (0 fills); resume restores normal.","proof":"EMERGENCY_PAUSE_ENGAGED / D16_REFUSAL / LIFTED logged to 5y Spine archive."},"sourceFigures":["r66_exit_retention"],"guideRef":"Guide-Ch06-CO / Guide-Ch03-BD \u00b7 DW-11","status":"REGISTERED_LIVE_R126","nextAction":"Enforce hard stop at confirm & resume"},{"taskId":"GC-OPS-02","perspective":"C_OPERATIONS","roles":["Compliance Checker","Operations Admin"],"goal":"Review 52-Rule Register & Two-Person Maker-Checker Queue","realSelectors":["#persp-today-queue button[data-td-action='TD-03']","#r102-cmp-workspace","#r67-co-reg"],"approvalTier":"Two-Person Dual Approval (HITL-01 \u00b7 No Self-Approval)","humanGateWall":"TWO_PERSON_AND_MAKER_CHECKER","permittedModes":["SHOW_ME","GUIDE_ME","DO_IT_WITH_ME"],"guideWording":{"clickThis":"Open Compliance \u2192 on TD-03 \u2192 inspect 52-Rule Register & Checker Queue","because":"Money-out and attestations require distinct Maker and Checker seats.","expect":"Compliance workspace opens showing Firm AUM ($485,000,000) and dual-approval queue.","proof":"Self-approval blocked; distinct Checker ID recorded for 5 years."},"sourceFigures":["r66_exit_retention","r66_exit_progress"],"guideRef":"Guide-Ch06-CO \u00b7 DW-10","status":"REGISTERED_LIVE_R126","nextAction":"Enforce distinct-Checker wall"},{"taskId":"GC-OPS-03","perspective":"C_OPERATIONS","roles":["CCO / Compliance Officer"],"goal":"Log Case-Authorised Compliance Exception (HITL-05)","realSelectors":["#r102-cmp-workspace","#persp-ops-decision-board button[data-opd-act='OPD-02']"],"approvalTier":"Case-Authorised Compliance Exception (HITL-05)","humanGateWall":"COMPLIANCE_EXCEPTION","permittedModes":["SHOW_ME","GUIDE_ME"],"guideWording":{"clickThis":"Exception log in Compliance / OPD-02 (human enters mandatory written reason)","because":"Compliance exceptions require CCO/Compliance seat and logged justification.","expect":"Conduct pauses for written reason; posts COMPLIANCE_EXCEPTION_LOGGED.","proof":"Case ID, reason, seat, and timestamp retained 5 years."},"sourceFigures":["r66_exit_retention"],"guideRef":"Guide-Ch06-CO \u00b7 DW-10","status":"QUEUED_R128","nextAction":"Wire OPD-02 in r128 Perspective C"},{"taskId":"GC-OPS-04","perspective":"C_OPERATIONS","roles":["Operations","Audit","Accounting"],"goal":"Switch to Perspective C (Operations) & Inspect Today / Service Map / Control Corridor / 5y Audit Stream","realSelectors":["#d13-view-operations","#persp-c-ops","#persp-ops-today","#persp-ops-service-map","#persp-ops-control-corridor","#s4-spine-co"],"approvalTier":"Tier 0 (Inspect)","humanGateWall":null,"permittedModes":["SHOW_ME","GUIDE_ME","DO_IT_WITH_ME","DO_IT_FOR_ME"],"guideWording":{"clickThis":"Operations view pill in New Header","because":"Filter Admin, Compliance, Audit, and Accounting through one Operations lens over the Spine.","expect":"Perspective C mounts with Operations Today heat map, Service Map, Control Corridor dials, and 5y Audit Timeline.","proof":"Live window.__esseSpine.getEvents() stream + Firm AUM ($485,000,000) Ops-only visibility."},"sourceFigures":["r66_exit_retention","r64_pb_net","r71_kpi_arrears"],"guideRef":"Guide-Ch06-CO (r128)","status":"QUEUED_R128","nextAction":"Build in r128 Slice 4 + Perspective C"},{"taskId":"GC-OPS-05","perspective":"C_OPERATIONS","roles":["Operations Accounting"],"goal":"Post Verified Property Pro Books Arrears Reconciliation Proof (OPD-03)","realSelectors":["#persp-ops-decision-board button[data-opd-act='OPD-03']"],"approvalTier":"Tier 1 (Accounting Posting)","humanGateWall":"SIGNED_COMMITMENT","permittedModes":["SHOW_ME","GUIDE_ME","DO_IT_WITH_ME"],"guideWording":{"clickThis":"Post Accounting Proof on OPD-03 (human confirms)","because":"Records verified follow-up against RE-003 $924 arrears in the 5-year Spine ledger.","expect":"RE_LEDGER_POSTED event appears immediately in Compliance 5y Audit Timeline.","proof":"Spine event ID + Property Pro Books sum check."},"sourceFigures":["r71_kpi_arrears","r64_pb_inflow","r64_pb_outflow","r64_pb_net"],"guideRef":"Guide-Ch02-REM / Guide-Ch06-CO (r128)","status":"QUEUED_R128","nextAction":"Build in r128 Perspective C"},{"taskId":"GC-OPS-06","perspective":"C_OPERATIONS","roles":["Compliance","Audit"],"goal":"Export Regulator Examination Bundle (PDF/CSV) & Firm ADV/Form CRS Automated Calendar","realSelectors":[],"approvalTier":"Two-Person (Filing) / Tier 0 (Export)","humanGateWall":"TWO_PERSON_AND_MAKER_CHECKER","permittedModes":[],"guideWording":{"clickThis":"GAP \u2014 automated ADV/CRS calendar dates & binary bundle export pending","because":"Do not fabricate regulatory filing dates or mock PDF exports.","expect":"Grey GAP badge with explicit reason (GAP-OPS-02 / GAP-OPS-03).","proof":"Rule 204-2 live; unseeded dates explicitly marked GAP."},"sourceFigures":[],"guideRef":"Guide-Ch06-CO","status":"GAP","nextAction":"Seed official firm regulatory calendar & export pipeline"},{"taskId":"GC-MTG-01","perspective":"MEETING_SHARED","roles":["Adviser (Host)","Client (Viewer)"],"goal":"Engage Client-Safe Meeting Mode (Hide Internal Holds & Ops) & Exit Cleanly","realSelectors":["#d13-view-meeting","#persp-today-meeting","#d13-mb-exit"],"approvalTier":"Tier 0 (Reversible Mode Switch)","humanGateWall":null,"permittedModes":["SHOW_ME","GUIDE_ME","DO_IT_WITH_ME","DO_IT_FOR_ME"],"guideWording":{"clickThis":"Meeting mode pill in header \u2192 Exit Meeting Mode when finished","because":"Presents whole-wealth view cleanly while hiding maker/checker, compliance holds, and Ops internals.","expect":"#persp-today-queue, #persp-decision-board, and #persp-c-ops hide; #persp-today-meeting appears.","proof":"Zero internal maker/checker or Firm AUM leaks during Meeting Mode."},"sourceFigures":["nw_jones","r70_income_monthly"],"guideRef":"Guide-Ch01-AMM \u00b7 DW-02","status":"REGISTERED_LIVE_R126","nextAction":"Wire into r128 Conduct Registry"},{"taskId":"GC-MTG-02","perspective":"MEETING_SHARED","roles":["Adviser (Host)","Client (Viewer)"],"goal":"Present Shared Money Map & Plan Corridor Scenarios Live in Meeting Mode (r127)","realSelectors":["#d13-view-meeting","#persp-money-map","#persp-plan-corridor button[data-s3-scen='retire66']"],"approvalTier":"Tier 0 (Reversible Preview)","humanGateWall":null,"permittedModes":["SHOW_ME","GUIDE_ME","DO_IT_WITH_ME","DO_IT_FOR_ME"],"guideWording":{"clickThis":"Retire 66 \u00b7 80% (+9 pts) while in Meeting mode","because":"Walk the client visually through recovery scenarios without exposing internal desk controls.","expect":"Money Map room-jump buttons stay hidden; Plan Corridor marker moves to 80%.","proof":"Shared A/B figures identical to Spine."},"sourceFigures":["nw_jones","r73_corr_65","r73_corr_66"],"guideRef":"Guide-Ch01-AMM / Guide-Ch09-CLIENT (r127)","status":"QUEUED_R127","nextAction":"Activates on r127 filing"},{"taskId":"GC-MTG-03","perspective":"MEETING_SHARED","roles":["Adviser (Host)"],"goal":"Capture Live Meeting Note Directly Into 5-Year Spine Event Log","realSelectors":[],"approvalTier":"Tier 1 (Adviser Note)","humanGateWall":"SIGNED_COMMITMENT","permittedModes":[],"guideWording":{"clickThis":"GAP \u2014 inline Meeting Mode note composer not yet built","because":"Meeting notes currently log via Adviser follow-up store rather than inline Meeting composer.","expect":"Named GAP until Meeting note composer ships.","proof":"Tracked in Blueprint Section 3."},"sourceFigures":[],"guideRef":"Blueprint \u00a73","status":"GAP","nextAction":"Add inline Meeting note composer in post-r128 slice"}];
+  var SOURCE_ENTRIES = [{"entryId":"nw_jones","sourceAttr":"data-r63-fig","kind":"figure","rooms":["Adviser","PM","Client","Meeting"],"ruledValue":"$6,775,064","chainType":"NET_WORTH","drillLevels":["Headline Net Worth ($6,775,064)","Assets $8,300,100 \u2212 Mortgages $1,525,036","RE $7,320,000 + Inv $751,190 + Ext $150,000 + DA $52,100 + Cash $26,810","Property Pro Books / Custodial Valuations / 5y Spine Ledger"],"sumCheck":"$8,300,100 \u2212 $1,525,036 = $6,775,064","asOf":"2026-11-30 / 1,825d Spine","disguisedIdentifiers":true,"status":"DRILL_LIVE_R126","nextAction":"Add multi-level reverse trace breadcrumb in r128"},{"entryId":"client_fees","sourceAttr":"data-r63-fig","kind":"figure","rooms":["Adviser","Client"],"ruledValue":"Advisory fee schedule","chainType":"EXPENSE","drillLevels":["Headline Fee","Payee (Disguised Adviser Firm)","Fee Schedule / Invoice","Purpose (Advisory)","Maker-Checker","Ledger Posting"],"sumCheck":"Fee bps \u00d7 managed base (GAP for live billing invoice PDF)","asOf":"2026-11-30 / 1,825d Spine","disguisedIdentifiers":true,"status":"DRILL_LIVE_R126","nextAction":"Attach invoice PDF or keep explicit GAP"},{"entryId":"pm_drift_eq","sourceAttr":"data-r63-fig","kind":"figure","rooms":["Adviser","PM"],"ruledValue":"+15.2 pts (57.2% vs 42.0%)","chainType":"TRADE","drillLevels":["Drift Headline (+15.2 pts)","Actual Equity 57.2% vs Rule of 100 Target 42.0%","Account Holdings Breakdown","Valuation Snapshot (EsseDataset5Y)"],"sumCheck":"57.2% \u2212 42.0% = +15.2 pts","asOf":"2026-11-30 / 1,825d Spine","disguisedIdentifiers":true,"status":"DRILL_LIVE_R126","nextAction":"Link directly to DB-01 rebalance preview"},{"entryId":"amm_fee","sourceAttr":"data-r63-fig","kind":"figure","rooms":["Adviser"],"ruledValue":"Adviser billing schedule","chainType":"EXPENSE","drillLevels":["Adviser Fee Headline","Schedule / Period","Fee Calculation","Billing Ledger (esse.amm-billing.v1)"],"sumCheck":"Reconciles to managed accounts","asOf":"2026-11-30 / 1,825d Spine","disguisedIdentifiers":true,"status":"DRILL_LIVE_R126","nextAction":"Verify reverse trace in r128"},{"entryId":"pm_change","sourceAttr":"data-r63-fig","kind":"figure","rooms":["Adviser","PM","Client","Meeting"],"ruledValue":"\u25b2 +$54,636 (+0.8%)","chainType":"NET_WORTH","drillLevels":["12m Change (+$54,636 / +0.8%)","Current $6,775,064 \u2212 Prior $6,720,428","Inflows $17,325.62 \u2212 Outflows $4,166.88 + Valuation Delta","1,825-day EsseDataset5Y"],"sumCheck":"$6,775,064 \u2212 $6,720,428 = +$54,636 (+0.81%)","asOf":"2026-11-30 / 1,825d Spine","disguisedIdentifiers":true,"status":"DRILL_LIVE_R126","nextAction":"Add sparkline click-to-thread in r128"},{"entryId":"amm_cash","sourceAttr":"data-r63-fig","kind":"figure","rooms":["Adviser","Client"],"ruledValue":"$26,810","chainType":"NET_WORTH","drillLevels":["Cash Balance ($26,810)","Cash Account (Disguised)","Recent Cashflow Postings","Ledger Statement (GAP for live bank feed)"],"sumCheck":"Part of $8,300,100 Total Assets","asOf":"2026-11-30 / 1,825d Spine","disguisedIdentifiers":true,"status":"DRILL_LIVE_R126","nextAction":"Label live bank feed GAP explicitly"},{"entryId":"rem_occ","sourceAttr":"data-r63-fig","kind":"figure","rooms":["REM","Operations"],"ruledValue":"93.3% (14/15 units)","chainType":"RENT","drillLevels":["Occupancy 93.3%","6 Properties (RE-001..RE-006)","14 Occupied / 15 Total Units","Active Lease Roster (Property Pro Books)"],"sumCheck":"14 \u00f7 15 = 93.33%","asOf":"2026-11-30 / 1,825d Spine","disguisedIdentifiers":true,"status":"DRILL_LIVE_R126","nextAction":"Link to Property Skyline lit windows in r128"},{"entryId":"da_tokens","sourceAttr":"data-r63-fig","kind":"figure","rooms":["DA","Adviser","Client"],"ruledValue":"5,000 CORAL ($52,100)","chainType":"CUSTODY","drillLevels":["Digital Assets ($52,100)","5,000 CORAL Tokens","Custody Account & Whitelist","DA Ledger (esse.tokenization.v2)"],"sumCheck":"Part of $8,300,100 Total Assets","asOf":"2026-11-30 / 1,825d Spine","disguisedIdentifiers":true,"status":"DRILL_LIVE_R126","nextAction":"Bind to #s4-spine-da parity bar in r128"},{"entryId":"da_custody","sourceAttr":"data-r63-fig","kind":"figure","rooms":["DA","Operations"],"ruledValue":"Cold-Storage Whitelist Posture","chainType":"CUSTODY","drillLevels":["Custody Posture","Whitelisted Addresses (Disguised)","Tier 3 Destructive Gate History","5y Spine Custody Archive"],"sumCheck":"100% whitelisted","asOf":"2026-11-30 / 1,825d Spine","disguisedIdentifiers":true,"status":"DRILL_LIVE_R126","nextAction":"Link to Unlock Chain in r128"},{"entryId":"da_howey","sourceAttr":"data-r63-fig","kind":"figure","rooms":["DA","Compliance"],"ruledValue":"DA-10 Classification Verdict","chainType":"COMPLIANCE","drillLevels":["DA-10 Gate Verdict","52-Rule Register Check","Compliance Sign-Off / Exception Log","5y Rule 204-2 Archive"],"sumCheck":"Gate verdict PASS / Review","asOf":"2026-11-30 / 1,825d Spine","disguisedIdentifiers":true,"status":"DRILL_LIVE_R126","nextAction":"Link to Perspective C Control Corridor"},{"entryId":"r73_kpi_investable","sourceAttr":"data-r64-fig","kind":"figure","rooms":["Adviser","PM"],"ruledValue":"$1,975,800","chainType":"NET_WORTH","drillLevels":["Investable Assets","Managed + Liquid Accounts","EsseDataset5Y"],"sumCheck":"Investable subset of $6,775,064 NW","asOf":"2026-11-30 / 1,825d Spine","disguisedIdentifiers":true,"status":"DRILL_LIVE_R126","nextAction":"Preserve & add reverse-trace breadcrumb in r128"},{"entryId":"r73_kpi_reviews","sourceAttr":"data-r64-fig","kind":"figure","rooms":["Adviser","Operations"],"ruledValue":"2 open reviews","chainType":"COMPLIANCE","drillLevels":["Open Reviews","HH-JONES-SAMPLE-001 Schedule","Fiduciary Cadence","5y Archive"],"sumCheck":"2 open quarterly items","asOf":"2026-11-30 / 1,825d Spine","disguisedIdentifiers":true,"status":"DRILL_LIVE_R126","nextAction":"Preserve & add reverse-trace breadcrumb in r128"},{"entryId":"r73_flow_y","sourceAttr":"data-r64-fig","kind":"figure","rooms":["Adviser","Client"],"ruledValue":"Annual cashflow series (3)","chainType":"EARNED_INCOME","drillLevels":["Annual Flow","Payer (Disguised)","Period","Gross/Deductions/Net","Posting"],"sumCheck":"Reconciles to $202,200/yr","asOf":"2026-11-30 / 1,825d Spine","disguisedIdentifiers":true,"status":"DRILL_LIVE_R126","nextAction":"Preserve & add reverse-trace breadcrumb in r128"},{"entryId":"r73_traj_","sourceAttr":"data-r64-fig","kind":"figure","rooms":["Adviser","Client"],"ruledValue":"Plan trajectory series","chainType":"NET_WORTH","drillLevels":["Trajectory","1,825-day Dataset","Goal Assumptions","Corridor Band"],"sumCheck":"71% base \u2192 80% (+9 pts)","asOf":"2026-11-30 / 1,825d Spine","disguisedIdentifiers":true,"status":"DRILL_LIVE_R126","nextAction":"Preserve & add reverse-trace breadcrumb in r128"},{"entryId":"r73_corr_band","sourceAttr":"data-r64-fig","kind":"figure","rooms":["Adviser","Client","Meeting"],"ruledValue":"75%\u201390% target band","chainType":"NET_WORTH","drillLevels":["Target Corridor","Plan Rules","Milestone Assumptions"],"sumCheck":"On-track band 75%\u201390%","asOf":"2026-11-30 / 1,825d Spine","disguisedIdentifiers":true,"status":"DRILL_LIVE_R126","nextAction":"Preserve & add reverse-trace breadcrumb in r128"},{"entryId":"r73_corr_65","sourceAttr":"data-r64-fig","kind":"figure","rooms":["Adviser","Client","Meeting"],"ruledValue":"71% at age 65","chainType":"NET_WORTH","drillLevels":["Retire 65 Readiness","Cashflow + NW Projection","Plan Ledger"],"sumCheck":"Baseline 71%","asOf":"2026-11-30 / 1,825d Spine","disguisedIdentifiers":true,"status":"DRILL_LIVE_R126","nextAction":"Preserve & add reverse-trace breadcrumb in r128"},{"entryId":"r73_corr_66","sourceAttr":"data-r64-fig","kind":"figure","rooms":["Adviser","Client","Meeting"],"ruledValue":"80% at age 66 (+9 pts)","chainType":"NET_WORTH","drillLevels":["Retire 66 Scenario","+1yr Deferral Delta","Plan Ledger"],"sumCheck":"71% + 9 pts = 80%","asOf":"2026-11-30 / 1,825d Spine","disguisedIdentifiers":true,"status":"DRILL_LIVE_R126","nextAction":"Preserve & add reverse-trace breadcrumb in r128"},{"entryId":"r73_dual_","sourceAttr":"data-r64-fig","kind":"figure","rooms":["Adviser"],"ruledValue":"Dual-core metric bindings","chainType":"NET_WORTH","drillLevels":["Rebound to Adviser Workstation KPIs (legacy band removed r122)"],"sumCheck":"Exact Spine parity","asOf":"2026-11-30 / 1,825d Spine","disguisedIdentifiers":true,"status":"DRILL_LIVE_R126","nextAction":"Preserve & add reverse-trace breadcrumb in r128"},{"entryId":"r73_mx_","sourceAttr":"data-r64-fig","kind":"figure","rooms":["Adviser"],"ruledValue":"Matrix / decision metrics","chainType":"NET_WORTH","drillLevels":["Decision Impact Matrix","Spine Graph","Source Drawer"],"sumCheck":"Reconciles to household graph","asOf":"2026-11-30 / 1,825d Spine","disguisedIdentifiers":true,"status":"DRILL_LIVE_R126","nextAction":"Preserve & add reverse-trace breadcrumb in r128"},{"entryId":"r73_seg_model","sourceAttr":"data-r64-fig","kind":"figure","rooms":["Adviser","PM"],"ruledValue":"Allocation model segments","chainType":"TRADE","drillLevels":["Model Segments","Actual vs Rule of 100 Target","Holdings"],"sumCheck":"Sums to 100.0%","asOf":"2026-11-30 / 1,825d Spine","disguisedIdentifiers":true,"status":"DRILL_LIVE_R126","nextAction":"Preserve & add reverse-trace breadcrumb in r128"},{"entryId":"r70_income_monthly","sourceAttr":"data-r64-fig","kind":"figure","rooms":["Adviser","Client","Meeting"],"ruledValue":"$202,200/yr ($8,525.51/mo obs)","chainType":"EARNED_INCOME","drillLevels":["Annual Income","Payer (Disguised)","Period","Gross/Deductions/Net","Posting","Doc (GAP for paystub PDF)"],"sumCheck":"Reconciles to $202,200/yr","asOf":"2026-11-30 / 1,825d Spine","disguisedIdentifiers":true,"status":"DRILL_LIVE_R126","nextAction":"Preserve & add reverse-trace breadcrumb in r128"},{"entryId":"r70_income_obs","sourceAttr":"data-r64-fig","kind":"figure","rooms":["Adviser","Client"],"ruledValue":"$17,325.62 observed inflows","chainType":"EARNED_INCOME","drillLevels":["Observed Inflows","Period Receipts","Rent + Earned Postings","Ledger"],"sumCheck":"Observed period sum","asOf":"2026-11-30 / 1,825d Spine","disguisedIdentifiers":true,"status":"DRILL_LIVE_R126","nextAction":"Preserve & add reverse-trace breadcrumb in r128"},{"entryId":"r70_expenses_obs","sourceAttr":"data-r64-fig","kind":"figure","rooms":["Adviser","Client"],"ruledValue":"$4,166.88 observed outflows","chainType":"EXPENSE","drillLevels":["Observed Outflows","Payee","Invoice","Purpose","Payment","Ledger"],"sumCheck":"Observed period sum","asOf":"2026-11-30 / 1,825d Spine","disguisedIdentifiers":true,"status":"DRILL_LIVE_R126","nextAction":"Preserve & add reverse-trace breadcrumb in r128"},{"entryId":"r70_scrub_cum","sourceAttr":"data-r64-fig","kind":"figure","rooms":["Client"],"ruledValue":"Cumulative cashflow scrubber","chainType":"NET_WORTH","drillLevels":["Scrubber Point","Monthly Net Series","5y Dataset"],"sumCheck":"Cumulative sum check","asOf":"2026-11-30 / 1,825d Spine","disguisedIdentifiers":true,"status":"DRILL_LIVE_R126","nextAction":"Preserve & add reverse-trace breadcrumb in r128"},{"entryId":"r71_kpi_rent","sourceAttr":"data-r64-fig","kind":"figure","rooms":["REM","Operations"],"ruledValue":"$8,800.00/mo gross rent","chainType":"RENT","drillLevels":["Rent Headline","6 Properties","Active Leases","Period Due vs Collected","Payment","Property Pro Books","Doc"],"sumCheck":"$8,800.00/mo billed","asOf":"2026-11-30 / 1,825d Spine","disguisedIdentifiers":true,"status":"DRILL_LIVE_R126","nextAction":"Preserve & add reverse-trace breadcrumb in r128"},{"entryId":"r71_kpi_net","sourceAttr":"data-r64-fig","kind":"figure","rooms":["REM","Operations"],"ruledValue":"+$5,859.78/mo RE net","chainType":"RENT","drillLevels":["RE Net","Gross $8,800.00 \u2212 Operating $2,940.22","Property Pro Books Ledger"],"sumCheck":"$8,800.00 \u2212 $2,940.22 = +$5,859.78","asOf":"2026-11-30 / 1,825d Spine","disguisedIdentifiers":true,"status":"DRILL_LIVE_R126","nextAction":"Preserve & add reverse-trace breadcrumb in r128"},{"entryId":"r71_kpi_occ","sourceAttr":"data-r64-fig","kind":"figure","rooms":["REM","Operations"],"ruledValue":"93.3% occupancy","chainType":"RENT","drillLevels":["Occupancy","14 Occupied / 15 Units","Lease Roster"],"sumCheck":"14 \u00f7 15 = 93.3%","asOf":"2026-11-30 / 1,825d Spine","disguisedIdentifiers":true,"status":"DRILL_LIVE_R126","nextAction":"Preserve & add reverse-trace breadcrumb in r128"},{"entryId":"r71_kpi_reserves","sourceAttr":"data-r64-fig","kind":"figure","rooms":["REM","Operations"],"ruledValue":"Property reserves","chainType":"RENT","drillLevels":["Reserves","SPV Reserve Accounts","Property Pro Books"],"sumCheck":"Reconciles to RE cash","asOf":"2026-11-30 / 1,825d Spine","disguisedIdentifiers":true,"status":"DRILL_LIVE_R126","nextAction":"Preserve & add reverse-trace breadcrumb in r128"},{"entryId":"r71_kpi_arrears","sourceAttr":"data-r64-fig","kind":"figure","rooms":["REM","Adviser","Operations"],"ruledValue":"$924 arrears (RE-003)","chainType":"RENT","drillLevels":["Arrears $924","Property RE-003","Lease","Period Due vs Collected ($26,394 billed)","3.5% Arrears","Ledger","Notice"],"sumCheck":"$924 \u00f7 $26,394 = 3.50%","asOf":"2026-11-30 / 1,825d Spine","disguisedIdentifiers":true,"status":"DRILL_LIVE_R126","nextAction":"Preserve & add reverse-trace breadcrumb in r128"},{"entryId":"r71_bars_","sourceAttr":"data-r64-fig","kind":"figure","rooms":["REM"],"ruledValue":"Property bar series (2)","chainType":"RENT","drillLevels":["Bar Segment","Individual Property (RE-001..RE-006)","Property Pro Books"],"sumCheck":"Sums to $7,320,000 / $8,800","asOf":"2026-11-30 / 1,825d Spine","disguisedIdentifiers":true,"status":"DRILL_LIVE_R126","nextAction":"Preserve & add reverse-trace breadcrumb in r128"},{"entryId":"r71_donut_","sourceAttr":"data-r64-fig","kind":"figure","rooms":["REM"],"ruledValue":"Property donut slices (2)","chainType":"RENT","drillLevels":["Donut Slice","Property Valuation","Appraisal / SPV Ledger"],"sumCheck":"Sums to 100% ($7,320,000)","asOf":"2026-11-30 / 1,825d Spine","disguisedIdentifiers":true,"status":"DRILL_LIVE_R126","nextAction":"Preserve & add reverse-trace breadcrumb in r128"},{"entryId":"r71_donut_total","sourceAttr":"data-r64-fig","kind":"figure","rooms":["REM","Adviser","Client"],"ruledValue":"$7,320,000 RE Total","chainType":"RENT","drillLevels":["RE Total ($7,320,000)","6 Properties (RE-001..RE-006)","Valuations","SPV Ledger"],"sumCheck":"Sum of 6 properties = $7,320,000","asOf":"2026-11-30 / 1,825d Spine","disguisedIdentifiers":true,"status":"DRILL_LIVE_R126","nextAction":"Preserve & add reverse-trace breadcrumb in r128"},{"entryId":"r71_trend_m","sourceAttr":"data-r64-fig","kind":"figure","rooms":["REM"],"ruledValue":"Monthly RE trend line","chainType":"RENT","drillLevels":["Monthly Trend","Monthly Rent \u2212 Expense Series","Property Pro Books"],"sumCheck":"Matches monthly statements","asOf":"2026-11-30 / 1,825d Spine","disguisedIdentifiers":true,"status":"DRILL_LIVE_R126","nextAction":"Preserve & add reverse-trace breadcrumb in r128"},{"entryId":"r71_trend_peak","sourceAttr":"data-r64-fig","kind":"figure","rooms":["REM"],"ruledValue":"Peak RE cashflow month","chainType":"RENT","drillLevels":["Peak Month","Period Ledger","Property Pro Books"],"sumCheck":"Exact period match","asOf":"2026-11-30 / 1,825d Spine","disguisedIdentifiers":true,"status":"DRILL_LIVE_R126","nextAction":"Preserve & add reverse-trace breadcrumb in r128"},{"entryId":"r71_leak_","sourceAttr":"data-r64-fig","kind":"figure","rooms":["REM","Operations"],"ruledValue":"RE leak / expense breakdown","chainType":"EXPENSE","drillLevels":["Leak Item","Payee","Invoice","Purpose","Maker-Checker","Payment","Property Pro Books"],"sumCheck":"Part of $2,940.22/mo costs","asOf":"2026-11-30 / 1,825d Spine","disguisedIdentifiers":true,"status":"DRILL_LIVE_R126","nextAction":"Preserve & add reverse-trace breadcrumb in r128"},{"entryId":"r64_pb_inflow","sourceAttr":"data-r64-fig","kind":"figure","rooms":["REM","Operations"],"ruledValue":"$8,800.00 Property Pro Inflow","chainType":"RENT","drillLevels":["PB Inflow","Property","Lease","Period","Payment","Property Pro Books Ledger"],"sumCheck":"$8,800.00 exact","asOf":"2026-11-30 / 1,825d Spine","disguisedIdentifiers":true,"status":"DRILL_LIVE_R126","nextAction":"Preserve & add reverse-trace breadcrumb in r128"},{"entryId":"r64_pb_outflow","sourceAttr":"data-r64-fig","kind":"figure","rooms":["REM","Operations"],"ruledValue":"$2,940.22 Property Pro Outflow","chainType":"EXPENSE","drillLevels":["PB Outflow","Payee","Invoice","Purpose","Maker-Checker","Payment","Property Pro Books"],"sumCheck":"$2,940.22 exact","asOf":"2026-11-30 / 1,825d Spine","disguisedIdentifiers":true,"status":"DRILL_LIVE_R126","nextAction":"Preserve & add reverse-trace breadcrumb in r128"},{"entryId":"r64_pb_net","sourceAttr":"data-r64-fig","kind":"figure","rooms":["REM","Adviser","Operations"],"ruledValue":"+$5,859.78 Property Pro Net","chainType":"RENT","drillLevels":["PB Net","$8,800.00 Inflow \u2212 $2,940.22 Outflow","Property Pro Books Ledger"],"sumCheck":"$8,800.00 \u2212 $2,940.22 = +$5,859.78","asOf":"2026-11-30 / 1,825d Spine","disguisedIdentifiers":true,"status":"DRILL_LIVE_R126","nextAction":"Preserve & add reverse-trace breadcrumb in r128"},{"entryId":"r64_pb_reserve","sourceAttr":"data-r64-fig","kind":"figure","rooms":["REM","Operations"],"ruledValue":"Property Pro Reserve Allocation","chainType":"EXPENSE","drillLevels":["Reserve Transfer","SPV Account","Maker-Checker","Ledger"],"sumCheck":"Reconciles to SPV cash","asOf":"2026-11-30 / 1,825d Spine","disguisedIdentifiers":true,"status":"DRILL_LIVE_R126","nextAction":"Preserve & add reverse-trace breadcrumb in r128"},{"entryId":"r64_pb_review","sourceAttr":"data-r64-fig","kind":"figure","rooms":["REM","Operations"],"ruledValue":"Property Pro Books Review Status","chainType":"COMPLIANCE","drillLevels":["Review Status","Reconciliation Stamp","5y Archive"],"sumCheck":"100% reconciled","asOf":"2026-11-30 / 1,825d Spine","disguisedIdentifiers":true,"status":"DRILL_LIVE_R126","nextAction":"Preserve & add reverse-trace breadcrumb in r128"},{"entryId":"r72_bar_","sourceAttr":"data-r64-fig","kind":"figure","rooms":["DA"],"ruledValue":"DA holding bars","chainType":"CUSTODY","drillLevels":["DA Bar","Token Lot","Custody Account","DA Ledger"],"sumCheck":"Sums to $52,100","asOf":"2026-11-30 / 1,825d Spine","disguisedIdentifiers":true,"status":"DRILL_LIVE_R126","nextAction":"Preserve & add reverse-trace breadcrumb in r128"},{"entryId":"r72_donut_","sourceAttr":"data-r64-fig","kind":"figure","rooms":["DA"],"ruledValue":"DA composition slices (2)","chainType":"CUSTODY","drillLevels":["DA Slice","Asset Class","Custody Register"],"sumCheck":"Sums to 100%","asOf":"2026-11-30 / 1,825d Spine","disguisedIdentifiers":true,"status":"DRILL_LIVE_R126","nextAction":"Preserve & add reverse-trace breadcrumb in r128"},{"entryId":"r72_donut_total","sourceAttr":"data-r64-fig","kind":"figure","rooms":["DA"],"ruledValue":"$52,100 DA Total","chainType":"CUSTODY","drillLevels":["DA Total ($52,100)","5,000 CORAL + Holdings","Custody Register"],"sumCheck":"$52,100 exact","asOf":"2026-11-30 / 1,825d Spine","disguisedIdentifiers":true,"status":"DRILL_LIVE_R126","nextAction":"Preserve & add reverse-trace breadcrumb in r128"},{"entryId":"r72_row_","sourceAttr":"data-r64-fig","kind":"figure","rooms":["DA"],"ruledValue":"DA ledger rows","chainType":"CUSTODY","drillLevels":["DA Row","Transaction Hash (Disguised)","Custody Register"],"sumCheck":"Row sum = total","asOf":"2026-11-30 / 1,825d Spine","disguisedIdentifiers":true,"status":"DRILL_LIVE_R126","nextAction":"Preserve & add reverse-trace breadcrumb in r128"},{"entryId":"r72_table_total","sourceAttr":"data-r64-fig","kind":"figure","rooms":["DA"],"ruledValue":"DA table total","chainType":"CUSTODY","drillLevels":["Table Total","Sum of DA Rows","Custody Register"],"sumCheck":"Matches $52,100","asOf":"2026-11-30 / 1,825d Spine","disguisedIdentifiers":true,"status":"DRILL_LIVE_R126","nextAction":"Preserve & add reverse-trace breadcrumb in r128"},{"entryId":"r72_dist_","sourceAttr":"data-r64-fig","kind":"figure","rooms":["DA"],"ruledValue":"DA distribution / staking yield","chainType":"EARNED_INCOME","drillLevels":["Staking Yield","Validator Period","Gross/Net","Staking Tax Ledger (GAP for live tax feed)"],"sumCheck":"GAP for live staking tax feed","asOf":"2026-11-30 / 1,825d Spine","disguisedIdentifiers":true,"status":"GAP","nextAction":"Connect live feed; preserve GAP label"},{"entryId":"r72_holder_","sourceAttr":"data-r64-fig","kind":"figure","rooms":["DA"],"ruledValue":"DA beneficial holder record","chainType":"CUSTODY","drillLevels":["Holder (Disguised)","Household Graph","Custody Register"],"sumCheck":"HH-JONES-SAMPLE-001","asOf":"2026-11-30 / 1,825d Spine","disguisedIdentifiers":true,"status":"DRILL_LIVE_R126","nextAction":"Preserve & add reverse-trace breadcrumb in r128"},{"entryId":"r72_rail_target","sourceAttr":"data-r64-fig","kind":"figure","rooms":["DA"],"ruledValue":"DA rail / custody target","chainType":"CUSTODY","drillLevels":["Custody Target","Whitelist Policy","DA-10 Gate"],"sumCheck":"Policy target","asOf":"2026-11-30 / 1,825d Spine","disguisedIdentifiers":true,"status":"DRILL_LIVE_R126","nextAction":"Preserve & add reverse-trace breadcrumb in r128"},{"entryId":"r66_exit_progress","sourceAttr":"data-r64-fig","kind":"figure","rooms":["Compliance","Operations"],"ruledValue":"Compliance readiness progress","chainType":"COMPLIANCE","drillLevels":["Progress","52-Rule Register","Workflows W-1..W-29","5y Archive"],"sumCheck":"Rule count sum","asOf":"2026-11-30 / 1,825d Spine","disguisedIdentifiers":true,"status":"DRILL_LIVE_R126","nextAction":"Preserve & add reverse-trace breadcrumb in r128"},{"entryId":"r66_exit_retention","sourceAttr":"data-r64-fig","kind":"figure","rooms":["Compliance","Operations"],"ruledValue":"5-year retention policy","chainType":"COMPLIANCE","drillLevels":["Retention Policy","Rule 204-2","esse.spine.events.v1 (1,825d)"],"sumCheck":"5 years everywhere","asOf":"2026-11-30 / 1,825d Spine","disguisedIdentifiers":true,"status":"DRILL_LIVE_R126","nextAction":"Preserve & add reverse-trace breadcrumb in r128"},{"entryId":"r68_ca_deadline","sourceAttr":"data-r64-fig","kind":"figure","rooms":["Compliance","Operations"],"ruledValue":"Corporate action / filing deadline","chainType":"COMPLIANCE","drillLevels":["Deadline","Rule 204-2 Attestation","Maker-Checker Queue","5y Archive"],"sumCheck":"Due date tracked; ADV/CRS GAP","asOf":"2026-11-30 / 1,825d Spine","disguisedIdentifiers":true,"status":"GAP","nextAction":"Connect live feed; preserve GAP label"},{"entryId":"VIS-01","sourceAttr":"visual-component","kind":"dial","rooms":["Adviser"],"ruledValue":"Drift Gauge (88.2% RE / 9.1% Inv / 0.6% DA / 0.3% Cash)","chainType":"NET_WORTH","drillLevels":["Click dial","Source Drawer nw_jones + pm_drift_eq"],"sumCheck":"Matches canonical Spine figure","asOf":"2026-11-30 / 1,825d Spine","disguisedIdentifiers":true,"status":"DRILL_UPGRADE_R128","nextAction":"Add direct click handler on Drift Gauge SVG in r128 (currently static SVG)"},{"entryId":"VIS-02","sourceAttr":"visual-component","kind":"flow","rooms":["Adviser","Meeting"],"ruledValue":"Household Cash Flow SVG (Inflows \u2192 Operating \u2192 Net Retained)","chainType":"RENT","drillLevels":["Click flow segment","Source Drawer r70_income_monthly / r64_pb_net"],"sumCheck":"Matches canonical Spine figure","asOf":"2026-11-30 / 1,825d Spine","disguisedIdentifiers":true,"status":"DRILL_UPGRADE_R128","nextAction":"Bind each SVG rect/path directly to Source Thread in r128"},{"entryId":"VIS-03","sourceAttr":"visual-component","kind":"flow","rooms":["Adviser","Client","Meeting"],"ruledValue":"Money Map SVG & 4 Node Cards (r127 Slice 3)","chainType":"NET_WORTH","drillLevels":["Node buttons drill to nw_jones & r70_income_monthly"],"sumCheck":"Matches canonical Spine figure","asOf":"2026-11-30 / 1,825d Spine","disguisedIdentifiers":true,"status":"DRILL_LIVE_R127","nextAction":"Add direct SVG rect click parity in r128"},{"entryId":"VIS-04","sourceAttr":"visual-component","kind":"ribbon","rooms":["Adviser","Client","Meeting"],"ruledValue":"Plan Corridor Band SVG & Scenario Marker (r127 Slice 3)","chainType":"NET_WORTH","drillLevels":["Scenario toggles update readiness; add click-to-thread on marker"],"sumCheck":"Matches canonical Spine figure","asOf":"2026-11-30 / 1,825d Spine","disguisedIdentifiers":true,"status":"DRILL_UPGRADE_R128","nextAction":"Bind marker & corridor band click to r73_corr_65/66 Source Thread"},{"entryId":"VIS-05","sourceAttr":"visual-component","kind":"card","rooms":["Adviser"],"ruledValue":"Decision Board Cards DB-01..DB-05 (r127 Slice 3)","chainType":"TRADE","drillLevels":["Each card has Source Drawer button (nw_jones / r73_kpi_reviews)"],"sumCheck":"Matches canonical Spine figure","asOf":"2026-11-30 / 1,825d Spine","disguisedIdentifiers":true,"status":"DRILL_LIVE_R127","nextAction":"Upgrade Before\u2192After strip to morph slider tracing to Spine events"},{"entryId":"VIS-06","sourceAttr":"visual-component","kind":"card","rooms":["Adviser","Client","Meeting"],"ruledValue":"Today Control Surface TD-01..TD-05 & Client Today (r126)","chainType":"RENT","drillLevels":["TD-02 & Client Today drill to Source Drawer; TD-01/03/04/05 route to rooms"],"sumCheck":"Matches canonical Spine figure","asOf":"2026-11-30 / 1,825d Spine","disguisedIdentifiers":true,"status":"DRILL_LIVE_R126","nextAction":"Add inline Source Thread icon on TD-01/03/04/05 in r128"},{"entryId":"VIS-07","sourceAttr":"visual-component","kind":"bar","rooms":["PM"],"ruledValue":"Portfolio Actual vs Target & Breakdown Charts","chainType":"TRADE","drillLevels":["Breakdown rows trace to source stage"],"sumCheck":"Matches canonical Spine figure","asOf":"2026-11-30 / 1,825d Spine","disguisedIdentifiers":true,"status":"DRILL_LIVE_R126","nextAction":"Add #s4-spine-pm parity bar & trade origin chain in r128"},{"entryId":"VIS-08","sourceAttr":"visual-component","kind":"chart_segment","rooms":["BD"],"ruledValue":"BD Trader Pro Order Ticket, Blotter & $100k Paper Account","chainType":"TRADE","drillLevels":["Instrument","Side","Qty","Fill","Account","Fees/Tax (GAP)","Settlement","Tier 2 Approval"],"sumCheck":"Matches canonical Spine figure","asOf":"2026-11-30 / 1,825d Spine","disguisedIdentifiers":true,"status":"DRILL_UPGRADE_R128","nextAction":"Add #s4-spine-bd trade thread click in r128"},{"entryId":"VIS-09","sourceAttr":"visual-component","kind":"skyline","rooms":["REM","Operations"],"ruledValue":"Property Skyline (6 Properties: Height=Value, Lit Windows=93.3% Occupancy)","chainType":"RENT","drillLevels":["Click building","Property RE-001..RE-006","Lease","Due vs Collected","Ledger"],"sumCheck":"Matches canonical Spine figure","asOf":"2026-11-30 / 1,825d Spine","disguisedIdentifiers":true,"status":"QUEUED_R128","nextAction":"Build in r128 elevating existing REM bar/donut charts"},{"entryId":"VIS-10","sourceAttr":"visual-component","kind":"heatmap","rooms":["Operations"],"ruledValue":"Operations Today Ageing / Exceptions / Deadlines Heat Map","chainType":"COMPLIANCE","drillLevels":["Click cell","Open Spine exception / Rule 204-2 / $924 arrears thread"],"sumCheck":"Matches canonical Spine figure","asOf":"2026-11-30 / 1,825d Spine","disguisedIdentifiers":true,"status":"QUEUED_R128","nextAction":"Build in r128 Perspective C"},{"entryId":"VIS-11","sourceAttr":"visual-component","kind":"dial","rooms":["Operations"],"ruledValue":"Operations Control Corridor Dial Cluster (4 Health Dials)","chainType":"COMPLIANCE","drillLevels":["Click dial","Reconciliation 96.5% / 5y Archive 100% / Maker-Checker 100% / Tax GAP"],"sumCheck":"Matches canonical Spine figure","asOf":"2026-11-30 / 1,825d Spine","disguisedIdentifiers":true,"status":"QUEUED_R128","nextAction":"Build in r128 Perspective C"},{"entryId":"VIS-12","sourceAttr":"visual-component","kind":"timeline","rooms":["Operations"],"ruledValue":"5-Year Spine Audit & Regulatory Timeline (#s4-spine-co)","chainType":"COMPLIANCE","drillLevels":["Click stamp","Immutable Spine event payload + Source Drawer"],"sumCheck":"Matches canonical Spine figure","asOf":"2026-11-30 / 1,825d Spine","disguisedIdentifiers":true,"status":"QUEUED_R128","nextAction":"Build in r128 Perspective C"},{"entryId":"VIS-13","sourceAttr":"visual-component","kind":"stamp","rooms":["Operations","Adviser"],"ruledValue":"Results Wall Stamps (Verified Outcomes Opening 5y Proof)","chainType":"COMPLIANCE","drillLevels":["Click stamp","TIER1_ADVISER_SIGNOFF / D16_REFUSAL / RE_LEDGER_POSTED evidence"],"sumCheck":"Matches canonical Spine figure","asOf":"2026-11-30 / 1,825d Spine","disguisedIdentifiers":true,"status":"QUEUED_R128","nextAction":"Build in r128/r129"},{"entryId":"VIS-14","sourceAttr":"visual-component","kind":"ring","rooms":["Adviser","Client","Operations"],"ruledValue":"Guided Conduct Mission Route & Numbered Medallions","chainType":"COMPLIANCE","drillLevels":["Click medallion","Step proof + Source Drawer"],"sumCheck":"Matches canonical Spine figure","asOf":"2026-11-30 / 1,825d Spine","disguisedIdentifiers":true,"status":"QUEUED_R129","nextAction":"Build in Guided Conduct Phase 2"},{"entryId":"VIS-15","sourceAttr":"visual-component","kind":"bubble","rooms":["Adviser","Operations"],"ruledValue":"Impact Bubbles (Size=$, Height=Impact, Left=Easiest)","chainType":"NET_WORTH","drillLevels":["Click bubble","Starts Guided Conduct journey + opens Source Thread"],"sumCheck":"Matches canonical Spine figure","asOf":"2026-11-30 / 1,825d Spine","disguisedIdentifiers":true,"status":"QUEUED_R129","nextAction":"Build in Guided Conduct Phase 2"},{"entryId":"VIS-16","sourceAttr":"visual-component","kind":"gap_visual","rooms":["Adviser","PM","Operations"],"ruledValue":"Tax-Lot Harvest & Automated ADV/CRS Calendar Visuals","chainType":"COMPLIANCE","drillLevels":["GAP (rendered in muted grey with explicit reason & next action)"],"sumCheck":"Matches canonical Spine figure","asOf":"2026-11-30 / 1,825d Spine","disguisedIdentifiers":true,"status":"GAP","nextAction":"Connect custodial tax-lot feed & official firm regulatory calendar"}];
+
+  var R128_CSS = [
+    "@keyframes s4DashFlow { from { stroke-dashoffset: 24; } to { stroke-dashoffset: 0; } }",
+    "@keyframes s4TracePulse { from { opacity: 0.45; transform: translateX(-4px); } to { opacity: 1; transform: translateX(0); } }",
+    "#persp-c-ops, #s4-spine-pm, #s4-spine-rem, #s4-spine-bd, #s4-spine-da { " +
+      "margin: 12px 0 14px; padding: 14px 16px; border-radius: 12px; " +
+      "background: linear-gradient(155deg, rgba(36,29,18,0.72) 0%, rgba(16,13,8,0.66) 100%); " +
+      "backdrop-filter: blur(18px) saturate(145%); -webkit-backdrop-filter: blur(18px) saturate(145%); " +
+      "border: 1px solid rgba(212,175,106,0.36); " +
+      "box-shadow: inset 0 1px 0 rgba(255,250,235,0.16), 0 8px 22px rgba(0,0,0,0.4); " +
+      "box-sizing: border-box; width: 100%; max-width: 100%; color: #ECE6DA; font-family: Inter, system-ui, sans-serif; }",
+    "body.d13-meeting-mode #persp-c-ops { display: none !important; }",
+    ".s4-hdr { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-bottom: 10px; }",
+    ".s4-t-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }",
+    ".s4-kicker { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #D4AF6A; font-weight: 700; }",
+    ".s4-title { font-size: 15px; font-weight: 600; color: #F5EFE2; margin: 0; }",
+    ".s4-pill { display: inline-flex; align-items: center; gap: 5px; font-size: 10.5px; font-weight: 600; color: #F3D999; background: rgba(184,134,11,0.22); border: 1px solid rgba(212,175,106,0.36); border-radius: 999px; padding: 3px 9px; white-space: nowrap; }",
+    ".s4-pill.is-green { color: #B9F6D2; background: rgba(46,160,100,0.22); border-color: rgba(76,195,138,0.48); }",
+    ".s4-pill.is-red { color: #FFD2CC; background: rgba(175,45,35,0.32); border-color: rgba(255,130,115,0.6); }",
+    ".s4-pill.is-amber { color: #FFE3A3; background: rgba(196,138,28,0.24); border-color: rgba(235,178,66,0.48); }",
+    ".s4-pill.is-gap { color: #B9B6AE; background: rgba(120,118,112,0.22); border-color: rgba(160,156,148,0.4); }",
+    ".s4-btn { display: inline-flex; align-items: center; gap: 5px; background: linear-gradient(180deg, rgba(212,175,106,0.24), rgba(154,115,24,0.24)); color: #FFF8E7; border: 1px solid rgba(212,175,106,0.5); border-radius: 7px; padding: 5px 9px; font-size: 11px; font-weight: 600; cursor: pointer; white-space: nowrap; }",
+    ".s4-btn:hover { background: rgba(212,175,106,0.38); }",
+    ".s4-btn.is-refused { background: rgba(160,42,32,0.38); border-color: rgba(255,130,115,0.65); color: #FFD2CC; }",
+    ".s4-ico { width: 13px; height: 13px; flex: 0 0 auto; }",
+    ".s4-kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }",
+    ".s4-kpi { padding: 10px 11px; border-radius: 9px; background: rgba(14,11,7,0.64); border: 1px solid rgba(212,175,106,0.22); cursor: pointer; text-align: left; color: inherit; }",
+    ".s4-kpi:hover { border-color: rgba(212,175,106,0.58); }",
+    ".s4-kpi-lbl { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: #B8AA8F; display: flex; justify-content: space-between; align-items: center; gap: 4px; }",
+    ".s4-kpi-num { font-size: 20px; font-weight: 700; color: #F5EFE2; margin-top: 3px; display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }",
+    ".s4-delta { font-size: 11px; font-weight: 700; }",
+    ".s4-delta.pos { color: #6BE2A5; } .s4-delta.neg { color: #FF9B8E; } .s4-delta.amb { color: #FFD479; } .s4-delta.gap { color: #A6A29A; }",
+    ".s4-sec { margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(212,175,106,0.2); }",
+    ".s4-heat-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px; }",
+    ".s4-heat-cell { padding: 9px 10px; border-radius: 8px; border: 1px solid rgba(212,175,106,0.24); background: rgba(18,14,9,0.66); cursor: pointer; text-align: left; color: inherit; display: flex; flex-direction: column; gap: 4px; }",
+    ".s4-heat-cell.lvl-high { border-color: rgba(255,130,115,0.58); background: rgba(120,34,26,0.28); }",
+    ".s4-heat-cell.lvl-med { border-color: rgba(235,178,66,0.52); background: rgba(120,88,20,0.26); }",
+    ".s4-heat-cell.lvl-ok { border-color: rgba(76,195,138,0.45); background: rgba(26,88,56,0.24); }",
+    ".s4-heat-cell.lvl-gap { border-color: rgba(155,152,144,0.42); background: rgba(88,86,82,0.22); color: #C2BFB7; }",
+    ".s4-svc-svg, .s4-sky-svg { width: 100%; height: auto; display: block; margin-bottom: 8px; }",
+    ".s4-flow { stroke-dasharray: 6 6; animation: s4DashFlow 1.8s linear infinite; }",
+    ".s4-dials { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }",
+    ".s4-dial-card { padding: 10px; border-radius: 9px; background: rgba(14,11,7,0.64); border: 1px solid rgba(212,175,106,0.22); display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; cursor: pointer; color: inherit; }",
+    ".s4-dial-card.is-gap { border-color: rgba(155,152,144,0.4); opacity: 0.88; }",
+    ".s4-db-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }",
+    ".s4-db-card { padding: 10px 11px; border-radius: 9px; background: rgba(16,13,8,0.68); border: 1px solid rgba(212,175,106,0.22); display: flex; flex-direction: column; gap: 6px; }",
+    ".s4-unlock { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 10.5px; color: #CFC3AC; }",
+    ".s4-step-pill { padding: 2px 7px; border-radius: 999px; border: 1px solid rgba(212,175,106,0.34); background: rgba(212,175,106,0.12); color: #F5EFE2; }",
+    ".s4-step-pill.lit { border-color: #F3D999; background: rgba(212,175,106,0.32); }",
+    ".s4-step-pill.done { border-color: #4CC38A; background: rgba(76,195,138,0.22); color: #B9F6D2; }",
+    ".s4-step-pill.blocked { border-color: #FF8273; background: rgba(175,45,35,0.32); color: #FFD2CC; }",
+    ".s4-timeline { display: flex; flex-wrap: wrap; gap: 7px; }",
+    ".s4-stamp { padding: 7px 10px; border-radius: 8px; background: rgba(18,15,10,0.72); border: 1px solid rgba(212,175,106,0.32); cursor: pointer; color: #F5EFE2; font-size: 11px; display: inline-flex; align-items: center; gap: 6px; }",
+    ".s4-stamp:hover { border-color: #F3D999; background: rgba(212,175,106,0.18); }",
+    ".s4-parity-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }",
+    ".s4-parity-figs { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }",
+    ".s4-clickable-svg { cursor: pointer; }",
+    "#gc-source-thread-back, #gc-phase1-back { position: fixed; inset: 0; z-index: 2147483500; background: rgba(8,7,5,0.72); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box; }",
+    "#gc-source-thread-back[hidden], #gc-phase1-back[hidden] { display: none !important; }",
+    ".gc-modal { width: min(760px, 100%); max-height: 86vh; overflow-y: auto; border-radius: 14px; padding: 16px 18px; background: linear-gradient(160deg, rgba(32,26,17,0.97), rgba(14,11,7,0.97)); border: 1px solid rgba(212,175,106,0.52); box-shadow: 0 18px 46px rgba(0,0,0,0.68); color: #F5EFE2; font-family: Inter, system-ui, sans-serif; }",
+    ".gc-crumb { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 11px; color: #D4AF6A; margin-bottom: 10px; }",
+    ".gc-trace-list { list-style: none; padding: 0; margin: 10px 0; display: flex; flex-direction: column; gap: 7px; }",
+    ".gc-trace-item { padding: 8px 10px; border-radius: 8px; background: rgba(20,16,10,0.78); border: 1px solid rgba(212,175,106,0.24); font-size: 12px; display: flex; align-items: center; gap: 9px; animation: s4TracePulse 220ms ease both; }",
+    ".gc-trace-num { width: 22px; height: 22px; border-radius: 999px; background: rgba(212,175,106,0.26); border: 1px solid #D4AF6A; color: #FFF8E7; font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; }",
+    ".gc-recipe-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }",
+    ".gc-recipe { padding: 9px 10px; border-radius: 8px; background: rgba(18,14,9,0.74); border: 1px solid rgba(212,175,106,0.24); font-size: 11.5px; display: flex; flex-direction: column; gap: 5px; }",
+    "@media (max-width: 1140px) { " +
+      ".s4-kpi-grid, .s4-dials { grid-template-columns: repeat(2, minmax(0, 1fr)); } " +
+      ".s4-heat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } " +
+      ".s4-db-grid, .gc-recipe-grid { grid-template-columns: 1fr; } }",
+    "@media (prefers-reduced-motion: reduce) { " +
+      ".s4-flow, .gc-trace-item { animation: none !important; transition: none !important; } }"
+  ].join("\n");
+
+  function ico(name) {
+    var paths = {
+      ops: '<path d="M12 2l7 4v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-4z" fill="none" stroke="currentColor" stroke-width="2"/>',
+      guide: '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><polygon points="10,8 16,12 10,16" fill="currentColor"/>',
+      src: '<circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" stroke-width="2"/>',
+      lock: '<rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4" fill="none" stroke="currentColor" stroke-width="2"/>',
+      stamp: '<path d="M5 12l4 4 10-10" fill="none" stroke="currentColor" stroke-width="2.2"/>'
+    };
+    return '<svg class="s4-ico" viewBox="0 0 24 24" aria-hidden="true">' + (paths[name] || paths.src) + '</svg>';
+  }
+
+  function ensureR128Css(doc) {
+    if (!doc || !doc.head) return;
+    if (!doc.getElementById("r128-slice4-ops-css")) {
+      var st = doc.createElement("style");
+      st.id = "r128-slice4-ops-css";
+      st.textContent = R128_CSS;
+      doc.head.appendChild(st);
+    }
+  }
+
+  function clickNavRoom(doc, roomName) {
+    var items = doc.querySelectorAll("#r100-nav .r100-item");
+    for (var i = 0; i < items.length; i++) {
+      if ((items[i].textContent || "").toLowerCase().indexOf(roomName.toLowerCase()) !== -1) {
+        items[i].click();
+        return true;
+      }
+    }
+    return false;
+  }
+
+  // -------------------------------------------------------------------------
+  // 1. UNIVERSAL SOURCE THREAD ENGINE (window.__esseSourceThread)
+  // -------------------------------------------------------------------------
+  function findSourceEntry(id) {
+    for (var i = 0; i < SOURCE_ENTRIES.length; i++) {
+      if (SOURCE_ENTRIES[i].entryId === id) return SOURCE_ENTRIES[i];
+    }
+    return SOURCE_ENTRIES[0];
+  }
+
+  function openSourceThread(doc, entryId, opts) {
+    ensureR128Css(doc);
+    var win = doc.defaultView || window;
+    var savedY = win.scrollY || 0;
+    var entry = findSourceEntry(entryId);
+    var isClient = !!(doc.getElementById("persp-b-client") && doc.getElementById("persp-b-client").offsetParent !== null);
+    var isMeeting = doc.body && doc.body.classList.contains("d13-meeting-mode");
+
+    var back = doc.getElementById("gc-source-thread-back");
+    if (!back) {
+      back = doc.createElement("div");
+      back.id = "gc-source-thread-back";
+      back.setAttribute("role", "dialog");
+      back.setAttribute("aria-modal", "true");
+      back.setAttribute("aria-label", "Universal Source Thread");
+      doc.body.appendChild(back);
+    }
+
+    var heading = isClient ? "Where this figure comes from" : "Universal Source Thread";
+    var levels = (entry.drillLevels || []).slice();
+    var traceHtml = levels.map(function (lvl, idx) {
+      return '<li class="gc-trace-item" style="animation-delay:' + (idx * 50) + 'ms">' +
+        '<span class="gc-trace-num">' + (idx + 1) + '</span>' +
+        '<span>' + lvl + '</span>' +
+      '</li>';
+    }).join("");
+
+    var gapNote = entry.status === "GAP"
+      ? '<div class="s4-pill is-gap" style="margin-top:6px;">GAP · ' + entry.nextAction + '</div>'
+      : '<div class="s4-pill is-green" style="margin-top:6px;">Sum Check: ' + entry.sumCheck + '</div>';
+
+    back.innerHTML =
+      '<div class="gc-modal">' +
+        '<div class="s4-hdr">' +
+          '<div class="s4-t-wrap">' +
+            '<span class="s4-kicker">' + heading + ' · ' + entry.chainType + '</span>' +
+            '<h3 class="s4-title">' + entry.ruledValue + '</h3>' +
+          '</div>' +
+          '<button type="button" class="s4-btn" id="gc-st-close">Back (Preserve Screen) ✕</button>' +
+        '</div>' +
+        '<div class="gc-crumb">Origin Chain: ' + levels.join(" › ") + '</div>' +
+        '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;">' +
+          '<span class="s4-pill">As of: ' + entry.asOf + '</span>' +
+          '<span class="s4-pill">Identifiers: Disguised</span>' +
+          '<span class="s4-pill">' + (isClient ? 'Client Viewing-Only' : (isMeeting ? 'Shared Meeting' : 'Operations / Adviser')) + '</span>' +
+        '</div>' +
+        gapNote +
+        '<ol class="gc-trace-list" aria-label="Component provenance trace">' + traceHtml + '</ol>' +
+        '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;font-size:11px;color:#B8AA8F;">' +
+          '<span>Entry: <code>' + entry.entryId + '</code> · 5-year Spine retention</span>' +
+          '<button type="button" class="s4-btn" id="gc-st-native">Open Underlying Drawer →</button>' +
+        '</div>' +
+      '</div>';
+
+    back.hidden = false;
+    var closeFn = function () {
+      back.hidden = true;
+      try { win.scrollTo(0, savedY); } catch (e) {}
+    };
+    var closeBtn = back.querySelector("#gc-st-close");
+    if (closeBtn) closeBtn.onclick = closeFn;
+    back.onclick = function (ev) { if (ev.target === back) closeFn(); };
+    var natBtn = back.querySelector("#gc-st-native");
+    if (natBtn) {
+      natBtn.onclick = function () {
+        back.hidden = true;
+        if (win.__esseSpine && typeof win.__esseSpine.drillToSource === "function") {
+          win.__esseSpine.drillToSource(entry.sourceAttr === "data-r63-fig" || entry.sourceAttr === "data-r64-fig" ? entry.entryId : "nw_jones");
+        }
+      };
+    }
+    return { ok: true, entryId: entry.entryId, levels: levels.length, sumCheck: entry.sumCheck };
+  }
+
+  // -------------------------------------------------------------------------
+  // 2. GUIDED CONDUCT PHASE 1 TASK REGISTRY SHELL (window.__esseConductRegistry)
+  // -------------------------------------------------------------------------
+  var GATE_WALLS = [
+    "TWO_PERSON_AND_MAKER_CHECKER", "TIER_2_TRADE_AND_D16", "TIER_3_DESTRUCTIVE_AND_D16",
+    "SIGNED_COMMITMENT", "COMPLIANCE_EXCEPTION", "CLIENT_VIEWING_ONLY", "EMERGENCY_PAUSE_D16"
+  ];
+
+  function canAutomateTask(taskId, mode) {
+    var t = CONDUCT_TASKS.find(function (x) { return x.taskId === taskId; });
+    if (!t) return { allowed: false, reason: "UNREGISTERED_TASK_DEFECT" };
+    if (t.status === "GAP") return { allowed: false, reason: "GAP_UNCONNECTED" };
+    if (mode === "DO_IT_FOR_ME" && t.humanGateWall) {
+      return { allowed: false, reason: "HUMAN_GATE_WALL:" + t.humanGateWall };
+    }
+    return { allowed: (t.permittedModes || []).indexOf(mode) !== -1, gateWall: t.humanGateWall || null };
+  }
+
+  function openConductShell(doc) {
+    ensureR128Css(doc);
+    var back = doc.getElementById("gc-phase1-back");
+    if (!back) {
+      back = doc.createElement("div");
+      back.id = "gc-phase1-back";
+      back.setAttribute("role", "dialog");
+      back.setAttribute("aria-modal", "true");
+      back.setAttribute("aria-label", "Esse Guided Conduct Task Registry");
+      doc.body.appendChild(back);
+    }
+    var cards = CONDUCT_TASKS.map(function (t) {
+      var isGap = t.status === "GAP";
+      var wallBadge = t.humanGateWall
+        ? '<span class="s4-pill is-amber">' + ico("lock") + ' Gate: ' + t.humanGateWall + '</span>'
+        : '<span class="s4-pill is-green">Tier 0 Reversible</span>';
+      return '<div class="gc-recipe" data-gc-task="' + t.taskId + '">' +
+        '<div style="display:flex;justify-content:space-between;gap:6px;align-items:center;">' +
+          '<strong>' + t.taskId + ' · ' + t.perspective + '</strong>' +
+          '<span class="s4-pill ' + (isGap ? 'is-gap' : '') + '">' + t.status + '</span>' +
+        '</div>' +
+        '<div style="color:#F5EFE2;">' + t.goal + '</div>' +
+        '<div style="font-size:10.5px;color:#CFC3AC;"><strong>Click:</strong> ' + t.guideWording.clickThis + '</div>' +
+        '<div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:2px;">' + wallBadge + '</div>' +
+      '</div>';
+    }).join("");
+
+    back.innerHTML =
+      '<div class="gc-modal">' +
+        '<div class="s4-hdr">' +
+          '<div class="s4-t-wrap">' +
+            '<span class="s4-kicker">Esse Guided Conduct · Phase 1 Task Registry</span>' +
+            '<h3 class="s4-title">Show me · Guide me · Do it with me · Prove it (' + CONDUCT_TASKS.length + ' Tasks)</h3>' +
+          '</div>' +
+          '<button type="button" class="s4-btn" id="gc-p1-close">Close ✕</button>' +
+        '</div>' +
+        '<div style="font-size:11.5px;color:#CFC3AC;margin-bottom:6px;">8 non-bypassable human-gate walls enforced. Phase 2 spotlight/route player queues next (r129).</div>' +
+        '<div class="gc-recipe-grid">' + cards + '</div>' +
+      '</div>';
+    back.hidden = false;
+    var cBtn = back.querySelector("#gc-p1-close");
+    if (cBtn) cBtn.onclick = function () { back.hidden = true; };
+    back.onclick = function (ev) { if (ev.target === back) back.hidden = true; };
+    return true;
+  }
+
+  function mountApis(doc) {
+    var win = doc.defaultView || window;
+    win.__esseSourceThread = {
+      version: "r128-universal-source-thread",
+      count: SOURCE_ENTRIES.length,
+      getEntry: findSourceEntry,
+      listEntries: function () { return SOURCE_ENTRIES.slice(); },
+      open: function (id, opts) { return openSourceThread(doc, id, opts); }
+    };
+    win.__esseConductRegistry = {
+      version: "phase1-r128",
+      count: CONDUCT_TASKS.length,
+      gateWalls: GATE_WALLS.slice(),
+      listTasks: function (persp) {
+        return persp ? CONDUCT_TASKS.filter(function (x) { return x.perspective === persp; }) : CONDUCT_TASKS.slice();
+      },
+      getTask: function (id) { return CONDUCT_TASKS.find(function (x) { return x.taskId === id; }) || null; },
+      canAutomate: canAutomateTask,
+      openShell: function () { return openConductShell(doc); }
+    };
+  }
+
+  // -------------------------------------------------------------------------
+  // 3. FOUR-WAY HEADER PILL ("Operations view") + CONDUCT LAUNCHER
+  // -------------------------------------------------------------------------
+  function mountOpsHeaderPill(doc) {
+    var meetBtns = doc.querySelectorAll('[id="d13-view-meeting"], [id="d13-cli-view-meeting"]');
+    for (var i = 0; i < meetBtns.length; i++) {
+      var mBtn = meetBtns[i];
+      var parent = mBtn.parentElement;
+      if (!parent) continue;
+      var opsId = mBtn.id === "d13-cli-view-meeting" ? "d13-cli-view-operations" : "d13-view-operations";
+      if (!doc.getElementById(opsId)) {
+        var oBtn = doc.createElement("button");
+        oBtn.type = "button";
+        oBtn.id = opsId;
+        oBtn.className = mBtn.className.replace(/\bis-active\b/g, "").trim();
+        oBtn.innerHTML = ico("ops") + ' <span>Operations view</span>';
+        oBtn.onclick = function () {
+          if (doc.defaultView) doc.defaultView.__d13ActiveView = "Operations view";
+          if (doc.body) doc.body.classList.remove("d13-meeting-mode");
+          clickNavRoom(doc, "Compliance and Operation");
+        };
+        parent.insertBefore(oBtn, mBtn);
+      }
+      var gcId = mBtn.id === "d13-cli-view-meeting" ? "gc-cli-registry-btn" : "gc-registry-btn";
+      if (!doc.getElementById(gcId)) {
+        var gBtn = doc.createElement("button");
+        gBtn.type = "button";
+        gBtn.id = gcId;
+        gBtn.className = mBtn.className.replace(/\bis-active\b/g, "").trim();
+        gBtn.innerHTML = ico("guide") + ' <span>Guided Conduct</span>';
+        gBtn.onclick = function () { openConductShell(doc); };
+        parent.appendChild(gBtn);
+      }
+    }
+  }
+
+  // -------------------------------------------------------------------------
+  // 4. PERSPECTIVE C: OPERATIONS (#persp-c-ops in Compliance & Operation)
+  // -------------------------------------------------------------------------
+  function dialSvg(pct, label, color, isGap) {
+    var r = 24, c = 2 * Math.PI * r;
+    var off = isGap ? c * 0.75 : c * (1 - pct / 100);
+    var stroke = isGap ? "#8A8780" : color;
+    return '<svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">' +
+      '<circle cx="32" cy="32" r="24" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="6"/>' +
+      '<circle cx="32" cy="32" r="24" fill="none" stroke="' + stroke + '" stroke-width="6" stroke-dasharray="' + c.toFixed(1) + '" stroke-dashoffset="' + off.toFixed(1) + '" stroke-linecap="round" transform="rotate(-90 32 32)"/>' +
+      '<text x="32" y="36" text-anchor="middle" fill="#F5EFE2" font-size="12" font-weight="700">' + (isGap ? 'GAP' : pct + '%') + '</text>' +
+    '</svg>';
+  }
+
+  function renderPerspectiveCOps(doc) {
+    var cmpHost = doc.getElementById("r102-cmp-workspace");
+    if (!cmpHost || !cmpHost.parentElement) return;
+    var sec = doc.getElementById("persp-c-ops");
+    if (!sec) {
+      sec = doc.createElement("section");
+      sec.id = "persp-c-ops";
+      sec.setAttribute("aria-label", "Perspective C — Operations Control Tower");
+      cmpHost.parentElement.insertBefore(sec, cmpHost);
+    }
+
+    var win = doc.defaultView || window;
+    var paused = !!win.__d16EmergencyPaused;
+    var evs = (win.__esseSpine && typeof win.__esseSpine.getEvents === "function") ? win.__esseSpine.getEvents() : [];
+    var sig = (paused ? "H" : "N") + "|" + evs.length;
+    if (sec.getAttribute("data-ops-sig") === sig && sec.querySelector("#persp-ops-today")) return;
+    sec.setAttribute("data-ops-sig", sig);
+
+    var stampsHtml = evs.slice(-6).reverse().map(function (ev) {
+      return '<button type="button" class="s4-stamp" data-st-open="VIS-12">' +
+        ico("stamp") + '<span><strong>' + (ev.eventType || "SPINE_EVT") + '</strong> · ' + (ev.eventId || "5y") + '</span>' +
+      '</button>';
+    }).join("");
+
+    sec.innerHTML =
+      '<div class="s4-hdr">' +
+        '<div class="s4-t-wrap">' +
+          '<span class="s4-kicker">' + ico("ops") + ' Perspective C · Operations (Admin · Compliance · Audit · Accounting)</span>' +
+          '<h2 class="s4-title">Business-Support Control Tower · Single Spine</h2>' +
+        '</div>' +
+        '<div style="display:flex;flex-wrap:wrap;gap:6px;">' +
+          '<span class="s4-pill">Firm AUM: $485,000,000 (Ops/CO Only)</span>' +
+          '<span class="s4-pill ' + (paused ? 'is-red' : 'is-green') + '">D16: ' + (paused ? 'HALTED ▲' : 'NORMAL ●') + '</span>' +
+          '<button type="button" class="s4-btn" id="ops-open-conduct">' + ico("guide") + ' Guided Conduct (' + CONDUCT_TASKS.length + ')</button>' +
+        '</div>' +
+      '</div>' +
+
+      /* 4.1 Operations Today + Heat Map */
+      '<div id="persp-ops-today">' +
+        '<div class="s4-kpi-grid">' +
+          '<button type="button" class="s4-kpi" data-st-open="r68_ca_deadline">' +
+            '<div class="s4-kpi-lbl"><span>Compliance Holds</span><span>Rule 204-2</span></div>' +
+            '<div class="s4-kpi-num">1 <span class="s4-delta amb">▲ Due</span></div>' +
+          '</button>' +
+          '<button type="button" class="s4-kpi" data-st-open="r71_kpi_arrears">' +
+            '<div class="s4-kpi-lbl"><span>Accounting Break</span><span>RE-003</span></div>' +
+            '<div class="s4-kpi-num">$924 <span class="s4-delta neg">▼ -3.5%</span></div>' +
+          '</button>' +
+          '<button type="button" class="s4-kpi" data-st-open="r66_exit_retention">' +
+            '<div class="s4-kpi-lbl"><span>5y Spine Audit</span><span>1,825d</span></div>' +
+            '<div class="s4-kpi-num">' + evs.length + ' <span class="s4-delta pos">▲ 100%</span></div>' +
+          '</button>' +
+          '<button type="button" class="s4-kpi" data-st-open="VIS-16">' +
+            '<div class="s4-kpi-lbl"><span>Tax / ADV Feeds</span><span>External</span></div>' +
+            '<div class="s4-kpi-num">GAP <span class="s4-delta gap">Pending</span></div>' +
+          '</button>' +
+        '</div>' +
+        '<div class="s4-heat-grid" aria-label="Operations Ageing and Exceptions Heat Map">' +
+          '<button type="button" class="s4-heat-cell lvl-high" data-st-open="r71_kpi_arrears"><strong>OPS-02 · $924 Arrears</strong><span style="font-size:10.5px;">Accounting · Ageing &lt;30d · Tier 1</span></button>' +
+          '<button type="button" class="s4-heat-cell lvl-med" data-st-open="r68_ca_deadline"><strong>OPS-01 · Rule 204-2</strong><span style="font-size:10.5px;">Compliance · Attestation · Two-Person</span></button>' +
+          '<button type="button" class="s4-heat-cell lvl-med" data-st-open="da_custody"><strong>OPS-03 · DA Whitelist</strong><span style="font-size:10.5px;">Admin · $52,100 · Tier 3</span></button>' +
+          '<button type="button" class="s4-heat-cell lvl-ok" data-st-open="r66_exit_retention"><strong>OPS-04 · 5y Archive</strong><span style="font-size:10.5px;">Audit · ' + evs.length + ' Spine Events · Tier 0</span></button>' +
+          '<button type="button" class="s4-heat-cell lvl-gap" data-st-open="VIS-16"><strong>OPS-GAP · ADV/Tax</strong><span style="font-size:10.5px;">GAP-OPS-01/02 · Unseeded</span></button>' +
+        '</div>' +
+      '</div>' +
+
+      /* 4.2 Service Map (Admin / Compliance / Audit / Accounting -> Spine) */
+      '<div id="persp-ops-service-map" class="s4-sec">' +
+        '<div class="s4-hdr"><div class="s4-t-wrap"><span class="s4-kicker">Service Map · Single Spine</span><h3 class="s4-title">Admin · Compliance · Audit · Accounting</h3></div></div>' +
+        '<svg class="s4-svc-svg" viewBox="0 0 860 88" preserveAspectRatio="xMidYMid meet" aria-label="Operations Service Map">' +
+          '<rect x="6" y="14" width="160" height="60" rx="9" fill="rgba(212,175,106,0.14)" stroke="rgba(212,175,106,0.5)"/>' +
+          '<text x="18" y="38" fill="#F3D999" font-size="11" font-weight="700">ADMIN</text>' +
+          '<text x="18" y="57" fill="#ECE6DA" font-size="11">AUM $485M · Seats</text>' +
+          '<path class="s4-flow" d="M168,44 L216,44" stroke="#D4AF6A" stroke-width="2" fill="none"/>' +
+          '<rect x="218" y="14" width="168" height="60" rx="9" fill="rgba(76,195,138,0.14)" stroke="rgba(76,195,138,0.5)"/>' +
+          '<text x="230" y="38" fill="#B9F6D2" font-size="11" font-weight="700">COMPLIANCE</text>' +
+          '<text x="230" y="57" fill="#ECE6DA" font-size="11">52-Rule · D16 ' + (paused ? 'HALT' : 'OK') + '</text>' +
+          '<path class="s4-flow" d="M388,44 L436,44" stroke="#4CC38A" stroke-width="2" fill="none"/>' +
+          '<rect x="438" y="14" width="168" height="60" rx="9" fill="rgba(212,175,106,0.18)" stroke="rgba(243,217,153,0.65)"/>' +
+          '<text x="450" y="38" fill="#FFF8E7" font-size="11" font-weight="700">AUDIT (5Y SPINE)</text>' +
+          '<text x="450" y="57" fill="#ECE6DA" font-size="11">' + evs.length + ' Immutable Proofs</text>' +
+          '<path class="s4-flow" d="M608,44 L656,44" stroke="#D4AF6A" stroke-width="2" fill="none"/>' +
+          '<rect x="658" y="14" width="196" height="60" rx="9" fill="rgba(220,140,95,0.14)" stroke="rgba(220,140,95,0.5)"/>' +
+          '<text x="670" y="38" fill="#FFD2B8" font-size="11" font-weight="700">ACCOUNTING</text>' +
+          '<text x="670" y="57" fill="#ECE6DA" font-size="11">RE +$5,859.78 · Tax GAP</text>' +
+        '</svg>' +
+      '</div>' +
+
+      /* 4.3 Control Corridor (4 Health Dials) */
+      '<div id="persp-ops-control-corridor" class="s4-sec">' +
+        '<div class="s4-hdr"><div class="s4-t-wrap"><span class="s4-kicker">Control Corridor · Pulse Dials</span><h3 class="s4-title">Operational Control Health</h3></div></div>' +
+        '<div class="s4-dials">' +
+          '<button type="button" class="s4-dial-card" data-st-open="r71_kpi_arrears">' + dialSvg(96.5, "Recon", "#4CC38A", false) + '<strong style="font-size:12px;">Reconciliation</strong><span style="font-size:10.5px;color:#B8AA8F;">$924 / $26,394</span></button>' +
+          '<button type="button" class="s4-dial-card" data-st-open="r66_exit_retention">' + dialSvg(100, "Archive", "#D4AF6A", false) + '<strong style="font-size:12px;">5y Audit Archive</strong><span style="font-size:10.5px;color:#B8AA8F;">100% Tagged</span></button>' +
+          '<button type="button" class="s4-dial-card" data-st-open="r66_exit_progress">' + dialSvg(100, "Dual", "#4CC38A", false) + '<strong style="font-size:12px;">Maker-Checker</strong><span style="font-size:10.5px;color:#B8AA8F;">No Self-Approve</span></button>' +
+          '<button type="button" class="s4-dial-card is-gap" data-st-open="VIS-16">' + dialSvg(0, "GAP", "#8A8780", true) + '<strong style="font-size:12px;">Tax / ADV Feeds</strong><span style="font-size:10.5px;color:#A6A29A;">GAP · Pending</span></button>' +
+        '</div>' +
+      '</div>' +
+
+      /* 4.4 Operations Decision Board + Unlock Chain */
+      '<div id="persp-ops-decision-board" class="s4-sec">' +
+        '<div class="s4-hdr"><div class="s4-t-wrap"><span class="s4-kicker">Operations Decision Board · Ruled Tiers Only</span><h3 class="s4-title">Checker Approvals &amp; Accounting Postings</h3></div></div>' +
+        '<div class="s4-db-grid">' +
+          '<div class="s4-db-card" data-opd-id="OPD-01">' +
+            '<div style="display:flex;justify-content:space-between;gap:6px;"><strong>OPD-01 · RE Distribution (+$5,859.78)</strong><span class="s4-pill">Two-Person · HITL-01</span></div>' +
+            '<div class="s4-unlock"><span class="s4-step-pill done">Maker</span>→<span class="s4-step-pill ' + (paused ? 'blocked' : 'lit') + '">Checker</span>→<span class="s4-step-pill">Release</span></div>' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;"><span data-opd-msg="OPD-01" style="font-size:11px;color:#B9F6D2;"></span><button type="button" class="s4-btn ' + (paused ? 'is-refused' : '') + '" data-opd-act="OPD-01">' + (paused ? 'HARD REFUSED · D16' : 'Checker Review →') + '</button></div>' +
+          '</div>' +
+          '<div class="s4-db-card" data-opd-id="OPD-03">' +
+            '<div style="display:flex;justify-content:space-between;gap:6px;"><strong>OPD-03 · Post $924 Arrears Recon Proof</strong><span class="s4-pill">Tier 1 · Accounting</span></div>' +
+            '<div class="s4-unlock"><span class="s4-step-pill done">Books</span>→<span class="s4-step-pill lit">Post Proof</span>→<span class="s4-step-pill">5y Archive</span></div>' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;"><span data-opd-msg="OPD-03" style="font-size:11px;color:#B9F6D2;"></span><button type="button" class="s4-btn" data-opd-act="OPD-03">Post Accounting Proof →</button></div>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+
+      /* 4.5 5-Year Spine Audit Timeline + Results Wall Stamps (#s4-spine-co) */
+      '<div id="s4-spine-co" class="s4-sec">' +
+        '<div class="s4-hdr"><div class="s4-t-wrap"><span class="s4-kicker">Results Wall &amp; 5-Year Spine Audit Timeline</span><h3 class="s4-title">Live Cross-Room Proof Stamps (' + evs.length + ')</h3></div></div>' +
+        '<div class="s4-timeline">' + stampsHtml + '</div>' +
+      '</div>';
+
+    var gcBtn = sec.querySelector("#ops-open-conduct");
+    if (gcBtn) gcBtn.onclick = function () { openConductShell(doc); };
+
+    sec.querySelectorAll("[data-st-open]").forEach(function (el) {
+      el.onclick = function () { openSourceThread(doc, el.getAttribute("data-st-open")); };
+    });
+
+    sec.querySelectorAll("button[data-opd-act]").forEach(function (b) {
+      b.onclick = function () {
+        var oid = b.getAttribute("data-opd-act");
+        var msg = sec.querySelector('[data-opd-msg="' + oid + '"]');
+        var isPausedNow = !!(doc.defaultView || window).__d16EmergencyPaused;
+        if (oid === "OPD-01" && isPausedNow) {
+          if (win.__esseSpine && win.__esseSpine.postEvent) {
+            win.__esseSpine.postEvent({ eventId: "EVT-D16-OPS-REFUSAL-" + Date.now(), eventType: "D16_REFUSAL", domain: "OPERATIONS", payload: { opd: "OPD-01" } });
+          }
+          if (msg) { msg.style.color = "#FF9B8E"; msg.textContent = "HARD REFUSED — D16 Emergency Pause active"; }
+          return;
+        }
+        if (oid === "OPD-03") {
+          if (win.__esseSpine && win.__esseSpine.postEvent) {
+            win.__esseSpine.postEvent({ eventId: "EVT-RE-LEDGER-POSTED-" + Date.now(), eventType: "RE_LEDGER_POSTED", domain: "ACCOUNTING", payload: { arrears: 924, retentionYears: 5 } });
+          }
+          if (msg) { msg.style.color = "#B9F6D2"; msg.textContent = "RE_LEDGER_POSTED logged to 5y Spine"; }
+          sec.removeAttribute("data-ops-sig");
+          renderPerspectiveCOps(doc);
+        } else {
+          openSourceThread(doc, "r64_pb_net");
+        }
+      };
+    });
+  }
+
+  // -------------------------------------------------------------------------
+  // 5. SLICE 4 SPECIALIST ROOM SPINE PARITY + PROPERTY SKYLINE (VIS-09)
+  // -------------------------------------------------------------------------
+  function renderSpecialistParity(doc) {
+    // 5a. Portfolio Management (#s4-spine-pm — NO Firm AUM!)
+    var pmHost = doc.querySelector(".s5-ws");
+    if (pmHost && !doc.getElementById("s4-spine-pm")) {
+      var pmBar = doc.createElement("section");
+      pmBar.id = "s4-spine-pm";
+      pmBar.innerHTML =
+        '<div class="s4-parity-row">' +
+          '<div class="s4-t-wrap"><span class="s4-kicker">Spine Parity · Portfolio Lens</span><strong style="font-size:13px;">HH-JONES-SAMPLE-001</strong></div>' +
+          '<div class="s4-parity-figs">' +
+            '<button type="button" class="s4-btn" data-st-open="nw_jones">' + ico("src") + ' NW $6,775,064</button>' +
+            '<button type="button" class="s4-btn" data-st-open="r73_kpi_investable">' + ico("src") + ' Investable $1,975,800</button>' +
+            '<button type="button" class="s4-btn" data-st-open="pm_drift_eq">' + ico("src") + ' Drift +15.2 pts</button>' +
+            '<span class="s4-pill is-gap">Tax Lots: GAP</span>' +
+          '</div>' +
+        '</div>';
+      pmHost.insertBefore(pmBar, pmHost.firstChild);
+      pmBar.querySelectorAll("[data-st-open]").forEach(function (b) { b.onclick = function () { openSourceThread(doc, b.getAttribute("data-st-open")); }; });
+    }
+
+    // 5b. Real Estate Management (#s4-spine-rem + Property Skyline VIS-09)
+    var remHost = doc.getElementById("r71-rem-adopted");
+    if (remHost && !doc.getElementById("s4-spine-rem")) {
+      var remBar = doc.createElement("section");
+      remBar.id = "s4-spine-rem";
+      remBar.innerHTML =
+        '<div class="s4-hdr">' +
+          '<div class="s4-t-wrap"><span class="s4-kicker">Property Skyline · Spine Parity</span><h3 class="s4-title">6 Properties ($7,320,000) · 93.3% Occupancy (14/15 Lit)</h3></div>' +
+          '<div class="s4-parity-figs">' +
+            '<button type="button" class="s4-btn" data-st-open="r64_pb_net">' + ico("src") + ' Net +$5,859.78/mo</button>' +
+            '<button type="button" class="s4-btn" data-st-open="r71_kpi_arrears">' + ico("src") + ' Arrears $924</button>' +
+          '</div>' +
+        '</div>' +
+        '<svg class="s4-sky-svg s4-clickable-svg" viewBox="0 0 720 96" preserveAspectRatio="xMidYMid meet" aria-label="Property Skyline valuation and occupancy" data-st-open="r71_donut_total">' +
+          '<rect x="20" y="14" width="90" height="72" rx="4" fill="rgba(212,175,106,0.22)" stroke="#D4AF6A"/>' +
+          '<rect x="34" y="26" width="14" height="12" fill="#FFE3A3"/><rect x="58" y="26" width="14" height="12" fill="#FFE3A3"/><rect x="82" y="26" width="14" height="12" fill="#FFE3A3"/>' +
+          '<text x="65" y="76" text-anchor="middle" fill="#F5EFE2" font-size="10">RE-001</text>' +
+          '<rect x="135" y="22" width="90" height="64" rx="4" fill="rgba(212,175,106,0.22)" stroke="#D4AF6A"/>' +
+          '<rect x="149" y="34" width="14" height="12" fill="#FFE3A3"/><rect x="173" y="34" width="14" height="12" fill="#FFE3A3"/><rect x="197" y="34" width="14" height="12" fill="#FFE3A3"/>' +
+          '<text x="180" y="76" text-anchor="middle" fill="#F5EFE2" font-size="10">RE-002</text>' +
+          '<rect x="250" y="26" width="90" height="60" rx="4" fill="rgba(180,68,54,0.26)" stroke="#FF9B8E"/>' +
+          '<rect x="264" y="38" width="14" height="12" fill="#FFE3A3"/><rect x="288" y="38" width="14" height="12" fill="rgba(255,255,255,0.14)"/>' +
+          '<text x="295" y="76" text-anchor="middle" fill="#FFD2CC" font-size="10">RE-003 ($924)</text>' +
+          '<rect x="365" y="18" width="90" height="68" rx="4" fill="rgba(212,175,106,0.22)" stroke="#D4AF6A"/>' +
+          '<rect x="379" y="30" width="14" height="12" fill="#FFE3A3"/><rect x="403" y="30" width="14" height="12" fill="#FFE3A3"/>' +
+          '<text x="410" y="76" text-anchor="middle" fill="#F5EFE2" font-size="10">RE-004</text>' +
+          '<rect x="480" y="30" width="90" height="56" rx="4" fill="rgba(212,175,106,0.22)" stroke="#D4AF6A"/>' +
+          '<rect x="494" y="42" width="14" height="12" fill="#FFE3A3"/><rect x="518" y="42" width="14" height="12" fill="#FFE3A3"/>' +
+          '<text x="525" y="76" text-anchor="middle" fill="#F5EFE2" font-size="10">RE-005</text>' +
+          '<rect x="595" y="24" width="90" height="62" rx="4" fill="rgba(212,175,106,0.22)" stroke="#D4AF6A"/>' +
+          '<rect x="609" y="36" width="14" height="12" fill="#FFE3A3"/><rect x="633" y="36" width="14" height="12" fill="#FFE3A3"/>' +
+          '<text x="640" y="76" text-anchor="middle" fill="#F5EFE2" font-size="10">RE-006</text>' +
+        '</svg>';
+      remHost.appendChild(remBar);
+      remBar.querySelectorAll("[data-st-open]").forEach(function (b) { b.onclick = function () { openSourceThread(doc, b.getAttribute("data-st-open")); }; });
+    }
+
+    // 5c. Digital Assets (#s4-spine-da)
+    var daHost = doc.getElementById("r72-da-adopted");
+    if (daHost && !doc.getElementById("s4-spine-da")) {
+      var daBar = doc.createElement("section");
+      daBar.id = "s4-spine-da";
+      daBar.innerHTML =
+        '<div class="s4-parity-row">' +
+          '<div class="s4-t-wrap"><span class="s4-kicker">Spine Parity · Digital Assets Custody</span><strong style="font-size:13px;">5,000 CORAL ($52,100)</strong></div>' +
+          '<div class="s4-parity-figs">' +
+            '<button type="button" class="s4-btn" data-st-open="da_tokens">' + ico("src") + ' Holdings $52,100</button>' +
+            '<button type="button" class="s4-btn" data-st-open="da_custody">' + ico("src") + ' Whitelist Posture</button>' +
+            '<button type="button" class="s4-btn" data-st-open="da_howey">' + ico("src") + ' DA-10 Gate</button>' +
+          '</div>' +
+        '</div>';
+      daHost.insertBefore(daBar, daHost.firstChild);
+      daBar.querySelectorAll("[data-st-open]").forEach(function (b) { b.onclick = function () { openSourceThread(doc, b.getAttribute("data-st-open")); }; });
+    }
+
+    // 5d. BD Trader Pro (#s4-spine-bd — compact badge without disturbing 3-col grid)
+    var bdHost = doc.querySelector(".bd-shell, #bd-shell, .bd-wrap");
+    if (bdHost && !doc.getElementById("s4-spine-bd")) {
+      var paused = !!(doc.defaultView || window).__d16EmergencyPaused;
+      var bdBar = doc.createElement("section");
+      bdBar.id = "s4-spine-bd";
+      bdBar.style.margin = "6px 0 8px";
+      bdBar.style.padding = "8px 12px";
+      bdBar.innerHTML =
+        '<div class="s4-parity-row">' +
+          '<div class="s4-t-wrap"><span class="s4-kicker">Spine Execution Lens</span><strong style="font-size:12.5px;">Paper $100,000 · Tier 2 + D16</strong></div>' +
+          '<div class="s4-parity-figs">' +
+            '<span class="s4-pill ' + (paused ? 'is-red' : 'is-green') + '">D16: ' + (paused ? 'HALTED' : 'NORMAL') + '</span>' +
+            '<button type="button" class="s4-btn" data-st-open="VIS-08">' + ico("src") + ' Trade Origin Thread</button>' +
+          '</div>' +
+        '</div>';
+      bdHost.insertBefore(bdBar, bdHost.firstChild);
+      bdBar.querySelectorAll("[data-st-open]").forEach(function (b) { b.onclick = function () { openSourceThread(doc, b.getAttribute("data-st-open")); }; });
+    }
+
+    // 5e. Wire previously static visual SVGs (VIS-01 Drift Gauge, VIS-02 Cash Flow SVG, VIS-04 Plan Corridor SVG)
+    var flowSvg = doc.querySelector(".persp-flow-svg");
+    if (flowSvg && !flowSvg.getAttribute("data-s4-wired")) {
+      flowSvg.setAttribute("data-s4-wired", "1");
+      flowSvg.classList.add("s4-clickable-svg");
+      flowSvg.onclick = function () { openSourceThread(doc, "r64_pb_net"); };
+    }
+    var driftSvg = doc.querySelector("#persp-a-amm .persp-gauge svg, #persp-a-amm svg[aria-label*='drift' i]");
+    if (driftSvg && !driftSvg.getAttribute("data-s4-wired")) {
+      driftSvg.setAttribute("data-s4-wired", "1");
+      driftSvg.classList.add("s4-clickable-svg");
+      driftSvg.onclick = function () { openSourceThread(doc, "pm_drift_eq"); };
+    }
+    var pcSvg = doc.querySelector("#persp-plan-corridor .s3-pc-svg");
+    if (pcSvg && !pcSvg.getAttribute("data-s4-wired")) {
+      pcSvg.setAttribute("data-s4-wired", "1");
+      pcSvg.classList.add("s4-clickable-svg");
+      pcSvg.onclick = function () { openSourceThread(doc, "r73_corr_66"); };
+    }
+  }
+
+  function mountR128(doc) {
+    if (!doc) return;
+    ensureR128Css(doc);
+    mountApis(doc);
+    mountOpsHeaderPill(doc);
+    renderPerspectiveCOps(doc);
+    renderSpecialistParity(doc);
+  }
+
+  window.__mountR128 = mountR128;
+
+  // Pre-inject CSS on iframe boot to avoid first-paint CLS
+  var _r128Tries = 0;
+  var _r128Timer = setInterval(function () {
+    _r128Tries++;
+    try {
+      var frs = document.querySelectorAll("iframe");
+      for (var i = 0; i < frs.length; i++) {
+        var d = frs[i].contentDocument;
+        if (d && d.head && d.getElementById("app")) {
+          ensureR128Css(d);
+          mountApis(d);
+          mountOpsHeaderPill(d);
+          if (d.getElementById("r102-cmp-workspace") || d.getElementById("persp-a-amm")) {
+            mountR128(d);
+          }
+          if (_r128Tries > 25) {
+            clearInterval(_r128Timer);
+            return;
+          }
+        }
+      }
+    } catch (e) {}
+    if (_r128Tries > 160) clearInterval(_r128Timer);
+  }, 160);
+})();
+</script>
+
 <script id="walk7-gloss-all-js">
 (function () {
   "use strict";
@@ -7014,6 +8208,8 @@
     try { if (typeof window.__applyGlossAll === "function") window.__applyGlossAll(doc); } catch (e) {}
     try { if (typeof window.__mountPerspectives === "function") window.__mountPerspectives(doc, ws); } catch (e) {}
     try { if (typeof window.__mountTodaySlice2 === "function") window.__mountTodaySlice2(doc); } catch (e) {}
+    try { if (typeof window.__mountSlice3 === "function") window.__mountSlice3(doc); } catch (e) {}
+    try { if (typeof window.__mountR128 === "function") window.__mountR128(doc); } catch (e) {}
   }
 
   var appF = document.getElementById("app");
