@@ -9018,6 +9018,195 @@
 })();
 </script>
 
+<script id="household-os-r134-gc7-js">
+(function () {
+  "use strict";
+
+  var R134_CSS = [
+    ".gc7-ready-pill { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 999px; font-size: 10.5px; font-weight: 800; border: 1px solid rgba(118,232,172,0.68); background-image: var(--esse-gloss-green); color: #FFFDF7; letter-spacing: 0.03em; }",
+    ".gc7-deeplink-note { margin-top: 8px; padding: 7px 10px; border-radius: 8px; border: 1px solid rgba(206,162,74,0.42); background: rgba(14,10,5,0.72); font-size: 11px; color: #EFE6D4; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }"
+  ].join("\n");
+
+  function ensureR134Css(doc) {
+    if (!doc || !doc.head) return;
+    if (!doc.getElementById("r134-gc7-css")) {
+      var st = doc.createElement("style");
+      st.id = "r134-gc7-css";
+      st.textContent = R134_CSS;
+      doc.head.appendChild(st);
+    }
+  }
+
+  function parseDeepLink(hashStr) {
+    if (!hashStr) return null;
+    var s = String(hashStr).replace(/^[#?]+/, "");
+    var mTask = s.match(/(?:^|&)gc6=([A-Z0-9-]+)/i);
+    if (!mTask) return null;
+    var mMode = s.match(/(?:^|&)mode=([a-z_]+)/i);
+    return {
+      taskId: mTask[1].toUpperCase(),
+      mode: mMode ? mMode[1].toLowerCase() : "video"
+    };
+  }
+
+  function upgradeConductPhase7(doc) {
+    var win = doc.defaultView || window;
+    var p = win.__esseConductPlayer;
+    if (!p || p._gc7Ready) return;
+    p._gc7Ready = true;
+    p.version = "phase7-r134";
+    p.deepLinkEnabled = true;
+
+    p.buildDeepLink = function (taskId, mode) {
+      return "#gc6=" + encodeURIComponent(taskId || "GC-ADV-01") + "&mode=" + encodeURIComponent(mode || "video");
+    };
+
+    p.launchFromDeepLink = function (hashStr) {
+      var parsed = parseDeepLink(hashStr || (win.location && win.location.hash) || (window.location && window.location.hash) || "");
+      if (!parsed) return { ok: false, reason: "no_gc6_deeplink" };
+      if (parsed.mode === "video" || parsed.mode === "show_me") {
+        return p.playVirtualVideo(parsed.taskId, { speed: 1 });
+      }
+      if (parsed.mode === "storyboard") {
+        return p.playVirtualVideo(parsed.taskId, { speed: 1, storyboard: true });
+      }
+      if (parsed.mode === "guide" || parsed.mode === "guide_me") {
+        return p.start(parsed.taskId, "GUIDE_ME");
+      }
+      if (parsed.mode === "auto" || parsed.mode === "do_it_with_me") {
+        return p.runAuto(parsed.taskId, "DO_IT_WITH_ME");
+      }
+      return p.playVirtualVideo(parsed.taskId, { speed: 1 });
+    };
+
+    p.runProductionReadinessAudit = function () {
+      var audit = typeof p.runDeadTargetAudit === "function" ? p.runDeadTargetAudit() : { total: 0, live: 0, dead: 1 };
+      var spineLive = !!(win.__esseSpine || window.__esseSpine);
+      var sandraFeed = win.__esseBookkeepingFeed || window.__esseBookkeepingFeed || null;
+      var sandraPack = sandraFeed ? (sandraFeed.pack || null) : null;
+      var rootCs = doc.documentElement ? (win.getComputedStyle ? win.getComputedStyle(doc.documentElement) : null) : null;
+      var brandTokens = !!(rootCs && rootCs.getPropertyValue("--esse-brand-obsidian-gold").trim() && rootCs.getPropertyValue("--esse-brand-specular-gold").trim());
+      var bodyTxt = (doc.body && doc.body.innerText) ? doc.body.innerText : "";
+      var noSim = !/\bsimulated\b/i.test(bodyTxt);
+      var no176 = !/\$176\s*M\b/i.test(bodyTxt);
+      var guidesAll4 = (
+        typeof p.generatePerspectiveGuide === "function" &&
+        p.generatePerspectiveGuide("A_ADVISER").indexOf("GC-ADV-11") !== -1 &&
+        p.generatePerspectiveGuide("B_CLIENT").indexOf("GC-CLI-04") !== -1 &&
+        p.generatePerspectiveGuide("C_OPERATIONS").indexOf("GC-OPS-06") !== -1 &&
+        p.generatePerspectiveGuide("MEETING_SHARED").indexOf("GC-MTG-03") !== -1
+      );
+      var checks = {
+        householdOsSpine: spineLive,
+        sandraGoldenSource: !!(sandraPack && sandraPack.entities && sandraPack.entities.length >= 4 && String(sandraPack.sourceWorkbook || "").indexOf("Accounting_2026_by_Company.xlsx") !== -1),
+        guidedConduct24of24ZeroDead: (audit.total === 24 && audit.live === 24 && audit.dead === 0),
+        deepLinkVirtualVideoReady: (typeof p.launchFromDeepLink === "function" && typeof p.buildDeepLink === "function"),
+        all4PerspectiveGuidesReady: guidesAll4,
+        brandingTokensLocked: brandTokens,
+        zeroSimulatedAndZero176M: (noSim && no176)
+      };
+      var passed = Object.keys(checks).filter(function (k) { return !!checks[k]; }).length;
+      var total = Object.keys(checks).length;
+      return {
+        version: "phase7-r134",
+        passed: passed,
+        total: total,
+        ready: (passed === total),
+        retentionStandard: "5 years",
+        checks: checks
+      };
+    };
+
+    var origOpen = p.openShell;
+    if (typeof origOpen === "function" && !p._gc7ShellWrapped) {
+      p._gc7ShellWrapped = true;
+      p.openShell = function () {
+        var r = origOpen();
+        var panel = doc.getElementById("gc6-coverage-panel");
+        if (panel && !panel.querySelector("#gc7-readiness-badge")) {
+          var rd = p.runProductionReadinessAudit();
+          var hdr = panel.querySelector(".gc6-hdr");
+          if (hdr) {
+            var rb = doc.createElement("span");
+            rb.id = "gc7-readiness-badge";
+            rb.className = "gc7-ready-pill";
+            rb.textContent = "Production UI Ready · " + rd.passed + "/" + rd.total + " PASS";
+            hdr.appendChild(rb);
+          }
+          var filters = panel.querySelector(".gc6-filters");
+          if (filters && !filters.querySelector('button[data-gc6-guide="MEETING_SHARED"]')) {
+            var mb = doc.createElement("button");
+            mb.type = "button";
+            mb.className = "gc6-fbtn";
+            mb.setAttribute("data-gc6-guide", "MEETING_SHARED");
+            mb.textContent = "📘 Meeting Guide";
+            mb.onclick = function () {
+              var out = doc.getElementById("gc-persp-a-output");
+              if (out) {
+                out.hidden = false;
+                out.textContent = p.generatePerspectiveGuide("MEETING_SHARED");
+              }
+            };
+            filters.appendChild(mb);
+          }
+          if (!panel.querySelector("#gc7-deeplink-bar")) {
+            var dl = doc.createElement("div");
+            dl.id = "gc7-deeplink-bar";
+            dl.className = "gc7-deeplink-note";
+            dl.innerHTML =
+              '<span><strong style="color:#F2C96B;">Phase 7 Deep-Link Virtual Video Ready:</strong> Guide chapters launch any of 24/24 tasks via <code>#gc6=TASK_ID&amp;mode=video</code></span>' +
+              '<button type="button" class="gc6-act-btn" id="gc7-test-deeplink-btn">▶ Test Deep-Link (GC-CLI-01)</button>';
+            panel.appendChild(dl);
+            var tb = dl.querySelector("#gc7-test-deeplink-btn");
+            if (tb) {
+              tb.onclick = function () {
+                var back = doc.getElementById("gc-phase1-back");
+                if (back) back.style.display = "none";
+                p.launchFromDeepLink("#gc6=GC-CLI-01&mode=video");
+              };
+            }
+          }
+        }
+        return r;
+      };
+    }
+
+    // Auto-launch if outer or inner URL already carries #gc6=...
+    try {
+      var initialHash = (win.location && win.location.hash) || (window.location && window.location.hash) || "";
+      if (parseDeepLink(initialHash) && !win.__gc7AutoLaunched) {
+        win.__gc7AutoLaunched = true;
+        setTimeout(function () { p.launchFromDeepLink(initialHash); }, 350);
+      }
+    } catch (e) {}
+  }
+
+  function mountR134(doc) {
+    if (!doc) return;
+    ensureR134Css(doc);
+    upgradeConductPhase7(doc);
+  }
+
+  window.__mountR134 = mountR134;
+
+  var _r134Tries = 0;
+  var _r134Timer = setInterval(function () {
+    _r134Tries++;
+    try {
+      var frs = document.querySelectorAll("iframe");
+      for (var i = 0; i < frs.length; i++) {
+        var d = frs[i].contentDocument;
+        if (d && d.head && d.getElementById("app")) {
+          mountR134(d);
+          if (_r134Tries > 30) { clearInterval(_r134Timer); return; }
+        }
+      }
+    } catch (e) {}
+    if (_r134Tries > 180) clearInterval(_r134Timer);
+  }, 180);
+})();
+</script>
+
 <script id="walk7-gloss-all-js">
 (function () {
   "use strict";
@@ -10973,6 +11162,7 @@
     try { if (typeof window.__mountR131 === "function") window.__mountR131(doc); } catch (e) {}
     try { if (typeof window.__mountR132 === "function") window.__mountR132(doc); } catch (e) {}
     try { if (typeof window.__mountR133 === "function") window.__mountR133(doc); } catch (e) {}
+    try { if (typeof window.__mountR134 === "function") window.__mountR134(doc); } catch (e) {}
   }
 
   var appF = document.getElementById("app");
