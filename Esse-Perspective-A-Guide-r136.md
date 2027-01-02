@@ -1,6 +1,6 @@
-# Esse Equinetics — Perspective A (Investment Adviser) Complete Living Guide (r135)
+# Esse Equinetics — Perspective A (Investment Adviser) Complete Living Guide (r136)
 
-- **Generated From:** Guided Conduct Phase 6 Full-Coverage Task Registry (`phase6-r135`, `24/24` total platform tasks, `11/11` Perspective A tasks, `0` dead targets)
+- **Generated From:** Guided Conduct Phase 6 Full-Coverage Task Registry (`phase6-r136`, `24/24` total platform tasks, `11/11` Perspective A tasks, `0` dead targets)
 - **Household of Record:** Thomas & Tina Jones (`HH-JONES-SAMPLE-001`) · Net Worth **`$6,775,064`** · Annual Income **`$202,200`** · Firm AUM **`$485,000,000`** (Operations/Compliance only)
 - **Sandra Golden Source (Jan–Nov 2026 Closed Actuals):** Revenue **`$217,619`** · Expenses **`$163,574`** (incl. **`$121,714`** Esse Homes Mgt S Corp shared costs — NEVER `$0`) · Financing **`$323,390`** · Net **`-$269,345`** · Forecast isolated · Personal excluded (`0` posted) · Woodcott 5% via Esse ONLY · Backchurch GBP `@ 1.35` noted · December 2026 Monthly Close gated on explicit Earie approval.
 - **Supported Modes (Every Task):** Animated `Show me` Virtual Video · Interactive `Guide me` · Safe `Do it with me` (hard-stopping at every ruled human gate) · Reduced-Motion `Storyboard`.

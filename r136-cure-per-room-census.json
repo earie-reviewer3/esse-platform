@@ -1,0 +1,101 @@
+{
+  "rooms": {
+    "Adviser & Money Management": {
+      "hasMoneyColorPanel": true,
+      "mcChips": 40,
+      "simCount": 0,
+      "totalBtns": 312,
+      "flatBtns": 0,
+      "totalCards": 20,
+      "flatCards": 0,
+      "ovf": 0
+    },
+    "Real Estate Management": {
+      "hasMoneyColorPanel": true,
+      "mcChips": 13,
+      "simCount": 0,
+      "totalBtns": 297,
+      "flatBtns": 0,
+      "totalCards": 9,
+      "flatCards": 0,
+      "ovf": 0
+    },
+    "Portfolio Management": {
+      "hasMoneyColorPanel": true,
+      "mcChips": 16,
+      "simCount": 0,
+      "totalBtns": 210,
+      "flatBtns": 0,
+      "totalCards": 10,
+      "flatCards": 0,
+      "ovf": 0
+    },
+    "Digital Assets": {
+      "hasMoneyColorPanel": true,
+      "mcChips": 11,
+      "simCount": 0,
+      "totalBtns": 201,
+      "flatBtns": 0,
+      "totalCards": 5,
+      "flatCards": 0,
+      "ovf": 0
+    },
+    "BD Trader Pro": {
+      "hasMoneyColorPanel": true,
+      "mcChips": 13,
+      "simCount": 0,
+      "totalBtns": 120,
+      "flatBtns": 0,
+      "totalCards": 5,
+      "flatCards": 0,
+      "ovf": 0
+    },
+    "Compliance and Operation": {
+      "hasMoneyColorPanel": true,
+      "mcChips": 13,
+      "simCount": 0,
+      "totalBtns": 294,
+      "flatBtns": 0,
+      "totalCards": 21,
+      "flatCards": 0,
+      "ovf": 0
+    },
+    "Client": {
+      "hasMoneyColorPanel": true,
+      "mcChips": 16,
+      "simCount": 0,
+      "totalBtns": 66,
+      "flatBtns": 0,
+      "totalCards": 6,
+      "flatCards": 0,
+      "ovf": 0
+    }
+  },
+  "cureChecks": {
+    "playerVersion": "r136",
+    "deadVersion": "r136",
+    "covVersion": "r136",
+    "srcVersion": "r136",
+    "readinessVersion": "r136",
+    "readinessPassed": 10,
+    "readinessTotal": 10,
+    "readinessReady": true,
+    "badgeText": "Production UI Sign-Off · 10/10 PASS",
+    "packRelease": "r136",
+    "packVersion": "r136",
+    "inf02Category": "CAT-EARNED",
+    "proveOutputVisible": true,
+    "proveOutputText": "PROVE IT (5-YEAR AUDIT REPLAY · r136) · Task: PLATFORM-AUDIT · Event: EVT-R136-INIT-001 (API_SEAM_INITIALISED) · Mode: OFFLINE_DETERMINISTIC · Dec Forecast Held: true · Monthly Close Locked: true · Retention: 5 years",
+    "rowProveBtns": 24
+  },
+  "ovf960Client": 0,
+  "summary": {
+    "all7Mc": true,
+    "all7ZeroFlatBtns": true,
+    "all7ZeroFlatCards": true,
+    "all7ZeroSim": true,
+    "all7ZeroOvf": true
+  },
+  "errors": [],
+  "allPass": true
+}
