@@ -1,32 +1,28 @@
-# `r137` SITE & GUIDE DELTA NOTES (`DELTA-NOTES.md`)
+# `r138` SITE & GUIDE DELTA NOTES (`DELTA-NOTES.md`)
 
-- **Commission:** `GO-UI-R137-FILE` (pre-authorised adoption on Approver independent verification PASS `04:40/04:48 ET 2 Jan 2027`).
-- **Filed Platform Build of Record:** `ESSE-Equinetics-Platform-v6-r137.html`
-  - **Exact Size:** `15,720,826 B` (`15720826` bytes)
-  - **SHA-256:** `5cfba376cea49a3bb552d09413f6668983b1e697c1a3ab3ff5ab887f6010d84a`
-  - **Baseline Superseded:** `ESSE-Equinetics-Platform-v6-r136.html` (`15,699,503 B`, `sha256 88fd035e…`, retired unchanged to `Archive/retired/`; predecessor pack `Esse-Final-Pack-r136` archived to `Archive/`)
+- **Commission:** `GO-UI-R138-FILE`.
+- **Filed Platform Build of Record:** `ESSE-Equinetics-Platform-v6-r138.html` (`15,741,493 B`, `sha256 81404410ae55d2ca857ccbbd5bd1d00a09280d25aa362a06cbadec1563bbe728`)
+- **Baseline Superseded:** `ESSE-Equinetics-Platform-v6-r137.html` (`15,720,826 B`, `sha256 5cfba376…`, retired unchanged to `Archive/retired/`; predecessor pack `Esse-Final-Pack-r137` archived to `Archive/`)
 - **Records Retention Standard:** **Five years everywhere**.
 
-## Published File Inventory (Verified On Disk)
-
-| File (in `site-publish-r137/`) | Exact Size | SHA-256 (12) |
+| File (in `site-publish-r138/`) | Exact Size | SHA-256 (12) |
 | --- | ---: | --- |
-| `ESSE-Equinetics-Platform-v6-r137.html` | 15,720,826 B | `5cfba376cea4…` |
-| `index.html` | 9,403 B | `bbb1d645fd40…` |
-| `index-designed-r137.html` | 9,403 B | `bbb1d645fd40…` |
-| `End-to-End-Demo-Walkthrough-r137.md` | 18,118 B | `1ec9a58250a0…` |
-| `Esse-Perspective-A-Guide-r137.md` | 10,201 B | `02ed95807eb5…` |
-| `Esse-Perspective-B-Guide-r137.md` | 1,657 B | `7a36b6c18a7b…` |
-| `Esse-Perspective-C-Guide-r137.md` | 2,364 B | `d21e8b4fe341…` |
-| `Esse-Meeting-Mode-Guide-r137.md` | 1,168 B | `94b7c0f133c4…` |
+| `ESSE-Equinetics-Platform-v6-r138.html` | 15,741,493 B | `81404410ae55…` |
+| `index.html` | 9,403 B | `b76e7a1d7760…` |
+| `index-designed-r138.html` | 9,403 B | `b76e7a1d7760…` |
+| `End-to-End-Demo-Walkthrough-r138.md` | 18,118 B | `167b072b5ed7…` |
+| `Esse-Perspective-A-Guide-r138.md` | 10,201 B | `2ad018f139ce…` |
+| `Esse-Perspective-B-Guide-r138.md` | 1,657 B | `88f40a9214cb…` |
+| `Esse-Perspective-C-Guide-r138.md` | 2,364 B | `014062dd1c88…` |
+| `Esse-Meeting-Mode-Guide-r138.md` | 1,168 B | `d7e0adb5b61c…` |
 | `Esse-Branding-Standard.md` | 3,079 B | `79351581b844…` |
-| `Guide-Ch01-AMM-v3-A4-R65.html` | 43,880,287 B | `d332dc72d611…` |
-| `Guide-Ch02-REM-v3-A4-R65.html` | 21,943,810 B | `f4492efb3291…` |
-| `Guide-Ch03-BD-v3-A4-R65.html` | 23,370,527 B | `f062d5d7c016…` |
-| `Guide-Ch04-DA-v3-A4-R65.html` | 12,494,406 B | `fc94c0cd6ac5…` |
-| `Guide-Ch05-PM-v3-A4-R65.html` | 22,617,755 B | `0af365d4ed84…` |
-| `Guide-Ch06-CO-v3-A4-R65.html` | 34,734,442 B | `efa82586eedf…` |
-| `Guide-Ch07-CLI-v3-A4-R65.html` | 3,915,840 B | `24ac5861633e…` |
-| `Guide-Ch08-CUS-v3-A4-R65.html` | 10,386,462 B | `c156e3e6270e…` |
-| `Guide-Ch09-CLIENT-v3-A4-R65.html` | 18,895,615 B | `bbea21028762…` |
-| `Walkthrough-Checklist-Supplement-PropertyProBooks-r65.html` | 72,423,253 B | `420a557f717f…` |
+| `Guide-Ch01-AMM-v3-A4-R65.html` | 43,881,001 B | `302460636598…` |
+| `Guide-Ch02-REM-v3-A4-R65.html` | 21,944,514 B | `8ab073084b29…` |
+| `Guide-Ch03-BD-v3-A4-R65.html` | 23,371,227 B | `d16390f3f897…` |
+| `Guide-Ch04-DA-v3-A4-R65.html` | 12,495,106 B | `6f805e2180f8…` |
+| `Guide-Ch05-PM-v3-A4-R65.html` | 22,618,455 B | `0d0516ee304c…` |
+| `Guide-Ch06-CO-v3-A4-R65.html` | 35,578,444 B | `100416d161fd…` |
+| `Guide-Ch07-CLI-v3-A4-R65.html` | 3,916,541 B | `a38773988458…` |
+| `Guide-Ch08-CUS-v3-A4-R65.html` | 10,387,163 B | `dc4411b2e7f0…` |
+| `Guide-Ch09-CLIENT-v3-A4-R65.html` | 18,896,323 B | `6737054fd222…` |
+| `Walkthrough-Checklist-Supplement-PropertyProBooks-r65.html` | 72,423,253 B | `74baf3abddd8…` |

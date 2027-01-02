@@ -1,6 +1,6 @@
-# Esse Equinetics — Perspective B (Client Wealth Cockpit) Living Guide (r137)
+# Esse Equinetics — Perspective B (Client Wealth Cockpit) Living Guide (r138)
 
-- **Generated From:** Guided Conduct Phase 7 Multi-Perspective Living Guide Sync (`phase7-r137`, `4/4` Client tasks, `0` dead targets)
+- **Generated From:** Guided Conduct Phase 7 Multi-Perspective Living Guide Sync (`phase7-r138`, `4/4` Client tasks, `0` dead targets)
 - **Household of Record:** Thomas & Tina Jones (`HH-JONES-SAMPLE-001`) · Net Worth **`$6,775,064`** · Annual Income **`$202,200`**
 - **Default Permission State:** **Partially Managed · Viewing Only** (action controls locked; read-only inspection enabled everywhere; Unmanaged self-directed acknowledgement unlocks client action only where permitted).
 - **Source Lineage:** Plain-English **`Where this figure comes from`** hover preview + click Source Drawer on every headline figure, bar, flow, and chart segment (disguised identifiers).
