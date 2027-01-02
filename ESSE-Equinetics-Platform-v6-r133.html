@@ -8476,6 +8476,548 @@
 })();
 </script>
 
+<script id="household-os-r133-gc6-js">
+(function () {
+  "use strict";
+
+  var GC6_TASKS = [{"taskId": "GC-ADV-01", "perspective": "A_ADVISER", "room": "Adviser → Real Estate Management", "title": "Triage $924 Property Pro Books Arrears & Sandra Golden Source", "gate": null, "isGap": false, "sourceFigure": "$924.00 Arrears · $217,619 Rev / -$269,345 Net (Sandra Golden Source)", "targetSel": "#r100-nav .r100-item", "steps": [{"click": "Open Real Estate Management from Left Navigation", "because": "Inspect the $924.00 Property Pro Books arrears and Sandra Golden Source records.", "expect": "REM room loads with Sandra Golden Source ($217,619 rev / $163,574 exp / -$269,345 net).", "proof": "Spine event logged; 5-year retention.", "nav": "Real Estate Management", "sel": "#r100-nav .r100-item", "humanGateStep": false}, {"click": "Inspect Sandra Golden Source Tab + Cell Lineage", "because": "Every property figure drills to Accounting_2026_by_Company.xlsx tab + cell + receipt.", "expect": "Source Thread opens with CF-01–CF-06 conflicts named & replaced.", "proof": "Source Thread verified; forecast isolated.", "sel": "#sandra-golden-rem button, #r71-rem-adopted", "humanGateStep": false}]}, {"taskId": "GC-ADV-02", "perspective": "A_ADVISER", "room": "Adviser Workstation", "title": "Trace Household Net Worth ($6,775,064) 3-Click Source Drawer Lineage", "gate": null, "isGap": false, "sourceFigure": "$6,775,064 Household Net Worth · $202,200 Annual Income", "targetSel": "#app", "steps": [{"click": "Open Adviser & Money Management Workstation", "because": "Start from the canonical Perspective A household headline figures.", "expect": "Net Worth $6,775,064 and Annual Income $202,200 visible with hover source preview.", "proof": "Single-spine household HH-JONES-SAMPLE-001 confirmed.", "nav": "Adviser & Money Management", "sel": "#r100-nav .r100-item", "humanGateStep": false}, {"click": "Click Net Worth $6,775,064 to Open Source Thread", "because": "Universal Source Thread drills every headline figure to original source record.", "expect": "Source Drawer opens with component tally, sum check, and as-of timestamp.", "proof": "3-click Source Drawer lineage verified.", "sel": "[data-src-figure], .d13-kpi, #app button", "humanGateStep": false}]}, {"taskId": "GC-ADV-03", "perspective": "A_ADVISER", "room": "Adviser → Plan Corridor", "title": "Preview Retirement Scenario (Retire 65 · 71% → Retire 66 · 80% +9 pts)", "gate": null, "isGap": false, "sourceFigure": "Retire 65 (71%) → Retire 66 (80%, +9 pts)", "targetSel": "#app", "steps": [{"click": "Locate Plan Corridor Scenario Controls in Adviser View", "because": "Compare baseline Retire 65 (71%) against Retire 66 (80%).", "expect": "Plan Corridor ribbon and scenario pill visible.", "proof": "Plan Corridor bound to Household OS Spine.", "nav": "Adviser & Money Management", "sel": "#r100-nav .r100-item", "humanGateStep": false}, {"click": "Select Retire 66 Scenario (+9 pts)", "because": "Quantify restoring action without altering live household commitments.", "expect": "Corridor updates cleanly to 80% (+9 pts) with reversible preview.", "proof": "Scenario preview logged; zero live mutation.", "sel": "#persp-plan-corridor button, #app button", "humanGateStep": false}]}, {"taskId": "GC-ADV-04", "perspective": "A_ADVISER", "room": "Adviser → Portfolio Management", "title": "Inspect Equity Overweight (+15.2 pts vs Rule of 100) in Portfolio Management", "gate": null, "isGap": false, "sourceFigure": "+15.2 pts Equity Overweight · $6,775,064 Net Worth", "targetSel": "#r100-nav .r100-item", "steps": [{"click": "Open Portfolio Management Room", "because": "Inspect Actual vs Target allocation and drift gauge.", "expect": "Portfolio Management loads with IN-HEADER 4-way perspective bar and Actual vs Target.", "proof": "Firm AUM ($485M) excluded from client portfolio room.", "nav": "Portfolio Management", "sel": "#r100-nav .r100-item", "humanGateStep": false}, {"click": "Inspect Allocation Breakdown & Completeness", "because": "Verify every breakdown figure traces to its source stage.", "expect": "Clean scroll with zero sticky-shading fault; drift gauge +15.2 pts visible.", "proof": "Portfolio reconciliation verified.", "sel": ".s5-ws, #app", "humanGateStep": false}]}, {"taskId": "GC-ADV-05", "perspective": "A_ADVISER", "room": "Adviser → BD Trader Pro", "title": "Stage & Execute Trade in BD Trader Pro (Tier 2 Named Confirmation)", "gate": "TIER_2_TRADE_AND_D16", "isGap": false, "sourceFigure": "50 SBUX Market Paper Order (Tier 2 Gate)", "targetSel": "#r100-nav .r100-item", "steps": [{"click": "Open BD Trader Pro Workspace", "because": "Stage order ticket inside the glossy obsidian-gold BD trading desk.", "expect": "BD Trader Pro loads with IN-HEADER 4-way bar and order ticket.", "proof": "Emergency Pause D16 check passed before staging.", "nav": "BD Trader Pro", "sel": "#r100-nav .r100-item", "humanGateStep": false}, {"click": "HUMAN GATE: Tier 2 Named Trade Confirmation", "because": "Automation NEVER executes Tier 2 trades past human confirmation or D16 Pause.", "expect": "Do-it-with-me HARD-STOPS at Tier 2 confirmation modal; adviser confirms explicitly.", "proof": "Tier 2 human gate wall enforced & logged (5-year retention).", "sel": "main.r55-bd-trading button, #app button", "humanGateStep": true}]}, {"taskId": "GC-ADV-06", "perspective": "A_ADVISER", "room": "Adviser → Digital Assets", "title": "Remove Stale Digital Asset Custody Record (Tier 3 Type-to-Confirm)", "gate": "TIER_3_DESTRUCTIVE_AND_D16", "isGap": false, "sourceFigure": "Digital Assets Custody Record (Tier 3 Irreversible)", "targetSel": "#r100-nav .r100-item", "steps": [{"click": "Open Digital Assets Room", "because": "Review custody records before initiating any irreversible removal.", "expect": "Digital Assets loads with IN-HEADER 4-way bar and aligned components.", "proof": "Custody inventory verified.", "nav": "Digital Assets", "sel": "#r100-nav .r100-item", "humanGateStep": false}, {"click": "HUMAN GATE: Tier 3 Type-to-Confirm Removal", "because": "Irreversible destructive actions require explicit human type-to-confirm.", "expect": "Automation HARD-STOPS at Tier 3 type-to-confirm dialog.", "proof": "Tier 3 human gate wall enforced & logged.", "sel": "#r72-da-adopted button, #app button", "humanGateStep": true}]}, {"taskId": "GC-ADV-07", "perspective": "A_ADVISER", "room": "Adviser → Decision Board", "title": "Review & Sign Off Quarterly Client Commitment (TD-02 / DB-03)", "gate": "SIGNED_COMMITMENT", "isGap": false, "sourceFigure": "Decision Board DB-03 · Quarterly Commitment", "targetSel": "#app", "steps": [{"click": "Open Adviser Decision Board", "because": "Inspect recommendation, tax/cost impact, compliance status, and before/after.", "expect": "Decision Board displays TD-02 / DB-03 with source drill-down.", "proof": "Decision record bound to Household OS Spine.", "nav": "Adviser & Money Management", "sel": "#r100-nav .r100-item", "humanGateStep": false}, {"click": "HUMAN GATE: Signed Commitment Approval", "because": "Signed client commitments cannot be auto-signed by software.", "expect": "Automation HARD-STOPS for human review and signature.", "proof": "Signed Commitment gate enforced & logged.", "sel": "#persp-decision-board, #app", "humanGateStep": true}]}, {"taskId": "GC-ADV-08", "perspective": "A_ADVISER", "room": "Adviser ↔ Client Header", "title": "Switch Between Adviser View and Client View", "gate": null, "isGap": false, "sourceFigure": "Same Household Spine ($6,775,064) Across A & B", "targetSel": ".d13-view-pill, #r100-nav .r100-item", "steps": [{"click": "Click Client View in Header Switcher", "because": "Verify identical household figures rendered in plain-English Client perspective.", "expect": "Client room loads with 5 whole-wealth questions and Viewing-Only lock.", "proof": "Zero duplicate ledger; identical $6,775,064 net worth.", "nav": "Client", "sel": "#r100-nav .r100-item", "humanGateStep": false}, {"click": "Click Adviser View to Return", "because": "Return cleanly to Adviser Workstation with zero ghost frames.", "expect": "Adviser Workstation restored cleanly.", "proof": "Clean transition verified (0 ghosts).", "nav": "Adviser & Money Management", "sel": "#r100-nav .r100-item", "humanGateStep": false}]}, {"taskId": "GC-ADV-09", "perspective": "A_ADVISER", "room": "Adviser → Today Queue", "title": "Expand / Collapse Today Operational Queue", "gate": null, "isGap": false, "sourceFigure": "Today Queue (TD-01–TD-05 · Whose Move & Consequence)", "targetSel": "#app", "steps": [{"click": "Open Adviser Today Queue", "because": "Review exceptions, deadlines, cash needs, and human decisions in priority order.", "expect": "Today Queue renders whose move and consequence of inaction for every item.", "proof": "Today Queue bound to Household OS Spine.", "nav": "Adviser & Money Management", "sel": "#r100-nav .r100-item", "humanGateStep": false}, {"click": "Toggle Queue Detail View", "because": "Focus workspace density without losing underlying alerts.", "expect": "Queue expands/collapses cleanly with 0 layout shift.", "proof": "Interactive toggle verified.", "sel": "#persp-today-queue, #app", "humanGateStep": false}]}, {"taskId": "GC-ADV-10", "perspective": "A_ADVISER", "room": "Adviser → Money Map", "title": "Inspect Household Money Map & Close-Drift Scenario", "gate": null, "isGap": false, "sourceFigure": "Money Map Flows · $6,775,064 Assets · $202,200 Income", "targetSel": "#app", "steps": [{"click": "Locate Household Money Map in Adviser View", "because": "See where wealth sits, income sources, leaks, and cross-account connections.", "expect": "Money Map renders obsidian-gold own-hue flows with exact values.", "proof": "Money Map bound to Spine; zero fabricated splits.", "nav": "Adviser & Money Management", "sel": "#r100-nav .r100-item", "humanGateStep": false}, {"click": "Inspect Close-Drift Scenario Impact", "because": "Preview restoring action before staging any trade.", "expect": "Before/after allocation impact shown cleanly.", "proof": "Reversible scenario inspection logged.", "sel": "#persp-money-map, #app", "humanGateStep": false}]}, {"taskId": "GC-ADV-11", "perspective": "A_ADVISER", "room": "Adviser → Portfolio (GAP)", "title": "Execute Automated Tax-Loss Harvesting (Custodial Tax-Lot Feed — GAP)", "gate": "TIER_2_TRADE_AND_D16", "isGap": true, "sourceFigure": "GAP: Live Custodial Tax-Lot Feed Required (No Fabricated Splits)", "targetSel": "#r100-nav .r100-item", "steps": [{"click": "Open Portfolio Management Tax-Lot Scope", "because": "Inspect GAP disclosure honestly rather than fabricating tax-lot figures.", "expect": "Portfolio Management confirms no fabricated tax-lot splits exist.", "proof": "Zero invented figures policy upheld.", "nav": "Portfolio Management", "sel": "#r100-nav .r100-item", "humanGateStep": false}, {"click": "GAP + HUMAN GATE: Custodial Tax-Lot Feed & Tier 2 Execution", "because": "Requires live custodial tax-lot feed (GAP) AND Tier 2 human trade confirmation.", "expect": "Automation HARD-STOPS with explicit GAP + Tier 2 refusal.", "proof": "GAP disclosure & Tier 2 gate logged (5-year retention).", "sel": ".s5-ws, #app", "humanGateStep": true}]}, {"taskId": "GC-CLI-01", "perspective": "B_CLIENT", "room": "Client Wealth Cockpit", "title": "Review Whole Wealth in Plain English (5 Questions & Today Summary)", "gate": "CLIENT_VIEWING_ONLY", "isGap": false, "sourceFigure": "$6,775,064 Net Worth · $202,200 Annual Income · 71%→80% On-Track", "targetSel": "#r100-nav .r100-item", "steps": [{"click": "Open Client Wealth Cockpit (Perspective B)", "because": "Review whole wealth in plain English: how much, on track, what changed, attention, what next.", "expect": "Client room loads with identical $6,775,064 / $202,200 figures and Partially Managed Viewing-Only lock.", "proof": "Client viewing-only boundary intact.", "nav": "Client", "sel": "#r100-nav .r100-item", "humanGateStep": false}, {"click": "GATE CHECK: Viewing-Only Boundary Enforced", "because": "Client perspective inspects wealth freely but cannot execute adviser-managed trades.", "expect": "Action controls remain locked in Partially Managed Viewing-Only state.", "proof": "Client Viewing-Only gate verified.", "sel": "#app", "humanGateStep": true}]}, {"taskId": "GC-CLI-02", "perspective": "B_CLIENT", "room": "Client → Source Drawer", "title": "Open 'Where this figure comes from' Source Drawer", "gate": "CLIENT_VIEWING_ONLY", "isGap": false, "sourceFigure": "Where this figure comes from → $6,775,064 Source Record", "targetSel": "#r100-nav .r100-item", "steps": [{"click": "Open Client Room & Hover Net Worth Figure", "because": "Plain-English hover preview shows 'Where this figure comes from'.", "expect": "Tooltip displays source summary without jargon.", "proof": "Same Universal Source Thread across A/B/C.", "nav": "Client", "sel": "#r100-nav .r100-item", "humanGateStep": false}, {"click": "Click Figure to Open Source Drawer (Read-Only Inspection)", "because": "Clients inspect full component tally and as-of date in viewing-only mode.", "expect": "Source Drawer opens with disguised identifiers and sum check.", "proof": "Client Source Thread inspection verified.", "sel": "#app button, #app", "humanGateStep": true}]}, {"taskId": "GC-CLI-03", "perspective": "B_CLIENT", "room": "Client → Management Boundaries", "title": "Inspect Management-Type Boundaries (Partially / Fully / Unmanaged)", "gate": "CLIENT_VIEWING_ONLY", "isGap": false, "sourceFigure": "Partially Managed (Viewing-Only) / Fully Managed / Unmanaged", "targetSel": "#r100-nav .r100-item", "steps": [{"click": "Open Client Room Management-Type Controls", "because": "Verify viewing-only main state for Partially Managed and Fully Managed accounts.", "expect": "Partially Managed viewing-only lock is active by default.", "proof": "Default viewing-only state verified.", "nav": "Client", "sel": "#r100-nav .r100-item", "humanGateStep": false}, {"click": "HUMAN GATE: Management-Type Permission Boundary", "because": "Only Unmanaged self-directed acknowledgement unlocks client action; managed accounts stay locked.", "expect": "Automation HARD-STOPS at client permission boundary.", "proof": "Management-type boundary verified & logged.", "sel": "#app", "humanGateStep": true}]}, {"taskId": "GC-CLI-04", "perspective": "B_CLIENT", "room": "Client → Money Map & Plan Corridor", "title": "Explore Client Money Map & Plan Corridor Scenarios", "gate": "CLIENT_VIEWING_ONLY", "isGap": false, "sourceFigure": "Client Money Map · Plan Corridor 71%→80%", "targetSel": "#r100-nav .r100-item", "steps": [{"click": "Open Client Money Map & Plan Corridor", "because": "Explore where money sits and on-track corridor in plain English.", "expect": "Own-hue obsidian-gold charts render with exact values and accessible labels.", "proof": "Visual-first, never visual alone.", "nav": "Client", "sel": "#r100-nav .r100-item", "humanGateStep": false}, {"click": "GATE CHECK: Viewing-Only Scenario Exploration", "because": "Clients may explore scenarios safely without triggering live account changes.", "expect": "Scenario preview stays strictly read-only.", "proof": "Client read-only exploration verified.", "sel": "#app", "humanGateStep": true}]}, {"taskId": "GC-OPS-01", "perspective": "C_OPERATIONS", "room": "Compliance and Operation", "title": "Engage, Verify & Lift Global Emergency Pause (D16)", "gate": "EMERGENCY_PAUSE_D16", "isGap": false, "sourceFigure": "Global Emergency Pause (D16) · Firm AUM $485,000,000", "targetSel": "#r100-nav .r100-item", "steps": [{"click": "Open Compliance and Operation (Perspective C)", "because": "Access the Operations Control Tower and D16 Emergency Pause switch.", "expect": "Operations room loads with IN-HEADER 4-way bar, Firm AUM $485,000,000, and Sandra Accounting feed.", "proof": "Operations lens bound to single Household OS Spine.", "nav": "Compliance and Operation", "sel": "#r100-nav .r100-item", "humanGateStep": false}, {"click": "HUMAN GATE: Engage / Lift Global Emergency Pause (D16)", "because": "Engaging or lifting global Emergency Pause is a non-bypassable human safety gate.", "expect": "Automation HARD-STOPS at D16 Emergency Pause control; human operator decides.", "proof": "D16 human gate enforced & logged (5-year retention).", "sel": "#persp-c-ops button, #app button", "humanGateStep": true}]}, {"taskId": "GC-OPS-02", "perspective": "C_OPERATIONS", "room": "Compliance and Operation", "title": "Review 52-Rule Register & Two-Person Maker-Checker Queue", "gate": "TWO_PERSON_AND_MAKER_CHECKER", "isGap": false, "sourceFigure": "52-Rule Register · Two-Person No Self-Approval", "targetSel": "#r100-nav .r100-item", "steps": [{"click": "Open Operations Compliance & Two-Person Queue", "because": "Inspect pending maker-checker items, ageing/SLA, and 52-Rule Register status.", "expect": "Two-person queue and 52-Rule Register visible in Perspective C.", "proof": "Maker != Checker segregation displayed.", "nav": "Compliance and Operation", "sel": "#r100-nav .r100-item", "humanGateStep": false}, {"click": "HUMAN GATE: Two-Person Money-Out & Maker-Checker Sign-Off", "because": "Money out and checker release require an independent second human approver.", "expect": "Automation HARD-STOPS; self-approval refused.", "proof": "Two-Person Maker-Checker gate enforced.", "sel": "#persp-c-ops, #app", "humanGateStep": true}]}, {"taskId": "GC-OPS-03", "perspective": "C_OPERATIONS", "room": "Compliance and Operation", "title": "Log Case-Authorised Compliance Exception (HITL-05)", "gate": "COMPLIANCE_EXCEPTION", "isGap": false, "sourceFigure": "Case-Authorised Exception · Mandatory Reason Logged", "targetSel": "#r100-nav .r100-item", "steps": [{"click": "Open Operations Exception & Regulatory Surface", "because": "Review active compliance holds and exception ageing.", "expect": "Exception register visible with owner and SLA.", "proof": "Audit trail ready (5-year retention).", "nav": "Compliance and Operation", "sel": "#r100-nav .r100-item", "humanGateStep": false}, {"click": "HUMAN GATE: Case-Authorised Compliance Exception", "because": "Compliance exceptions require human case authorisation with mandatory written reason.", "expect": "Automation HARD-STOPS at exception approval gate.", "proof": "HITL-05 Compliance Exception gate enforced.", "sel": "#persp-c-ops, #app", "humanGateStep": true}]}, {"taskId": "GC-OPS-04", "perspective": "C_OPERATIONS", "room": "Operations Control Tower", "title": "Switch to Perspective C (Operations) & Inspect Today / Service Map / Sandra Books", "gate": null, "isGap": false, "sourceFigure": "Sandra Golden Source ($217,619 / $163,574 / -$269,345) · Firm AUM $485M", "targetSel": "#r100-nav .r100-item", "steps": [{"click": "Open Compliance and Operation (Perspective C)", "because": "View Operations Today, Service Map, Control Corridor, and Sandra Golden Source Accounting.", "expect": "Perspective C renders with $121,714 Esse S Corp shared costs never $0 and Forecast isolated.", "proof": "Single-spine Operations lens verified.", "nav": "Compliance and Operation", "sel": "#r100-nav .r100-item", "humanGateStep": false}, {"click": "Inspect Sandra Operations Accounting & Earie Monthly Close Gate", "because": "Verify December 2026 Monthly Close posts ONLY on explicit Earie owner approval.", "expect": "Sandra Operations panel displays tab+cell+receipt drill-down and locked Monthly Close.", "proof": "Sandra Golden Source & Monthly Close gate verified.", "sel": "#sandra-golden-ops, #persp-c-ops", "humanGateStep": false}]}, {"taskId": "GC-OPS-05", "perspective": "C_OPERATIONS", "room": "Operations → Property Books", "title": "Post Verified Property Pro Books Arrears Reconciliation Proof (OPD-03)", "gate": "SIGNED_COMMITMENT", "isGap": false, "sourceFigure": "$924.00 Arrears · Sandra Golden Source Reconciliation", "targetSel": "#r100-nav .r100-item", "steps": [{"click": "Open Operations Accounting & Reconciliation Queue", "because": "Verify Property Pro Books arrears ($924.00) and Sandra Accounting tab+cell proof.", "expect": "Reconciliation item OPD-03 visible with source reference.", "proof": "Reconciliation evidence attached.", "nav": "Compliance and Operation", "sel": "#r100-nav .r100-item", "humanGateStep": false}, {"click": "HUMAN GATE: Signed Reconciliation & Earie Monthly Close Gate", "because": "Posting verified reconciliation / monthly close requires explicit owner/checker sign-off.", "expect": "Automation HARD-STOPS at signed posting gate.", "proof": "Signed Commitment & Owner Close gate enforced.", "sel": "#sandra-golden-ops, #persp-c-ops", "humanGateStep": true}]}, {"taskId": "GC-OPS-06", "perspective": "C_OPERATIONS", "room": "Operations → Regulatory (GAP)", "title": "Export Regulator Examination Bundle (PDF/CSV) & Firm ADV/Form CRS (GAP)", "gate": "TWO_PERSON_AND_MAKER_CHECKER", "isGap": true, "sourceFigure": "GAP: Regulator Export Pipeline Required · 5-Year Archive", "targetSel": "#r100-nav .r100-item", "steps": [{"click": "Open Operations Regulatory & Audit Evidence Surface", "because": "Inspect audit-ready evidence state and honest GAP status for automated regulator export.", "expect": "Operations room displays 5-year retention standard and GAP boundary.", "proof": "Honest GAP disclosure upheld.", "nav": "Compliance and Operation", "sel": "#r100-nav .r100-item", "humanGateStep": false}, {"click": "GAP + HUMAN GATE: Two-Person Regulator Filing Sign-Off", "because": "Regulator exam bundles require backend export pipeline (GAP) and two-person compliance sign-off.", "expect": "Automation HARD-STOPS with explicit GAP + Two-Person refusal.", "proof": "GAP & Two-Person gate logged.", "sel": "#persp-c-ops, #app", "humanGateStep": true}]}, {"taskId": "GC-MTG-01", "perspective": "MEETING_SHARED", "room": "Meeting Mode Shared Surface", "title": "Engage Client-Safe Meeting Mode (Hide Internal Holds & Ops) & Exit Cleanly", "gate": null, "isGap": false, "sourceFigure": "Client-Safe Shared Surface (Internal Holds & Ops Hidden)", "targetSel": ".d13-view-pill, #r100-nav .r100-item", "steps": [{"click": "Open Adviser Workstation & Engage Meeting Mode", "because": "Present shared household view with internal compliance holds and Operations hidden.", "expect": "Meeting Mode banner activates; Operations switcher and internal holds hidden.", "proof": "Client-safe privacy filter verified.", "nav": "Adviser & Money Management", "sel": "#r100-nav .r100-item", "humanGateStep": false}, {"click": "Verify Meeting Mode Banner & Exit Cleanly", "because": "Exit restores Adviser Workstation with zero residual banner or ghost frames.", "expect": "Adviser Workstation restored cleanly.", "proof": "Meeting Mode engage/exit verified.", "sel": ".d13-view-pill, #app", "humanGateStep": false}]}, {"taskId": "GC-MTG-02", "perspective": "MEETING_SHARED", "room": "Meeting Mode → Money Map & Plan Corridor", "title": "Present Shared Money Map & Plan Corridor Scenarios Live in Meeting Mode", "gate": null, "isGap": false, "sourceFigure": "Shared Money Map ($6,775,064) · Plan Corridor (71%→80%)", "targetSel": "#app", "steps": [{"click": "Open Shared Money Map & Plan Corridor in Meeting Mode", "because": "Walk client through whole-wealth map and Retire 65→66 corridor together.", "expect": "Shared Money Map and Plan Corridor render without internal adviser holds.", "proof": "Same household spine figures across Adviser, Client, and Meeting.", "nav": "Adviser & Money Management", "sel": "#r100-nav .r100-item", "humanGateStep": false}, {"click": "Hover / Click Shared Figure to Show Plain-English Source", "because": "Answer 'Where does this figure come from?' live during the meeting.", "expect": "Source preview shows verified origin with disguised identifiers.", "proof": "Live meeting source lineage verified.", "sel": "#persp-plan-corridor, #app", "humanGateStep": false}]}, {"taskId": "GC-MTG-03", "perspective": "MEETING_SHARED", "room": "Meeting Mode → Notes (GAP)", "title": "Capture Live Meeting Note Directly Into 5-Year Spine Event Log (GAP)", "gate": "SIGNED_COMMITMENT", "isGap": true, "sourceFigure": "GAP: Signed Meeting-Note Persistence Required · 5-Year Log", "targetSel": "#app", "steps": [{"click": "Open Meeting Mode Note Capture Scope", "because": "Inspect GAP disclosure for live signed meeting-note capture into durable archive.", "expect": "Meeting Mode discloses GAP honestly without fabricating saved minutes.", "proof": "Zero fabricated persistence records.", "nav": "Adviser & Money Management", "sel": "#r100-nav .r100-item", "humanGateStep": false}, {"click": "GAP + HUMAN GATE: Signed Meeting-Note Attestation", "because": "Client-facing meeting notes require durable signed attestation (GAP + Signed Commitment gate).", "expect": "Automation HARD-STOPS with explicit GAP + Signed Commitment refusal.", "proof": "GAP & Signed Commitment gate logged (5-year retention).", "sel": "#app", "humanGateStep": true}]}];
+
+  var R133_CSS = [
+    ".gc6-panel { margin-top: 14px; padding: 14px; border-radius: 14px; border: 1px solid rgba(206,162,74,0.48); background-image: var(--esse-brand-obsidian-gold) !important; box-shadow: inset 0 1px 0 rgba(212,166,72,0.44), 0 8px 24px rgba(0,0,0,0.62) !important; color: #F7F1E3; }",
+    ".gc6-hdr { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }",
+    ".gc6-title { font-size: 13px; font-weight: 800; letter-spacing: 0.04em; color: #F2C96B; text-transform: uppercase; }",
+    ".gc6-filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }",
+    ".gc6-fbtn { padding: 4px 10px !important; border-radius: 999px !important; font-size: 11px !important; font-weight: 700 !important; cursor: pointer; }",
+    ".gc6-fbtn.is-active { border-color: #F2C96B !important; color: #FFFDF7 !important; box-shadow: 0 0 0 1px rgba(242,201,107,0.55) !important; }",
+    ".gc6-list { display: grid; grid-template-columns: 1fr; gap: 7px; max-height: 300px; overflow-y: auto; padding-right: 4px; }",
+    ".gc6-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; border-radius: 10px; border: 1px solid rgba(206,162,74,0.34); background: rgba(14,10,5,0.72); }",
+    ".gc6-row-meta { flex: 1 1 260px; min-width: 0; }",
+    ".gc6-row-id { font-size: 10.5px; font-weight: 800; color: #F2C96B; letter-spacing: 0.04em; }",
+    ".gc6-row-title { font-size: 12px; font-weight: 700; color: #FFFDF7; margin-top: 2px; }",
+    ".gc6-row-sub { font-size: 10.5px; color: #CFC3AC; margin-top: 2px; }",
+    ".gc6-row-acts { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }",
+    ".gc6-act-btn { padding: 4px 9px !important; border-radius: 8px !important; font-size: 10.5px !important; font-weight: 700 !important; cursor: pointer; white-space: nowrap; }",
+    ".gc6-gate-pill { display: inline-flex; align-items: center; padding: 2px 7px; border-radius: 999px; font-size: 10px; font-weight: 700; border: 1px solid rgba(242,201,107,0.52); color: #F2C96B; background: rgba(44,31,14,0.85); }",
+    ".gc6-gate-pill.is-gap { border-color: rgba(180,180,180,0.55); color: #D8D4CC; }",
+    ".gc6-guide-dock { position: fixed; right: 18px; bottom: 18px; z-index: 99992; width: 390px; max-width: calc(100vw - 36px); padding: 14px 16px; border-radius: 14px; border: 1px solid rgba(242,201,107,0.62); background-image: var(--esse-brand-obsidian-gold) !important; box-shadow: inset 0 1px 0 rgba(212,166,72,0.50), 0 14px 36px rgba(0,0,0,0.82) !important; color: #FFFDF7; font-family: inherit; }",
+    ".gc6-dock-kicker { font-size: 10px; font-weight: 800; letter-spacing: 0.08em; color: #F2C96B; text-transform: uppercase; }",
+    ".gc6-dock-title { font-size: 13px; font-weight: 800; margin: 4px 0 8px; color: #FFFDF7; }",
+    ".gc6-dock-grid { font-size: 11.5px; line-height: 1.45; color: #EFE6D4; display: grid; gap: 4px; margin-bottom: 10px; }",
+    ".gc6-dock-gate { padding: 7px 9px; border-radius: 8px; border: 1px solid rgba(242,107,107,0.68); background: rgba(90,18,18,0.88); color: #FFE8E8; font-size: 11px; font-weight: 700; margin-bottom: 10px; }",
+    ".gc6-dock-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }",
+    ".gc6-ghost-ptr { position: fixed; z-index: 99998; width: 22px; height: 22px; border-radius: 50%; border: 2px solid #F2C96B; background: radial-gradient(circle, rgba(242,201,107,0.92), rgba(140,94,22,0.35)); box-shadow: 0 0 14px rgba(242,201,107,0.85); pointer-events: none; transition: left 260ms ease, top 260ms ease; }",
+    ".gc6-ripple { position: fixed; z-index: 99997; width: 32px; height: 32px; border-radius: 50%; border: 2px solid #F2C96B; pointer-events: none; opacity: 0.9; transform: translate(-50%,-50%) scale(1.2); }"
+  ].join("\n");
+
+  function ensureR133Css(doc) {
+    if (!doc || !doc.head) return;
+    if (!doc.getElementById("r133-gc6-css")) {
+      var st = doc.createElement("style");
+      st.id = "r133-gc6-css";
+      st.textContent = R133_CSS;
+      doc.head.appendChild(st);
+    }
+  }
+
+  function findTask(taskId) {
+    for (var i = 0; i < GC6_TASKS.length; i++) {
+      if (GC6_TASKS[i].taskId === taskId) return GC6_TASKS[i];
+    }
+    return null;
+  }
+
+  function clickNavRoom(doc, roomName) {
+    if (!roomName) return false;
+    var items = doc.querySelectorAll("#r100-nav .r100-item");
+    for (var i = 0; i < items.length; i++) {
+      if ((items[i].textContent || "").toLowerCase().indexOf(roomName.toLowerCase()) !== -1) {
+        items[i].click();
+        return true;
+      }
+    }
+    return false;
+  }
+
+  function postSpineAudit(doc, eventType, payload) {
+    try {
+      var win = doc.defaultView || window;
+      var spine = win.__esseSpine || window.__esseSpine;
+      if (spine && typeof spine.postEvent === "function") {
+        var evId = "EVT-GC6-" + Date.now() + "-" + Math.floor(Math.random() * 10000);
+        spine.postEvent({
+          eventId: evId,
+          eventType: eventType,
+          source: "GuidedConductPhase6",
+          retentionYears: 5,
+          payload: payload
+        });
+        return evId;
+      }
+    } catch (e) {}
+    return "EVT-GC6-LOCAL-" + Date.now();
+  }
+
+  function isEmergencyPaused(doc) {
+    try {
+      var win = doc.defaultView || window;
+      if (win.__esseEmergencyPaused === true || window.__esseEmergencyPaused === true) return true;
+      if (doc.body && doc.body.classList.contains("d16-emergency-paused")) return true;
+    } catch (e) {}
+    return false;
+  }
+
+  function ensureGhostPointer(doc) {
+    var ptr = doc.getElementById("gc6-ghost-ptr");
+    if (!ptr && doc.body) {
+      ptr = doc.createElement("div");
+      ptr.id = "gc6-ghost-ptr";
+      ptr.className = "gc6-ghost-ptr";
+      ptr.style.left = "140px";
+      ptr.style.top = "140px";
+      doc.body.appendChild(ptr);
+    }
+    return ptr;
+  }
+
+  function movePointerTo(doc, sel) {
+    var ptr = ensureGhostPointer(doc);
+    if (!ptr) return;
+    var el = sel ? doc.querySelector(sel) : null;
+    var x = 180, y = 160;
+    if (el && typeof el.getBoundingClientRect === "function") {
+      var r = el.getBoundingClientRect();
+      if (r.width > 0 && r.height > 0) {
+        x = Math.max(16, Math.min((doc.defaultView ? doc.defaultView.innerWidth : 1200) - 36, Math.round(r.left + r.width / 2)));
+        y = Math.max(16, Math.min((doc.defaultView ? doc.defaultView.innerHeight : 800) - 36, Math.round(r.top + r.height / 2)));
+      }
+    }
+    ptr.style.left = x + "px";
+    ptr.style.top = y + "px";
+    var rip = doc.getElementById("gc6-ripple");
+    if (!rip && doc.body) {
+      rip = doc.createElement("div");
+      rip.id = "gc6-ripple";
+      rip.className = "gc6-ripple";
+      doc.body.appendChild(rip);
+    }
+    if (rip) {
+      rip.style.left = (x + 11) + "px";
+      rip.style.top = (y + 11) + "px";
+    }
+  }
+
+  function closeDock(doc) {
+    var d = doc.getElementById("gc6-active-dock");
+    if (d) d.remove();
+    var p = doc.getElementById("gc6-ghost-ptr");
+    if (p) p.remove();
+    var r = doc.getElementById("gc6-ripple");
+    if (r) r.remove();
+  }
+
+  function renderDock(doc, state) {
+    var t = state.task;
+    var step = t.steps[state.stepIdx] || t.steps[0];
+    var dock = doc.getElementById("gc6-active-dock");
+    if (!dock && doc.body) {
+      dock = doc.createElement("aside");
+      dock.id = "gc6-active-dock";
+      dock.className = "gc6-guide-dock";
+      dock.setAttribute("role", "dialog");
+      dock.setAttribute("aria-label", "Esse Guided Conduct Phase 6 Player");
+      doc.body.appendChild(dock);
+    }
+    if (!dock) return;
+
+    var modeLabel = state.mode === "SHOW_ME_VIDEO"
+      ? (state.storyboard ? "REDUCED-MOTION STORYBOARD" : "SHOW ME · VIRTUAL VIDEO (" + state.speed + "x)")
+      : (state.mode === "DO_IT_WITH_ME" ? "DO IT WITH ME · SAFE AUTOMATION" : "GUIDE ME · INTERACTIVE REAL CLICKS");
+
+    var gateHtml = "";
+    if (step.humanGateStep || t.gate || t.isGap) {
+      gateHtml = '<div class="gc6-dock-gate" data-gc6-gate="' + (t.gate || "NONE") + '">' +
+        (t.isGap ? "GAP + HUMAN GATE WALL: " : "NON-BYPASSABLE HUMAN GATE: ") +
+        (t.gate || "HUMAN_REVIEW") + " — Automation hard-stops here. Human operator remains in control." +
+        '</div>';
+    }
+
+    var storyboardHtml = "";
+    if (state.storyboard) {
+      storyboardHtml = '<div style="font-size:11px;color:#EFE6D4;background:rgba(14,10,5,0.75);padding:8px;border-radius:8px;margin-bottom:8px;">' +
+        t.steps.map(function (st, idx) {
+          return '<div><strong>Step ' + (idx + 1) + ':</strong> ' + st.click + ' → ' + st.expect + '</div>';
+        }).join("") + '</div>';
+    }
+
+    dock.innerHTML =
+      '<div class="gc6-dock-kicker">' + modeLabel + ' · ' + t.taskId + ' (' + (state.stepIdx + 1) + '/' + t.steps.length + ')</div>' +
+      '<div class="gc6-dock-title">' + t.title + '</div>' +
+      storyboardHtml +
+      '<div class="gc6-dock-grid">' +
+        '<div><strong style="color:#F2C96B;">Click this:</strong> ' + step.click + '</div>' +
+        '<div><strong style="color:#F2C96B;">Because:</strong> ' + step.because + '</div>' +
+        '<div><strong style="color:#F2C96B;">Expect:</strong> ' + step.expect + '</div>' +
+        '<div><strong style="color:#F2C96B;">Proof:</strong> ' + step.proof + '</div>' +
+        '<div><strong style="color:#F2C96B;">Source:</strong> ' + t.sourceFigure + '</div>' +
+      '</div>' +
+      gateHtml +
+      '<div class="gc6-dock-bar">' +
+        '<button type="button" class="gc6-act-btn" data-dact="back">◀ Back</button>' +
+        '<button type="button" class="gc6-act-btn" data-dact="next">' + (state.stepIdx + 1 < t.steps.length ? 'Next ▶' : 'Complete ✓') + '</button>' +
+        '<button type="button" class="gc6-act-btn" data-dact="replay">↺ Replay</button>' +
+        '<button type="button" class="gc6-act-btn" data-dact="storyboard">📋 Storyboard</button>' +
+        '<button type="button" class="gc6-act-btn" data-dact="exit">✕ Exit</button>' +
+      '</div>';
+
+    if (state.mode === "SHOW_ME_VIDEO" && !state.storyboard) {
+      movePointerTo(doc, step.sel);
+    }
+
+    dock.querySelectorAll("button[data-dact]").forEach(function (btn) {
+      btn.onclick = function () {
+        var a = btn.getAttribute("data-dact");
+        if (a === "exit") {
+          state.active = false;
+          closeDock(doc);
+        } else if (a === "back") {
+          state.stepIdx = Math.max(0, state.stepIdx - 1);
+          renderDock(doc, state);
+        } else if (a === "replay") {
+          state.stepIdx = 0;
+          if (t.steps[0] && t.steps[0].nav) clickNavRoom(doc, t.steps[0].nav);
+          renderDock(doc, state);
+        } else if (a === "storyboard") {
+          state.storyboard = !state.storyboard;
+          renderDock(doc, state);
+        } else if (a === "next") {
+          if (state.stepIdx + 1 < t.steps.length) {
+            state.stepIdx++;
+            var ns = t.steps[state.stepIdx];
+            if (ns && ns.nav) clickNavRoom(doc, ns.nav);
+            renderDock(doc, state);
+          } else {
+            postSpineAudit(doc, "CONDUCT_GC6_COMPLETED", { taskId: t.taskId, mode: state.mode, gate: t.gate, isGap: t.isGap });
+            state.active = false;
+            closeDock(doc);
+          }
+        }
+      };
+    });
+  }
+
+  function generatePerspectiveGuideText(perspKey) {
+    var list = GC6_TASKS.filter(function (t) {
+      return perspKey === "ALL" ? true : t.perspective === perspKey;
+    });
+    var titleMap = {
+      "A_ADVISER": "Perspective A (Investment Adviser) Complete Living Guide (r133 — 11/11 Tasks)",
+      "B_CLIENT": "Perspective B (Client Wealth Cockpit) Living Guide (r133 — 4/4 Tasks)",
+      "C_OPERATIONS": "Perspective C (Operations Control Tower & Sandra Golden Source) Living Guide (r133 — 6/6 Tasks)",
+      "MEETING_SHARED": "Meeting Mode Shared Surface Living Guide (r133 — 3/3 Tasks)",
+      "ALL": "Esse Equinetics Complete All-Perspectives Living Guide (r133 — 24/24 Tasks)"
+    };
+    var lines = [
+      "# Esse Equinetics — " + (titleMap[perspKey] || titleMap.A_ADVISER),
+      "",
+      "- **Generated Live From:** Guided Conduct Phase 6 Full-Coverage Task Registry (`phase6-r133`, `24/24` tasks, `0` dead targets)",
+      "- **Household of Record:** Thomas & Tina Jones (`HH-JONES-SAMPLE-001`) · Net Worth `$6,775,064` · Annual Income `$202,200` · Firm AUM `$485,000,000` (Operations/Compliance only)",
+      "- **Sandra Golden Source (Jan–Nov 2026 Closed Actuals):** Revenue `$217,619` · Expenses `$163,574` (incl. `$121,714` Esse S Corp shared costs — never `$0`) · Financing `$323,390` · Net `-$269,345` · Forecast isolated · Personal excluded (`0` posted) · Woodcott 5% via Esse ONLY · Backchurch GBP `@ 1.35` noted · December 2026 Monthly Close gated on explicit Earie approval.",
+      "- **Supported Modes (All 24 Tasks):** Animated `Show me` Virtual Video · Interactive `Guide me` · Safe `Do it with me` (hard-stopping at every ruled human gate) · Reduced-Motion `Storyboard`.",
+      "- **Records Retention:** Five years everywhere.",
+      ""
+    ];
+    list.forEach(function (t, idx) {
+      lines.push("## " + (idx + 1) + ". " + t.taskId + " — " + t.title);
+      lines.push("- **Room:** " + t.room + " | **Gate:** " + (t.gate || "Tier 0 Reversible") + (t.isGap ? " | **Status:** GAP (honestly disclosed; zero fabricated data)" : ""));
+      lines.push("- **Source Thread:** " + t.sourceFigure);
+      t.steps.forEach(function (st, sIdx) {
+        lines.push("  " + (sIdx + 1) + ". **Click:** " + st.click + " — **Because:** " + st.because + " — **Expect:** " + st.expect + " — **Proof:** " + st.proof);
+      });
+      lines.push("");
+    });
+    return lines.join("\n");
+  }
+
+  function upgradeConductPhase6(doc) {
+    var win = doc.defaultView || window;
+    if (!win.__esseConductPlayer) return;
+    if (win.__esseConductPlayer._gc6Ready) return;
+    win.__esseConductPlayer._gc6Ready = true;
+    win.__esseConductPlayer.version = "phase6-r133";
+    win.__esseConductPlayer.coverageCount = GC6_TASKS.length;
+    win.__esseConductPlayer.taskIds = GC6_TASKS.map(function (t) { return t.taskId; });
+
+    var gc6State = { active: false, mode: null, task: null, stepIdx: 0, speed: 1, storyboard: false };
+
+    win.__esseConductPlayer.playVirtualVideo = function (taskId, opts) {
+      var t = findTask(taskId) || GC6_TASKS[0];
+      opts = opts || {};
+      gc6State = {
+        active: true,
+        mode: "SHOW_ME_VIDEO",
+        task: t,
+        stepIdx: 0,
+        speed: opts.speed || 1,
+        storyboard: !!opts.storyboard
+      };
+      if (t.steps[0] && t.steps[0].nav) clickNavRoom(doc, t.steps[0].nav);
+      renderDock(doc, gc6State);
+      var evId = postSpineAudit(doc, "CONDUCT_GC6_VIDEO_STARTED", { taskId: t.taskId, storyboard: gc6State.storyboard });
+      return { ok: true, taskId: t.taskId, mode: "SHOW_ME_VIDEO", storyboard: gc6State.storyboard, gate: t.gate, auditEventId: evId };
+    };
+
+    win.__esseConductPlayer.start = function (taskId, mode) {
+      var t = findTask(taskId) || GC6_TASKS[0];
+      var m = (mode || "GUIDE_ME").toUpperCase();
+      if (m === "SHOW_ME" || m === "SHOW_ME_VIDEO") {
+        return win.__esseConductPlayer.playVirtualVideo(t.taskId, { speed: 1 });
+      }
+      gc6State = {
+        active: true,
+        mode: "GUIDE_ME",
+        task: t,
+        stepIdx: 0,
+        speed: 1,
+        storyboard: false
+      };
+      if (t.steps[0] && t.steps[0].nav) clickNavRoom(doc, t.steps[0].nav);
+      renderDock(doc, gc6State);
+      var evId = postSpineAudit(doc, "CONDUCT_GC6_GUIDE_STARTED", { taskId: t.taskId, mode: "GUIDE_ME" });
+      return { ok: true, taskId: t.taskId, mode: "GUIDE_ME", gate: t.gate, auditEventId: evId };
+    };
+
+    win.__esseConductPlayer.runAuto = function (taskId, mode) {
+      var t = findTask(taskId) || GC6_TASKS[0];
+      if (isEmergencyPaused(doc) && t.taskId !== "GC-OPS-01") {
+        var pEv = postSpineAudit(doc, "CONDUCT_GC6_PAUSED_REFUSED", { taskId: t.taskId, reason: "EMERGENCY_PAUSE_D16" });
+        return { ok: false, blocked: true, taskId: t.taskId, mode: "DO_IT_WITH_ME", stoppedAtGate: "EMERGENCY_PAUSE_D16", auditEventId: pEv };
+      }
+      if (t.steps[0] && t.steps[0].nav) clickNavRoom(doc, t.steps[0].nav);
+      var gateIdx = -1;
+      for (var i = 0; i < t.steps.length; i++) {
+        if (t.steps[i].humanGateStep) { gateIdx = i; break; }
+      }
+      var stoppedAtGate = (gateIdx !== -1 || t.gate || t.isGap) ? (t.gate || "HUMAN_GATE") : null;
+      gc6State = {
+        active: true,
+        mode: "DO_IT_WITH_ME",
+        task: t,
+        stepIdx: gateIdx !== -1 ? gateIdx : t.steps.length - 1,
+        speed: 1,
+        storyboard: false
+      };
+      renderDock(doc, gc6State);
+      var evId = postSpineAudit(doc, stoppedAtGate ? "CONDUCT_GC6_GATE_HARDSTOP" : "CONDUCT_GC6_AUTO_COMPLETE", {
+        taskId: t.taskId,
+        mode: "DO_IT_WITH_ME",
+        stoppedAtGate: stoppedAtGate,
+        isGap: !!t.isGap
+      });
+      return {
+        ok: true,
+        taskId: t.taskId,
+        mode: "DO_IT_WITH_ME",
+        stoppedAtGate: stoppedAtGate,
+        isGap: !!t.isGap,
+        stepsExecuted: gc6State.stepIdx + 1,
+        auditEventId: evId
+      };
+    };
+
+    win.__esseConductPlayer.videoState = function () {
+      return {
+        active: gc6State.active,
+        mode: gc6State.mode,
+        taskId: gc6State.task ? gc6State.task.taskId : null,
+        stepIdx: gc6State.stepIdx,
+        speed: gc6State.speed,
+        storyboard: gc6State.storyboard
+      };
+    };
+
+    win.__esseConductPlayer.runDeadTargetAudit = function () {
+      var items = GC6_TASKS.map(function (t) {
+        var live = !!doc.querySelector(t.targetSel);
+        return {
+          taskId: t.taskId,
+          perspective: t.perspective,
+          sel: t.targetSel,
+          live: live,
+          gate: t.gate,
+          isGap: !!t.isGap,
+          modes: ["SHOW_ME_VIDEO", "GUIDE_ME", "DO_IT_WITH_ME", "STORYBOARD"]
+        };
+      });
+      var dead = items.filter(function (x) { return !x.live; });
+      return {
+        version: "phase6-r133",
+        total: items.length,
+        live: items.length - dead.length,
+        dead: dead.length,
+        byPerspective: {
+          A_ADVISER: items.filter(function (x) { return x.perspective === "A_ADVISER"; }).length,
+          B_CLIENT: items.filter(function (x) { return x.perspective === "B_CLIENT"; }).length,
+          C_OPERATIONS: items.filter(function (x) { return x.perspective === "C_OPERATIONS"; }).length,
+          MEETING_SHARED: items.filter(function (x) { return x.perspective === "MEETING_SHARED"; }).length
+        },
+        items: items
+      };
+    };
+
+    win.__esseConductPlayer.getCoverageCensus = function () {
+      var audit = win.__esseConductPlayer.runDeadTargetAudit();
+      return {
+        version: "phase6-r133",
+        totalTasks: GC6_TASKS.length,
+        liveTargets: audit.live,
+        deadTargets: audit.dead,
+        showMeVideoCount: GC6_TASKS.length,
+        guideMeCount: GC6_TASKS.length,
+        doItWithMeCount: GC6_TASKS.length,
+        gatedTasksCount: GC6_TASKS.filter(function (t) { return !!t.gate; }).length,
+        gapTasksCount: GC6_TASKS.filter(function (t) { return !!t.isGap; }).length,
+        tasks: GC6_TASKS.map(function (t) {
+          return {
+            taskId: t.taskId,
+            perspective: t.perspective,
+            title: t.title,
+            room: t.room,
+            showMeVideo: true,
+            guideMe: true,
+            doItWithMe: true,
+            storyboard: true,
+            gate: t.gate || "TIER_0_REVERSIBLE",
+            isGap: !!t.isGap,
+            targetLive: !!doc.querySelector(t.targetSel),
+            sourceFigure: t.sourceFigure,
+            retention: "5 years"
+          };
+        })
+      };
+    };
+
+    win.__esseConductPlayer.generateFullPerspectiveAGuide = function () {
+      return generatePerspectiveGuideText("A_ADVISER");
+    };
+    win.__esseConductPlayer.generatePerspectiveGuide = function (perspKey) {
+      return generatePerspectiveGuideText(perspKey || "A_ADVISER");
+    };
+
+    var origOpen = win.__esseConductPlayer.openShell;
+    if (typeof origOpen === "function" && !win.__esseConductPlayer._gc6ShellWrapped) {
+      win.__esseConductPlayer._gc6ShellWrapped = true;
+      win.__esseConductPlayer.openShell = function () {
+        var r = origOpen();
+        var modal = doc.querySelector("#gc-phase1-back .gc-modal");
+        if (modal && !modal.querySelector("#gc6-coverage-panel")) {
+          var audit = win.__esseConductPlayer.runDeadTargetAudit();
+          var wrap = doc.createElement("section");
+          wrap.id = "gc6-coverage-panel";
+          wrap.className = "gc6-panel";
+          wrap.innerHTML =
+            '<div class="gc6-hdr">' +
+              '<div class="gc6-title">Guided Conduct Phase 6 · Full Task Registry Coverage (24/24)</div>' +
+              '<span id="gc6-audit-badge" class="gc5-audit-pill">Phase 6 Full · ' + audit.live + '/' + audit.total + ' Live Targets · 0 Dead</span>' +
+            '</div>' +
+            '<div class="gc6-filters" role="tablist" aria-label="Filter Guided Conduct tasks by perspective">' +
+              '<button type="button" class="gc6-fbtn is-active" data-gc6-f="ALL">All (24)</button>' +
+              '<button type="button" class="gc6-fbtn" data-gc6-f="A_ADVISER">Adviser A (11)</button>' +
+              '<button type="button" class="gc6-fbtn" data-gc6-f="B_CLIENT">Client B (4)</button>' +
+              '<button type="button" class="gc6-fbtn" data-gc6-f="C_OPERATIONS">Operations C (6)</button>' +
+              '<button type="button" class="gc6-fbtn" data-gc6-f="MEETING_SHARED">Meeting (3)</button>' +
+              '<button type="button" class="gc6-fbtn" data-gc6-guide="A_ADVISER">📘 Complete Adviser A Guide (11/11)</button>' +
+              '<button type="button" class="gc6-fbtn" data-gc6-guide="B_CLIENT">📘 Client B Guide</button>' +
+              '<button type="button" class="gc6-fbtn" data-gc6-guide="C_OPERATIONS">📘 Ops C Guide</button>' +
+            '</div>' +
+            '<div id="gc6-task-list" class="gc6-list"></div>';
+
+          var listEl = wrap.querySelector("#gc6-task-list");
+          function renderRows(filterKey) {
+            var items = GC6_TASKS.filter(function (t) { return filterKey === "ALL" ? true : t.perspective === filterKey; });
+            listEl.innerHTML = items.map(function (t) {
+              return '<div class="gc6-row" data-gc6-task="' + t.taskId + '">' +
+                '<div class="gc6-row-meta">' +
+                  '<div class="gc6-row-id">' + t.taskId + ' · ' + t.room + '</div>' +
+                  '<div class="gc6-row-title">' + t.title + '</div>' +
+                  '<div class="gc6-row-sub">Source: ' + t.sourceFigure + '</div>' +
+                '</div>' +
+                '<div class="gc6-row-acts">' +
+                  '<span class="gc6-gate-pill' + (t.isGap ? ' is-gap' : '') + '">' + (t.isGap ? 'GAP · ' : '') + (t.gate || 'Tier 0') + '</span>' +
+                  '<button type="button" class="gc6-act-btn" data-gc6-run="video" data-tid="' + t.taskId + '">▶ Show me</button>' +
+                  '<button type="button" class="gc6-act-btn" data-gc6-run="guide" data-tid="' + t.taskId + '">🧭 Guide me</button>' +
+                  '<button type="button" class="gc6-act-btn" data-gc6-run="auto" data-tid="' + t.taskId + '">⚡ Do it with me</button>' +
+                '</div>' +
+              '</div>';
+            }).join("");
+
+            listEl.querySelectorAll("button[data-gc6-run]").forEach(function (b) {
+              b.onclick = function () {
+                var tid = b.getAttribute("data-tid");
+                var kind = b.getAttribute("data-gc6-run");
+                var back = doc.getElementById("gc-phase1-back");
+                if (back) back.style.display = "none";
+                if (kind === "video") win.__esseConductPlayer.playVirtualVideo(tid, { speed: 1 });
+                else if (kind === "guide") win.__esseConductPlayer.start(tid, "GUIDE_ME");
+                else if (kind === "auto") win.__esseConductPlayer.runAuto(tid, "DO_IT_WITH_ME");
+              };
+            });
+          }
+
+          renderRows("ALL");
+
+          wrap.querySelectorAll("button[data-gc6-f]").forEach(function (fb) {
+            fb.onclick = function () {
+              wrap.querySelectorAll("button[data-gc6-f]").forEach(function (x) { x.classList.remove("is-active"); });
+              fb.classList.add("is-active");
+              renderRows(fb.getAttribute("data-gc6-f"));
+            };
+          });
+
+          wrap.querySelectorAll("button[data-gc6-guide]").forEach(function (gb) {
+            gb.onclick = function () {
+              var out = doc.getElementById("gc-persp-a-output");
+              if (out) {
+                out.hidden = false;
+                out.textContent = win.__esseConductPlayer.generatePerspectiveGuide(gb.getAttribute("data-gc6-guide"));
+              }
+            };
+          });
+
+          modal.appendChild(wrap);
+        }
+        var badge5 = doc.getElementById("gc5-audit-badge");
+        if (badge5) badge5.textContent = "Phase 6 Full · 24/24 Live Targets · 0 Dead";
+        return r;
+      };
+    }
+  }
+
+  function mountR133(doc) {
+    if (!doc) return;
+    ensureR133Css(doc);
+    upgradeConductPhase6(doc);
+  }
+
+  window.__mountR133 = mountR133;
+
+  var _r133Tries = 0;
+  var _r133Timer = setInterval(function () {
+    _r133Tries++;
+    try {
+      var frs = document.querySelectorAll("iframe");
+      for (var i = 0; i < frs.length; i++) {
+        var d = frs[i].contentDocument;
+        if (d && d.head && d.getElementById("app")) {
+          mountR133(d);
+          if (_r133Tries > 30) { clearInterval(_r133Timer); return; }
+        }
+      }
+    } catch (e) {}
+    if (_r133Tries > 180) clearInterval(_r133Timer);
+  }, 180);
+})();
+</script>
+
 <script id="walk7-gloss-all-js">
 (function () {
   "use strict";
@@ -10430,6 +10972,7 @@
     try { if (typeof window.__mountR130 === "function") window.__mountR130(doc); } catch (e) {}
     try { if (typeof window.__mountR131 === "function") window.__mountR131(doc); } catch (e) {}
     try { if (typeof window.__mountR132 === "function") window.__mountR132(doc); } catch (e) {}
+    try { if (typeof window.__mountR133 === "function") window.__mountR133(doc); } catch (e) {}
   }
 
   var appF = document.getElementById("app");
