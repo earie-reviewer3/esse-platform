@@ -1,0 +1,61 @@
+{
+  "platform": "ESSE Equinetics Platform v6",
+  "release": "r135",
+  "phaseExit": "Production-Ready UI Sign-Off (prod-ui-r135)",
+  "generatedAt": "2027-01-02T02:03:34.245Z",
+  "retentionStandard": "5 years",
+  "household": {
+    "id": "HH-JONES-SAMPLE-001",
+    "name": "Thomas & Tina Jones",
+    "netWorthUsd": 6775064,
+    "annualIncomeUsd": 202200,
+    "firmAumUsd": 485000000
+  },
+  "sandraGoldenSource": {
+    "period": "Jan-Nov 2026 Closed Actuals",
+    "revenueUsd": 217619,
+    "expensesUsd": 163574,
+    "sharedCostsUsd": 121714,
+    "financingUsd": 323390,
+    "netUsd": -269345,
+    "forecastIsolated": true,
+    "personalExcluded": true,
+    "woodcottViaEsseOnly": true,
+    "backchurchFxUsdPerGbp": 1.35,
+    "monthlyCloseGate": "EARIE_EXPLICIT_APPROVAL"
+  },
+  "productionReadiness": {
+    "version": "prod-ui-r135",
+    "passed": 8,
+    "total": 8,
+    "ready": true,
+    "retentionStandard": "5 years",
+    "checks": {
+      "householdOsSpine": true,
+      "sandraGoldenSource": true,
+      "guidedConduct24of24ZeroDead": true,
+      "deepLinkVirtualVideoReady": true,
+      "all4PerspectiveGuidesReady": true,
+      "brandingTokensLocked": true,
+      "zeroSimulatedAndZero176M": true,
+      "universalSourceThreadVerified": true
+    },
+    "sourceThreadAudit": {
+      "version": "prod-ui-r135",
+      "sourceThreadApiLive": true,
+      "ruledNetWorthVisible": true,
+      "ruledIncomeVisible": true,
+      "sandraLineItemsWithCellRef": 16,
+      "sandraNamedConflictsReplaced": 6,
+      "clickableControlsAudited": 204,
+      "passed": true
+    }
+  },
+  "guidedConductCoverage": {
+    "totalTasks": 24,
+    "liveTargets": 24,
+    "deadTargets": 0,
+    "gatedTasksCount": 14,
+    "gapTasksCount": 3
+  }
+}

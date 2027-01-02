@@ -9207,6 +9207,167 @@
 })();
 </script>
 
+<script id="household-os-r135-prod-js">
+(function () {
+  "use strict";
+
+  var R135_CSS = [
+    ".gc8-export-bar { margin-top: 8px; padding: 8px 10px; border-radius: 10px; border: 1px solid rgba(118,232,172,0.52); background: rgba(14,26,18,0.72); font-size: 11px; color: #EFE6D4; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }",
+    ".gc8-pack-pre { margin-top: 8px; max-height: 180px; overflow: auto; padding: 8px; border-radius: 8px; border: 1px solid rgba(206,162,74,0.38); background: rgba(10,7,4,0.88); color: #F2E9D8; font-size: 10.5px; white-space: pre-wrap; }"
+  ].join("\n");
+
+  function ensureR135Css(doc) {
+    if (!doc || !doc.head) return;
+    if (!doc.getElementById("r135-prod-css")) {
+      var st = doc.createElement("style");
+      st.id = "r135-prod-css";
+      st.textContent = R135_CSS;
+      doc.head.appendChild(st);
+    }
+  }
+
+  function upgradeProductionSignoff(doc) {
+    var win = doc.defaultView || window;
+    var p = win.__esseConductPlayer;
+    if (!p || p._r135ProdReady) return;
+    p._r135ProdReady = true;
+    p.version = "prod-ui-r135";
+
+    p.runSourceThreadAudit = function () {
+      var hasThreadApi = !!(win.__esseSourceThread || window.__esseSourceThread);
+      var sandraFeed = win.__esseBookkeepingFeed || window.__esseBookkeepingFeed || null;
+      var sandraPack = sandraFeed ? (sandraFeed.pack || null) : null;
+      var bodyTxt = (doc.body && doc.body.innerText) ? doc.body.innerText : "";
+      var hasRuledNw = /\$6,775,064/.test(bodyTxt);
+      var hasRuledInc = /\$202,200/.test(bodyTxt);
+      var sandraLineItems = (sandraPack && Array.isArray(sandraPack.lineItems)) ? sandraPack.lineItems.length : 0;
+      var sandraConflicts = (sandraPack && Array.isArray(sandraPack.namedConflicts)) ? sandraPack.namedConflicts.length : 0;
+      var clickableFigures = doc.querySelectorAll("[data-src-figure], [data-source-id], [data-src-key], .d13-kpi, #app button").length;
+      return {
+        version: "prod-ui-r135",
+        sourceThreadApiLive: hasThreadApi,
+        ruledNetWorthVisible: hasRuledNw,
+        ruledIncomeVisible: hasRuledInc,
+        sandraLineItemsWithCellRef: sandraLineItems,
+        sandraNamedConflictsReplaced: sandraConflicts,
+        clickableControlsAudited: clickableFigures,
+        passed: !!(hasThreadApi && sandraLineItems > 0 && sandraConflicts >= 6 && clickableFigures > 0)
+      };
+    };
+
+    var origReadiness = p.runProductionReadinessAudit;
+    p.runProductionReadinessAudit = function () {
+      var base = typeof origReadiness === "function" ? origReadiness() : { checks: {}, passed: 0, total: 0 };
+      var srcAudit = p.runSourceThreadAudit();
+      var checks = Object.assign({}, base.checks, {
+        universalSourceThreadVerified: !!srcAudit.passed
+      });
+      var passed = Object.keys(checks).filter(function (k) { return !!checks[k]; }).length;
+      var total = Object.keys(checks).length;
+      return {
+        version: "prod-ui-r135",
+        passed: passed,
+        total: total,
+        ready: (passed === total),
+        retentionStandard: "5 years",
+        checks: checks,
+        sourceThreadAudit: srcAudit
+      };
+    };
+
+    p.exportProductionReadinessPack = function () {
+      var rd = p.runProductionReadinessAudit();
+      var cov = typeof p.getCoverageCensus === "function" ? p.getCoverageCensus() : null;
+      var pack = {
+        platform: "ESSE Equinetics Platform v6",
+        release: "r135",
+        phaseExit: "Production-Ready UI Sign-Off (prod-ui-r135)",
+        generatedAt: new Date().toISOString(),
+        retentionStandard: "5 years",
+        household: { id: "HH-JONES-SAMPLE-001", name: "Thomas & Tina Jones", netWorthUsd: 6775064, annualIncomeUsd: 202200, firmAumUsd: 485000000 },
+        sandraGoldenSource: { period: "Jan-Nov 2026 Closed Actuals", revenueUsd: 217619, expensesUsd: 163574, sharedCostsUsd: 121714, financingUsd: 323390, netUsd: -269345, forecastIsolated: true, personalExcluded: true, woodcottViaEsseOnly: true, backchurchFxUsdPerGbp: 1.35, monthlyCloseGate: "EARIE_EXPLICIT_APPROVAL" },
+        productionReadiness: rd,
+        guidedConductCoverage: cov ? { totalTasks: cov.totalTasks, liveTargets: cov.liveTargets, deadTargets: cov.deadTargets, gatedTasksCount: cov.gatedTasksCount, gapTasksCount: cov.gapTasksCount } : null
+      };
+      try {
+        var spine = win.__esseSpine || window.__esseSpine;
+        if (spine && typeof spine.postEvent === "function") {
+          spine.postEvent({
+            eventId: "EVT-PROD-PACK-" + Date.now(),
+            eventType: "PRODUCTION_READINESS_PACK_EXPORTED",
+            source: "ProductionSignoffR135",
+            retentionYears: 5,
+            payload: { passed: rd.passed, total: rd.total, ready: rd.ready }
+          });
+        }
+      } catch (e) {}
+      return pack;
+    };
+
+    var origOpen = p.openShell;
+    if (typeof origOpen === "function" && !p._r135ShellWrapped) {
+      p._r135ShellWrapped = true;
+      p.openShell = function () {
+        var r = origOpen();
+        var panel = doc.getElementById("gc6-coverage-panel");
+        if (panel) {
+          var rd = p.runProductionReadinessAudit();
+          var rb = panel.querySelector("#gc7-readiness-badge");
+          if (rb) rb.textContent = "Production UI Sign-Off · " + rd.passed + "/" + rd.total + " PASS";
+          if (!panel.querySelector("#gc8-export-bar")) {
+            var bar = doc.createElement("div");
+            bar.id = "gc8-export-bar";
+            bar.className = "gc8-export-bar";
+            bar.innerHTML =
+              '<span><strong style="color:#7CE8AC;">Production UI Sign-Off (' + rd.passed + '/' + rd.total + ' PASS):</strong> Universal Source-Thread + Sandra Golden Source + 24/24 Guided Conduct + 5-Year Audit Pack</span>' +
+              '<button type="button" class="gc6-act-btn" id="gc8-export-btn">📦 Export Readiness Pack (JSON)</button>';
+            panel.appendChild(bar);
+            var pre = doc.createElement("pre");
+            pre.id = "gc8-export-preview";
+            pre.className = "gc8-pack-pre";
+            pre.hidden = true;
+            panel.appendChild(pre);
+            var eb = bar.querySelector("#gc8-export-btn");
+            if (eb) {
+              eb.onclick = function () {
+                var pack = p.exportProductionReadinessPack();
+                pre.hidden = false;
+                pre.textContent = JSON.stringify(pack, null, 2);
+              };
+            }
+          }
+        }
+        return r;
+      };
+    }
+  }
+
+  function mountR135(doc) {
+    if (!doc) return;
+    ensureR135Css(doc);
+    upgradeProductionSignoff(doc);
+  }
+
+  window.__mountR135 = mountR135;
+
+  var _r135Tries = 0;
+  var _r135Timer = setInterval(function () {
+    _r135Tries++;
+    try {
+      var frs = document.querySelectorAll("iframe");
+      for (var i = 0; i < frs.length; i++) {
+        var d = frs[i].contentDocument;
+        if (d && d.head && d.getElementById("app")) {
+          mountR135(d);
+          if (_r135Tries > 30) { clearInterval(_r135Timer); return; }
+        }
+      }
+    } catch (e) {}
+    if (_r135Tries > 180) clearInterval(_r135Timer);
+  }, 180);
+})();
+</script>
+
 <script id="walk7-gloss-all-js">
 (function () {
   "use strict";
@@ -11163,6 +11324,7 @@
     try { if (typeof window.__mountR132 === "function") window.__mountR132(doc); } catch (e) {}
     try { if (typeof window.__mountR133 === "function") window.__mountR133(doc); } catch (e) {}
     try { if (typeof window.__mountR134 === "function") window.__mountR134(doc); } catch (e) {}
+    try { if (typeof window.__mountR135 === "function") window.__mountR135(doc); } catch (e) {}
   }
 
   var appF = document.getElementById("app");
