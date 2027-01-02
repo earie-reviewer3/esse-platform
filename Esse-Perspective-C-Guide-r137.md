@@ -1,6 +1,6 @@
-# Esse Equinetics — Perspective C (Operations Control Tower & Sandra Golden Source) Living Guide (r136)
+# Esse Equinetics — Perspective C (Operations Control Tower & Sandra Golden Source) Living Guide (r137)
 
-- **Generated From:** Guided Conduct Phase 7 Multi-Perspective Living Guide Sync (`phase7-r136`, `6/6` Operations tasks, `0` dead targets)
+- **Generated From:** Guided Conduct Phase 7 Multi-Perspective Living Guide Sync (`phase7-r137`, `6/6` Operations tasks, `0` dead targets)
 - **Firm & Household Scope:** Firm AUM **`$485,000,000`** (Operations/Compliance only — never leaks into client rooms) · Household `HH-JONES-SAMPLE-001` (`$6,775,064` Net Worth).
 - **Sandra Golden Source (Jan–Nov 2026 Closed Actuals):** Revenue **`$217,619`** · Expenses **`$163,574`** (incl. **`$121,714`** Esse Homes Mgt S Corp shared costs — NEVER `$0`) · Financing **`$323,390`** · Net **`-$269,345`** · Forecast isolated · Personal excluded (`0` posted) · Woodcott 5% via Esse ONLY · Backchurch GBP `@ 1.35` noted · December 2026 Monthly Close hard-gated on explicit Earie owner approval.
 - **Ruled Non-Bypassable Gates:** Global Emergency Pause (`D16`), Two-Person Money-Out & Maker→Checker (no self-approval), Case-Authorised Compliance Exceptions (`HITL-05`), Signed Commitments, and Earie Monthly Close Gate.
